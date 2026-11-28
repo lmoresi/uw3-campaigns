@@ -368,6 +368,15 @@ params = uw.Params(
                                 #   a 7km crust is more stable"). The march and both passes keep to +-1.5 melange
                                 #   thicknesses of the line and take its lower edge (uw_spline_side base), so pieces of
                                 #   the line left above the fault do not pull the fit
+    uw_fit_line_only=0,         # 1 (Louis, 2026-11-28: "fitting the line and then deciding how to build the fault from
+                                #   that afterwards"): the fit is the line's own curve (the plate's level and the point
+                                #   where the line leaves it found on the line); the fault is built from it afterwards:
+                                #   the curve below the leaving point offset uw_fault_above_ocrust_km toward the
+                                #   overriding plate, extended to the cap when the line ends within 0.03 of it, and
+                                #   linked to the surface by uw_fault_top. Each fit records, per 50 km of depth, the
+                                #   largest share of nearby line particles on the overriding side of the fault
+                                #   ("line_above_share": ~0 above the line, toward 1 where the fault crossed the crust).
+                                #   0: the fault offset first and its top found on the offset curve (every run before)
     uw_fault_above_ocrust_km=7.0,  # uw_fault_follow ocrust: the fault this far above the line
     uw_fault_top="tangent",     # how the fault reaches the surface from where the fitted curve leaves the incoming plate
                                 #   (one melange thickness below the curve's level on the plate). "tangent" (every run to
@@ -1355,18 +1364,36 @@ def crust_spline_points(faults):
             e = F[-1] - F[-11]                       # straight over the part of a bin from the last one kept to the end
             F = np.vstack([F, F[-1] + np.outer(np.arange(0.0005, s_end - sf[-1] + 1e-9, 0.0005), e / np.linalg.norm(e))])
         C = F                                        # the next pass's reference
-    if FOLLOW_OCRUST:
+    line_only = bool(int(params.uw_fit_line_only)) and FOLLOW_OCRUST
+    if line_only:
+        # the fit: the line's curve, and where it leaves the plate's level (found on the line)
+        Lc = F
+        lz = -Lc[:, 1]
+        sL = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Lc, axis=0), axis=1))]
+        flatL = (sL > 0.02) & (sL < 0.15)
+        zL = float(np.median(lz[flatL])) if flatL.any() else L0
+        kdL = int(np.argmax(lz > 0.05))
+        aboveL = np.flatnonzero(lz[:kdL] <= zL + ct)
+        ktL = int(aboveL[-1]) + 1 if len(aboveL) else 0
+        # the build: the curve below the leaving point, uw_fault_above_ocrust_km toward the overriding plate
+        tf = np.gradient(Lc, axis=0)
+        tf /= np.linalg.norm(tf, axis=1)[:, None]
+        F = (Lc - inc * float(model.fault_above_ocrust) * left(tf))[ktL:]
+    elif FOLLOW_OCRUST:
         # the fault uw_fault_above_ocrust_km above the line, toward the overriding plate (- inc * left)
         tf = np.gradient(F, axis=0)
         tf /= np.linalg.norm(tf, axis=1)[:, None]
         F = F - inc * float(model.fault_above_ocrust) * left(tf)
     fd = -F[:, 1]
     sF = np.r_[0, np.cumsum(np.linalg.norm(np.diff(F, axis=0), axis=1))]
-    flat = (sF > 0.02) & (sF < 0.15)
-    z_flat = float(np.median(fd[flat])) if flat.any() else 0.5 * ct
-    kd = int(np.argmax(fd > 0.05))
-    above = np.flatnonzero(fd[:kd] <= z_flat + ct)
-    kt = int(above[-1]) + 1 if len(above) else 0
+    if line_only:                                    # the leaving point is the line's: the built fault starts there
+        z_flat, kt = zL - float(model.fault_above_ocrust), 0
+    else:
+        flat = (sF > 0.02) & (sF < 0.15)
+        z_flat = float(np.median(fd[flat])) if flat.any() else 0.5 * ct
+        kd = int(np.argmax(fd > 0.05))
+        above = np.flatnonzero(fd[:kd] <= z_flat + ct)
+        kt = int(above[-1]) + 1 if len(above) else 0
     if end_at == "crust":
         if fd.max() < float(model.fault_depth_min):
             uw.pprint(f"  {FIT_NAME} (spline): the melange layer ends at depth {fd.max():.3f}, above uw_fault_depth_min_km")
@@ -1421,6 +1448,26 @@ def crust_spline_points(faults):
         d = (seg[0] - wall) / to_wall
         extra.update({"spline_tangent_dip": top_dip, "spline_reach": float(inc * (wall[0] - leave[0]))})
         top_dip = float(np.degrees(np.arctan2(-d[1], abs(d[0]))))
+    if line_only:
+        # the check: for each fault point, the line particles within 3 x uw_fault_above_ocrust_km of it, and the share of
+        # them on the overriding side of the fault (the fault should lie above the line: ~0; a fault that crossed the
+        # crust: most of them). A share, not the nearest particle: strands dragged off the line (the hook at the
+        # trench, a second strand on the hanging wall) lie above the fault without the fault having crossed
+        ts = np.gradient(seg, axis=0)
+        ts /= np.linalg.norm(ts, axis=1)[:, None]
+        nrm = -inc * left(ts)                          # toward the overriding plate
+        share = np.full(len(seg), np.nan)
+        for i, near in enumerate(tree.query_ball_point(seg, 3.0 * float(model.fault_above_ocrust))):
+            if len(near) >= 3:
+                share[i] = float(((M[near] - seg[i]) @ nrm[i] > 0).mean())
+        dep = -seg[:, 1]
+        bins = {}
+        for z0 in range(0, 450, 50):
+            m = (dep * KM_PER >= z0) & (dep * KM_PER < z0 + 50) & np.isfinite(share)
+            if m.any():
+                bins[str(z0)] = round(float(np.max(share[m])), 2)
+        extra.update({"line_above_share": bins, "line_far_km": float(tree.query(seg)[0].max() * KM_PER),
+                      "line_leave_depth": float(zL + ct)})
     pol = np.vstack([wall - (0.02 / max(-d[1], 1e-6)) * d, wall, seg])   # (X, Y = -depth)
     if faults and jump_rungs() > 0:
         # the fault in use and this fit, each from where it crosses the surface down, paired by fraction of length;
@@ -2849,7 +2896,7 @@ def git_head(path):
 
 CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch", "uw_warm_newton_switch",
                 "uw_rebuild_newton_switch", "uw_picard", "uw_retry_keep", "uw_spline_side", "uw_fault_follow",
-                "uw_fault_above_ocrust_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
+                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
