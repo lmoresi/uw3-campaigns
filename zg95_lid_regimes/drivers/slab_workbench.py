@@ -3398,10 +3398,23 @@ for k in range(k0, k0 + params.uw_steps):
     record["fault_check"] = check
     if LEVELSET:
         record["levelset"] = levelset_step(faulted.faults, k, fit=faults)
-        if int(params.uw_levelset_build) and faults and LS.get("built"):
-            faults[0].update(LS["built"])                    # the next mesh is built on the level set's contour
-            for key in ("spline_trench_depth",):              # the fit's leaving point does not apply to it
-                faults[0].pop(key, None)
+        if int(params.uw_levelset_build) and faults:
+            if LS.get("built"):
+                faults[0].update(LS["built"])                # the next mesh is built on the level set's contour
+                for key in ("spline_trench_depth",):          # the fit's leaving point does not apply to it
+                    faults[0].pop(key, None)
+                LS["last"], LS["fails"] = dict(LS["built"]), 0
+            else:
+                # no contour this step: the last level-set fault keeps its place (never the fit's, which ran this
+                # step too); uw_fit_fail_stop failures in a row end the run (hub, 2026-11-29)
+                LS["fails"] = LS.get("fails", 0) + 1
+                if LS.get("last"):
+                    faults[0].update(LS["last"])
+                    faults[0].pop("spline_trench_depth", None)
+                uw.pprint(f"  level set: no fault from the contour ({LS['fails']} in a row); the last one keeps its place")
+                if int(params.uw_fit_fail_stop) > 0 and LS["fails"] >= int(params.uw_fit_fail_stop) and not stopped:
+                    stopped = (f"the level set gave no fault {LS['fails']} times in a row to step {step}: the fault was "
+                               f"left where the last contour put it")
             LS["built"] = None
         ls = record["levelset"] or {}
         if ls.get("to_fault_km"):
@@ -3431,7 +3444,8 @@ for k in range(k0, k0 + params.uw_steps):
         solver["wall"]["checkpoint"] = round(time.perf_counter() - t_phase, 3)
         if k == k0 + params.uw_steps - 1:
             write_records(records)
-    if stopped and (not faults or fit_fails):   # no fault formed, or the fit failing (above): end the run
+    if stopped and (not faults or fit_fails or LS.get("fails")):   # no fault formed, the fit or the level set failing
+                                                                     # (above): end the run
         if faults and last_ckpt < step:
             checkpoint(step, t, records, faulted, faults, next_id,
                        {"k": k + 1, "n_built": n_built, "refused": refused, "last_damage": last_damage})
