@@ -5238,3 +5238,24 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - D45B on 593079f ran cleanly to step 22: a level-set fault every step, the bridge along the whole contour from the surface, split tops 71-86 km (outside the 25-60 km band). It continues from step 22 on 54e7d4b; the guard changes nothing while there is a contour.
 - The per-segment report now includes the dip profile and the dynamic-topography trench (from the surface normal stress) against both tops.
 - D45 (fit only) reached step 772 (~200 Myr) when job 5001 hit its 24 h limit. Not resubmitted.
+
+### 2026-11-29 — Louis: "much simpler than we are making it"; a reset. Level set seeded from the crust (K1 e3590a0 → 5abdb67); M1
+- Louis: "We have lots of different strategies for the same thing: tracking the megathrust boundary between the two plates ... everything seems to be hyper-sensitive and we are not being critical of the results. Mostly they don't even get close - they should follow the surface of the crust as it bends around in the subduction zone. Instead we hve ended up with a ton of special cases and ad-hoc rules." Then: "Keep trying. This is much simpler than we are making it !"
+- K1's assessment:
+  - The fit, the split angles and the bridges were rules patching rules.
+  - The level set was seeded from the fit's fault and inherited its tangent run and 7 km offset.
+  - D45B "agreed" with its own fit on a slab that folds at a right angle at the trench (radius ~20 km, against ~200 km in D45). Not credible, and should not have been reported as progress.
+- Hub self-correction: the hub relayed D45L as "a clear result" and pushed D45B without asking for the slab's curvature or a render. The hub's checks asked for more numbers, but not for whether the geometry was physically plausible. From now on, every report the hub relays needs a render and the minimum bend radius before it is called progress.
+- e3590a0 (on 54e7d4b), verified (.gz c260924 and mbox 3be88b4 match, blob 7f6ed18) and pushed to kaiju/slab-workbench as 5abdb67. -uw_levelset_init crust:
+  - phi is seeded as the signed distance to the top of the subducting crust in the slab state (line_points at ocrust depth minus 7 km: ridge to trench, then down the slab face; + above). No fit is involved; the particles carry it.
+  - With -uw_levelset_build, the fault is the zero contour from the cap up to where it first rises above -uw_levelset_fault_top_km (22 km, twice the melange layer), plus a passive radial link to the surface. The split and the damage zone start at 22 km.
+  - Near-surface coupling is the existing weak melange (x0.001 over 11.3 km, per K1).
+  - Test recorded every step: levelset.line_offset_km, the crust line's median signed distance to the boundary by depth; it should stay near -7 km everywhere.
+- Run M1 from step 0: the Q10c recipe + -uw_levelset 1 -uw_levelset_init crust -uw_levelset_build 1 -uw_levelset_fault_top_km 22 -uw_bridge_kind curve -uw_bridge_weak 1 -uw_split_min_dip_deg 0. Every run, old and new, gets the test as a pass/fail.
+- Hub review:
+  1. line_offset_km is a consistency test, not a physics test. phi and the crust line ride on the same particles, so it checks the reconstruction's fidelity. The physics checks stay separate: kinematic decoupling at the fault (kin_check), the dynamic-topography trench, and the minimum bend radius of the boundary per step, against D45's ~200 km.
+  2. The melange's strength is contradicted in the record.
+     - 25 Nov HUB, and K1 on 27 Nov: -uw_crust_weak 0.999 made it "a tracer only ... no weak material at all".
+     - Now: "weak melange (x0.001)".
+     - M1's near-surface decoupling rests on which is true. Asked K1 to settle it from the code.
+  3. A split top at 22 km sits next to the refused band: B20 was refused at 24 km at step 29. If the contour's 22 km crossing deepens, placement can refuse. Watch it.
