@@ -5283,3 +5283,21 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - Hub:
   - Moving a contour back by its seeded D assumes the slab keeps its thickness. Bending keeps the neutral fibre's length but stretches the outer arc, and the slab at its yield stress in the upper mantle (lessons rule 12) can thin. So the 20 km estimate and the 45 km one should part where the slab stretches. spread_km by depth, against the strain rate there, will show whether the bias is real.
   - Still unanswered: M1's convergence over its first 10 Myr against D45/Q10c, and D20y's result (same law everywhere). Asked again.
+
+### 2026-11-30 — M1 convergence and bend radius; D20y's hinge failure; M2 spread plan
+- M1 convergence (cm/yr), M1 / D45 / Q10c at matched times:
+  - 2 Myr: 0.80 / 0.86 / 0.99
+  - 6 Myr: 0.59 / 0.70 / 0.89
+  - 10 Myr: 0.72 / 0.91 / 1.21
+  - 12 Myr: 0.87 / 1.31 / 2.12
+  - M1 later: 1.66 (15 Myr), 2.53 (30), 2.41 (50), 1.70 (70), 1.46 (83).
+  - About 20-35 % below D45, not choked.
+- M1's tightest bend radius of the crust line at 20-200 km (bend_radius.py): 71 / 58 / 63 / 90 km at 16 / 30 / 50 / 84 Myr, all at about 33 km depth. D45: 160-210 km. D45B: 34-40 km.
+- D20y (yield law everywhere, job 5003, driver 15e0307) ran only to 4 Myr.
+  - The incoming plate failed at the hinge, and the crust line stepped near-vertically from the surface to ~100 km at the trench.
+  - The fit's march could not follow, and the fit-fail guard stopped the run at step 20. It never reached the overriding-plate or plate-coherence questions.
+  - To be re-run on the level-set boundary once M2 settles the reconstruction.
+- M2: spread by depth per estimate (20/30/45 km), from the checkpoints, beside the slab's strain rate at the same depths. Where 20 and 45 part, the deepest line alone is the candidate.
+- Hub:
+  - M1's tightest bend always sits at ~33 km, just below the 22 km radial link. That points to the link's join, not the slab, so check whether the bend moves with the link. Even so, 58-90 km is tight for an 80 Myr plate (~90 km thick): published hinge radii are of order 100-300 km.
+  - D20y is a physics result, not just a fit failure. The zone's law (50 MPa + 3 MPa/km, an effective friction ~0.1) applied everywhere cannot hold an 80 Myr plate through the bend; it breaks at the hinge within ~4 Myr. Strong plates in every recipe run came from the 1e4 factor outside the zone, hiding a law too weak for plates. Applying "the same law everywhere" needs a plate-strength law (a higher gradient), and that is Louis's call.
