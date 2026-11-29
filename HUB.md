@@ -5269,3 +5269,17 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
   - Above 22 km the plates are now coupled by rock at the yield law (50 MPa + 3 MPa/km, so about 50-116 MPa over 0-22 km). That is a physical choice rather than an imposed weakness, which fits Louis's "simpler".
   - The 7/13 Nov records (a fault stopped short chokes subduction) still apply. Compare M1's convergence over the first 10 Myr with D45 and Q10c at matched times.
   - D20y (the same law everywhere) bears on this directly: if Louis adopts it, the "damage zone" stops being a separate mechanism. Its result should come before more zone-specific options.
+
+### 2026-11-30 — Louis: the level set carries information from further away; M1's errors; boundary from slab-side lines (K1 ab969eb → ffddbfe); M2
+- Louis on M1's level set: "the fault defines the discontinuity, but the discontinuity chops up the material around it. The idea of the level set is that it has information from further away which still defines the fault. That is similar to our idea of using the 10km below line to mark where the fault should go, but extended." Then: "The neutral fibre of the slab is a good plate to define a slab coordinate line (or surface in 3D). Or multiple lines".
+- M1 problems (K1's errors):
+  1. The spine above 22 km is a straight radial link, not a segment of the curve.
+  2. Re-distancing used that constructed curve, not the zero contour, so |phi| on the incoming plate's top layer was reset to distances from the link (up to 150 km). Signs and the zero contour are unaffected.
+  3. Every re-distancing copied the zero contour's chop onto the slab-side contours. Offline on M1 (levelset_offset_contours.py), the phi = -10..-40 contours moved back agree with the zero contour within 2-5 km below 40 km (5.4-7.8 km above the crust line). They are rougher, not smoother (1.5-3.0 km RMS against 0.9 at 84 Myr), so M1 cannot judge the idea.
+- ab969eb (on 4aeb2f4), verified (.gz 69fcd2a and mbox 490cb94 match, blob 35ab7d0) and pushed to kaiju/slab-workbench as ffddbfe. -uw_levelset_from_km "D1,D2,...": each phi = -D contour on the slab side is moved D along the unit gradient toward phi = 0, and the boundary is their average. levelset.spread_km records the estimates' largest distance apart.
+- M2 from step 0 = M1's options + -uw_levelset_from_km "20,30,45" (45 km is about the neutral fibre of the 80 Myr plate) + -uw_levelset_reinit_every 0, so the slab carries the seeded distances almost rigidly.
+  - Judged on: roughness against the raw zero contour, line_offset_km (7 km) at all depths, spread_km, and the bend radius.
+  - The fault top (22 km, radial link) stays as in M1; it is the next decision with Louis.
+- Hub:
+  - Moving a contour back by its seeded D assumes the slab keeps its thickness. Bending keeps the neutral fibre's length but stretches the outer arc, and the slab at its yield stress in the upper mantle (lessons rule 12) can thin. So the 20 km estimate and the 45 km one should part where the slab stretches. spread_km by depth, against the strain rate there, will show whether the bias is real.
+  - Still unanswered: M1's convergence over its first 10 Myr against D45/Q10c, and D20y's result (same law everywhere). Asked again.
