@@ -383,6 +383,16 @@ params = uw.Params(
                                 #   is the fault the next mesh is built from; the fit runs on for comparison only
                                 #   ("to_fit_km" in the record) and its failures stop nothing
     uw_levelset_build_smooth_km=20.0,  # a running mean along the contour over this length (its ends kept)
+    uw_levelset_init="fault",   # where phi = 0 starts. "fault": the fault in use when first formed (every run to
+                                #   2026-11-29). "crust" (Louis, 2026-11-29: the boundary should "follow the surface of the
+                                #   crust as it bends"; "This is much simpler than we are making it"): the top of the
+                                #   subducting crust in the slab state (uw_fault_above_ocrust_km above the oceanic-crust
+                                #   line, along the incoming plate and down the slab), set at seeding: no fit involved
+    uw_levelset_fault_top_km=22.0,  # with "crust" and uw_levelset_build: the fault is the zero contour from the cap up to
+                                #   where it first rises above this depth (twice the melange layer: under the overriding
+                                #   plate, not the incoming plate's own crust); a passive radial link carries the spine to
+                                #   the surface (it is the curve bridge's run: give uw_bridge_weak 1 for none); the split
+                                #   and the damage zone start there
     uw_levelset_band_km=150.0,  #   |phi| is capped at this; the particles within it reconstruct the contour
     uw_levelset_reinit_every=5,
     uw_levelset_grid_km=5.0,    #   the grid phi is interpolated onto for contouring
@@ -696,8 +706,17 @@ for name, on, geometry in (("crust", crust_on, lambda xy: layer_marker(xy, crust
 LEVELSET = bool(int(params.uw_levelset)) and swarm_on
 if LEVELSET:        # phi: a signed distance (km in model units), not a 0/1 marker; refills give new particles their
                     # nearest neighbour's value
+    def _phi_seed(xy):
+        """phi at seeding: 0 everywhere (set from the first fault), or with uw_levelset_init crust the signed distance
+        to the top of the subducting crust in the slab state, + above it"""
+        if str(params.uw_levelset_init) != "crust":
+            return np.zeros(len(xy))
+        top = line_points(float(model.ocrust_depth) - float(model.fault_above_ocrust))
+        n_surf = len(line_points(float(model.ocrust_depth) - float(model.fault_above_ocrust), surface_only=True))
+        line = np.vstack([top[:n_surf][::-1], top[n_surf:]])  # from the ridge to the trench, then down the slab
+        return _ls_signed(np.asarray(xy, dtype=float), line)
     markers["phi"] = (uw.swarm.SwarmVariable("phi", crust_swarm, 1, proxy_location="cells", proxy_degree=1),
-                      uw.discretisation.MeshVariable("phi", base, 1, degree=1), lambda xy: np.zeros(len(xy)))
+                      uw.discretisation.MeshVariable("phi", base, 1, degree=1), lambda xy: _phi_seed(xy))
 LS = {"curve": None}                    # the level set's last zero contour (map coordinates X = r_o theta, Y = -depth)
 if crust_on:
     crust_var, crust_b = markers["crust"][:2]
@@ -2164,10 +2183,25 @@ def levelset_step(faults_in_use, k, fit=None):
     best = best[::-1] if best[0, 1] < best[-1, 1] else best      # from its shallow end down (its own order: it may fold)
     deep = np.flatnonzero(-best[:, 1] > cap)
     best = best[:deep[0] + 1] if len(deep) else best           # to the cap
+    crust_mode = str(params.uw_levelset_init) == "crust"
+    if crust_mode:
+        # the crust's top runs on under the incoming plate's seafloor to the ridge: the fault is the part from the cap up
+        # to where it first rises above uw_levelset_fault_top_km, a radial link above it to the surface (passive)
+        ztop = float(params.uw_levelset_fault_top_km) / km
+        shallow = np.flatnonzero(-best[:, 1] < ztop)
+        if not len(shallow) or shallow[-1] >= len(best) - 3:
+            out["note"] = "the crust's top does not descend below uw_levelset_fault_top_km"
+            return out
+        k0 = int(shallow[-1])
+        f = (ztop + best[k0, 1]) / (best[k0, 1] - best[k0 + 1, 1])
+        p0 = best[k0] + f * (best[k0 + 1] - best[k0])
+        link = np.c_[np.full(8, p0[0]), np.linspace(0.0, p0[1], 8)]
+        best = np.vstack([link[:-1], p0, best[k0 + 1:]])
+        out["fault_top_depth"] = float(ztop)
     if len(best) < 5:
         out["note"] = "the zero contour does not reach below the surface"
         return out
-    if best[0, 1] < 0 and -best[0, 1] < 0.1 * cap:  # the grid's last row lies up to a cell under the surface: carried
+    if not crust_mode and best[0, 1] < 0 and -best[0, 1] < 0.1 * cap:  # the grid's last row lies under the surface: carried
         e = best[0] - best[min(3, len(best) - 1)]     # on to it along the contour's own direction
         if e[1] > 0:
             best = np.vstack([best[0] + (-best[0, 1] / e[1]) * e, best])
@@ -2193,6 +2227,8 @@ def levelset_step(faults_in_use, k, fit=None):
         out.update({"to_fit_km": byf, "fit_top_km": float(wrap(float(fit[0]["theta"]) - top) * r_o * km)})
     if int(params.uw_levelset_build):
         LS["built"] = levelset_fault(best)
+        if LS["built"] and crust_mode:                 # where the curve bridge, the split and the damage zone start
+            LS["built"]["spline_trench_depth"] = float(params.uw_levelset_fault_top_km) / km
     out.update({"top_theta": top, "top_km_from_fault": float(wrap(top - hint) * r_o * km),
                 "reach_km": float(dep.max()), "to_fault_km": by,
                 "points": np.c_[best[::2, 0] / r_o, -best[::2, 1]].round(6).tolist()})
@@ -2212,6 +2248,15 @@ def levelset_step(faults_in_use, k, fit=None):
                 if mm.sum() >= 5:
                     share[str(z0)] = round(float((side[mm] == over).mean()), 2)
             out["line_above_share"] = share
+            # the test (Louis, 2026-11-29): the crust's line against the boundary, by depth: its median signed distance
+            # (km, + overriding side); the boundary is the crust's top, so ~ -uw_fault_above_ocrust_km everywhere
+            sgn = np.where(side == over, 1.0, -1.0) * d * km
+            offs = {}
+            for z0 in range(0, 450, 50):
+                mm = (d < 0.03) & (pdep >= z0) & (pdep < z0 + 50)
+                if mm.sum() >= 5:
+                    offs[str(z0)] = round(float(np.median(sgn[mm])), 1)
+            out["line_offset_km"] = offs
     if int(params.uw_levelset_reinit_every) > 0 and (k + 1) % int(params.uw_levelset_reinit_every) == 0:
         mag = np.abs(_ls_signed(xy, Zc))
         var.array[:, 0, 0] = np.where(phi >= 0, 1.0, -1.0) * mag
@@ -3092,7 +3137,7 @@ def git_head(path):
 
 CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch", "uw_warm_newton_switch",
                 "uw_rebuild_newton_switch", "uw_picard", "uw_retry_keep", "uw_spline_side", "uw_fault_follow",
-                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_levelset", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
+                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_levelset", "uw_levelset_init", "uw_levelset_fault_top_km", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
@@ -3400,9 +3445,9 @@ for k in range(k0, k0 + params.uw_steps):
         record["levelset"] = levelset_step(faulted.faults, k, fit=faults)
         if int(params.uw_levelset_build) and faults:
             if LS.get("built"):
+                if "spline_trench_depth" not in LS["built"]:   # the fit's leaving point does not apply to it
+                    faults[0].pop("spline_trench_depth", None)
                 faults[0].update(LS["built"])                # the next mesh is built on the level set's contour
-                for key in ("spline_trench_depth",):          # the fit's leaving point does not apply to it
-                    faults[0].pop(key, None)
                 LS["last"], LS["fails"] = dict(LS["built"]), 0
             else:
                 # no contour this step: the last level-set fault keeps its place (never the fit's, which ran this
@@ -3410,7 +3455,8 @@ for k in range(k0, k0 + params.uw_steps):
                 LS["fails"] = LS.get("fails", 0) + 1
                 if LS.get("last"):
                     faults[0].update(LS["last"])
-                    faults[0].pop("spline_trench_depth", None)
+                    if "spline_trench_depth" not in LS["last"]:
+                        faults[0].pop("spline_trench_depth", None)
                 uw.pprint(f"  level set: no fault from the contour ({LS['fails']} in a row); the last one keeps its place")
                 if int(params.uw_fit_fail_stop) > 0 and LS["fails"] >= int(params.uw_fit_fail_stop) and not stopped:
                     stopped = (f"the level set gave no fault {LS['fails']} times in a row to step {step}: the fault was "
