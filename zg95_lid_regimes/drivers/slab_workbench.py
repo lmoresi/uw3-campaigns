@@ -368,6 +368,21 @@ params = uw.Params(
                                 #   a 7km crust is more stable"). The march and both passes keep to +-1.5 melange
                                 #   thicknesses of the line and take its lower edge (uw_spline_side base), so pieces of
                                 #   the line left above the fault do not pull the fit
+    uw_levelset=0,              # 1 (Louis, 2026-11-28: "a level-set strategy where the particles carry signed distance to
+                                #   the fault and we can use a typical re-construction strategy to determine the
+                                #   location"; "Shadow first"): the swarm carries phi, the signed distance to the fault
+                                #   (+ on the overriding side), set from the first fault and then only advected; each
+                                #   step the zero contour of phi (particles within the band gridded, smoothed, contoured)
+                                #   is reconstructed from the surface to the depth cap and recorded against the fault in
+                                #   use ("levelset" in the record); every uw_levelset_reinit_every steps each particle's
+                                #   |phi| is reset to its distance from that contour, its sign kept. A shadow: the mesh
+                                #   is still built from the fit
+    uw_levelset_band_km=150.0,  #   |phi| is capped at this; the particles within it reconstruct the contour
+    uw_levelset_reinit_every=5,
+    uw_levelset_grid_km=5.0,    #   the grid phi is interpolated onto for contouring
+    uw_levelset_smooth_km=0.0,  #   a Gaussian smoothing of that grid (sigma); 0: none (offline, 10 km moved the contour's
+                                #   top 30-80 km along a 10-18 deg fault and every re-distancing moved it on: the
+                                #   half-empty window at the surface; unsmoothed the contour lies on the fault within 0.1 km)
     uw_fit_line_only=0,         # 1 (Louis, 2026-11-28: "fitting the line and then deciding how to build the fault from
                                 #   that afterwards"): the fit is the line's own curve (the plate's level and the point
                                 #   where the line leaves it found on the line); the fault is built from it afterwards:
@@ -672,6 +687,12 @@ for name, on, geometry in (("crust", crust_on, lambda xy: layer_marker(xy, crust
     if on:
         markers[name] = (uw.swarm.SwarmVariable(name, crust_swarm, 1, proxy_location="cells", proxy_degree=1),
                          uw.discretisation.MeshVariable(name, base, 1, degree=1), geometry)
+LEVELSET = bool(int(params.uw_levelset)) and swarm_on
+if LEVELSET:        # phi: a signed distance (km in model units), not a 0/1 marker; refills give new particles their
+                    # nearest neighbour's value
+    markers["phi"] = (uw.swarm.SwarmVariable("phi", crust_swarm, 1, proxy_location="cells", proxy_degree=1),
+                      uw.discretisation.MeshVariable("phi", base, 1, degree=1), lambda xy: np.zeros(len(xy)))
+LS = {"curve": None}                    # the level set's last zero contour (map coordinates X = r_o theta, Y = -depth)
 if crust_on:
     crust_var, crust_b = markers["crust"][:2]
 
@@ -2024,6 +2045,122 @@ class FaultedMesh:
             uw.function.global_evaluate(self.yield_ratio.sym[0], onto(model_xy(yield_ratio_b)))).ravel()
 
 
+def _ls_signed(xy, line):
+    """Signed distance of the points ``xy`` (Cartesian) to the polyline ``line`` (Cartesian, from above the surface
+    down), the line extended above the wall along its first segment and below its end along its last by the band:
+    + on the overriding plate's side."""
+    band = float(params.uw_levelset_band_km) / MODEL_UNIT["km"]
+    a, b = line[1] - line[0], line[-1] - line[-2]
+    ext = np.vstack([line[0] - 0.1 * a / np.linalg.norm(a), line, line[-1] + (band + 0.1) * b / np.linalg.norm(b)])
+    dist, side = segment_side(xy, ext)
+    th = float(np.arctan2(line[0, 1], line[0, 0]))
+    over = overriding_side(ext, th)
+    return np.where(side == over, 1.0, -1.0) * np.minimum(dist, band)
+
+
+def levelset_step(faults_in_use, k):
+    """The level set's step (uw_levelset): initialise phi from the fault in use when it is still all zero; gather the
+    particles within the band, grid phi (linear), smooth, contour phi = 0; keep the contour nearest the last one (or
+    the fault in use), from the surface down to the cap; every uw_levelset_reinit_every steps reset |phi| to the
+    distance from it (sign kept). Returns the record's entry. Collective."""
+    from scipy.interpolate import griddata
+    from scipy.ndimage import gaussian_filter
+    import contourpy
+    km = MODEL_UNIT["km"]
+    var = markers["phi"][0]
+    xy = np.asarray(swarm_xy(), dtype=float).reshape(-1, 2)
+    if not faults_in_use:
+        return None
+    use = np.asarray(faults_in_use[0]["points"], dtype=float)
+    use_in = line_inside(use)[0]
+    phi = np.asarray(var.array[:, 0, 0]).ravel()
+    if float(uw.utilities.gather_data(np.array([np.abs(phi).max() if phi.size else 0.0]), bcast=True).max()) == 0.0:
+        var.array[:, 0, 0] = _ls_signed(xy, use_in)          # first: from the fault in use
+        var._update()
+        phi = np.asarray(var.array[:, 0, 0]).ravel()
+        uw.pprint("  level set: phi initialised from the fault in use")
+    band = float(params.uw_levelset_band_km) / km
+    hint = float(faults_in_use[0]["theta"])
+    th = np.arctan2(xy[:, 1], xy[:, 0])
+    X, Y = r_o * (hint + wrap(th - hint)), -(r_o - np.hypot(xy[:, 0], xy[:, 1]))
+    cap = fault_depth_cap()
+    near = (np.abs(phi) < 0.999 * band) & (-Y < cap + band)
+    gx = uw.utilities.gather_data(X[near], bcast=True)
+    gy = uw.utilities.gather_data(Y[near], bcast=True)
+    gp = uw.utilities.gather_data(phi[near], bcast=True)
+    out = {"particles": int(len(gp))}
+    if len(gp) < 50:
+        out["note"] = "too few particles within the band"
+        return out
+    h = float(params.uw_levelset_grid_km) / km
+    xs = np.arange(gx.min(), gx.max() + h, h)
+    ys = np.arange(max(gy.min(), -(cap + band)), 0.0 + 1e-12, h)
+    GX, GY = np.meshgrid(xs, ys)
+    G = griddata(np.c_[gx, gy], gp, (GX, GY), method="linear")
+    G = np.where(np.isfinite(G), G, np.nan)
+    if float(params.uw_levelset_smooth_km) > 0:          # smoothing that leaves the gaps out (normalised convolution)
+        sg = float(params.uw_levelset_smooth_km) / float(params.uw_levelset_grid_km)
+        w = gaussian_filter(np.isfinite(G).astype(float), sg)
+        G = np.where(np.isfinite(G), gaussian_filter(np.nan_to_num(G), sg) / np.maximum(w, 1e-9), np.nan)
+    lines = contourpy.contour_generator(xs, ys, G).lines(0.0)
+    if not lines:
+        out["note"] = "no zero contour"
+        return out
+    ref = LS["curve"] if LS["curve"] is not None else np.c_[r_o * (hint + wrap(np.arctan2(use_in[:, 1], use_in[:, 0]) - hint)),
+                                                            -(r_o - np.hypot(use_in[:, 0], use_in[:, 1]))]
+    def score(l):                                            # the mean distance from the reference curve to this one
+        from scipy.spatial import cKDTree
+        return float(np.mean(cKDTree(l).query(ref)[0]))
+    best = min(lines, key=score)
+    out["paths"] = len(lines)
+    best = best[::-1] if best[0, 1] < best[-1, 1] else best      # from its shallow end down (its own order: it may fold)
+    deep = np.flatnonzero(-best[:, 1] > cap)
+    best = best[:deep[0] + 1] if len(deep) else best           # to the cap
+    if len(best) < 5:
+        out["note"] = "the zero contour does not reach below the surface"
+        return out
+    if best[0, 1] < 0 and -best[0, 1] < 0.1 * cap:  # the grid's last row lies up to a cell under the surface: carried
+        e = best[0] - best[min(3, len(best) - 1)]     # on to it along the contour's own direction
+        if e[1] > 0:
+            best = np.vstack([best[0] + (-best[0, 1] / e[1]) * e, best])
+    LS["curve"] = best
+    Zc = (r_o + best[:, 1:2]) * np.c_[np.cos(best[:, 0] / r_o), np.sin(best[:, 0] / r_o)]     # Cartesian
+    # against the fault in use: by depth, the distance from the contour's points to the fault's line
+    d_use = segment_side(Zc, use_in)[0] * km
+    dep = -best[:, 1] * km
+    by = {}
+    for z0 in range(0, 450, 50):
+        m = (dep >= z0) & (dep < z0 + 50)
+        if m.any():
+            by[str(z0)] = [round(float(np.median(d_use[m])), 1), round(float(d_use[m].max()), 1)]
+    top = float(best[0, 0] / r_o)
+    out.update({"top_theta": top, "top_km_from_fault": float(wrap(top - hint) * r_o * km),
+                "reach_km": float(dep.max()), "to_fault_km": by,
+                "points": np.c_[best[::2, 0] / r_o, -best[::2, 1]].round(6).tolist()})
+    if ocrust_on:                                            # the line particles on the overriding side of the contour
+        oc = np.asarray(markers["ocrust"][0].array[:, 0, 0]).ravel() > 0.5
+        sx = uw.utilities.gather_data(xy[oc, 0], bcast=True)
+        sy = uw.utilities.gather_data(xy[oc, 1], bcast=True)
+        if len(sx):
+            P = np.c_[sx, sy]
+            d, side = segment_side(P, Zc)
+            over = overriding_side(Zc, top)
+            m = d < 3.0 * float(model.fault_above_ocrust)
+            pdep = (r_o - np.hypot(P[:, 0], P[:, 1])) * km
+            share = {}
+            for z0 in range(0, 450, 50):
+                mm = m & (pdep >= z0) & (pdep < z0 + 50)
+                if mm.sum() >= 5:
+                    share[str(z0)] = round(float((side[mm] == over).mean()), 2)
+            out["line_above_share"] = share
+    if int(params.uw_levelset_reinit_every) > 0 and (k + 1) % int(params.uw_levelset_reinit_every) == 0:
+        mag = np.abs(_ls_signed(xy, Zc))
+        var.array[:, 0, 0] = np.where(phi >= 0, 1.0, -1.0) * mag
+        var._update()
+        out["reinit"] = True
+    return out
+
+
 def plate_velocities(faults):
     """Tangential surface velocity (positive toward +theta) uw_advect_offset_km on each side
     of every trench, just inside the outer wall: {name: (v at -theta side, v at +theta
@@ -2896,7 +3033,7 @@ def git_head(path):
 
 CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch", "uw_warm_newton_switch",
                 "uw_rebuild_newton_switch", "uw_picard", "uw_retry_keep", "uw_spline_side", "uw_fault_follow",
-                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
+                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_levelset", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
@@ -3199,6 +3336,14 @@ for k in range(k0, k0 + params.uw_steps):
         record["mmpde"] = move
     check, check_flags = fault_checks(faulted.faults, faults, float(rec.get("slip_max", float("nan"))))
     record["fault_check"] = check
+    if LEVELSET:
+        record["levelset"] = levelset_step(faulted.faults, k)
+        ls = record["levelset"] or {}
+        if ls.get("to_fault_km"):
+            uw.pprint(f"  level set: top {ls['top_km_from_fault']:+.0f} km from the fault's, reaches {ls['reach_km']:.0f} km; "
+                      f"to the fault (median/max km by depth) " + " ".join(f"{z}:{v[0]:.0f}/{v[1]:.0f}" for z, v in ls["to_fault_km"].items()))
+        elif ls.get("note"):
+            uw.pprint(f"  level set: {ls['note']}")
     flagged_run = flagged_run + 1 if check_flags else 0
     if check_flags:
         uw.pprint(f"  FAULT CHECK flagged ({', '.join(check_flags)}; {flagged_run} in a row): fit "
