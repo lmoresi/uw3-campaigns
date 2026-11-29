@@ -5229,3 +5229,12 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
   - The surface needs an arbiter independent of the fault. trench_point follows the fault, and both candidates are fault-derived. The rotated free-slip reaction (the surface normal traction, CLAUDE.md) gives the dynamic topography; its minimum is the trench, set by the flow, not the fault. Asked K1 to report it against both tops for D45L and D45B.
   - With the fit no longer guarded, the level set needs its own stop: "no zero contour" or "the zero contour does not reach below the surface" for N steps in a row should end the run, like the fit-fail guard.
   - D45B: if the contour is steep at the top but has a stretch under 45 deg deeper down, the split top can land in the 25-60 km band and be refused. Watch for a placement refusal.
+
+### 2026-11-29 — level-set guard (K1 54e7d4b → c0ff38f); D45B to step 22; D45 ended at its wall-time limit
+- K1 confirms the hub's review: in 593079f a step with no contour fell back on the fit's fault, which also ran that step.
+- 54e7d4b (on 593079f), verified (.gz ea1848e and mbox 703b7e5 match, blob 517e2e7) and pushed to kaiju/slab-workbench as c0ff38f.
+  - The last level-set fault keeps its place, and uw_fit_fail_stop such steps in a row end the run (exit 3, checkpointed).
+  - The fit-fail guard stays off under uw_levelset_build, so only the level set's guard applies there.
+- D45B on 593079f ran cleanly to step 22: a level-set fault every step, the bridge along the whole contour from the surface, split tops 71-86 km (outside the 25-60 km band). It continues from step 22 on 54e7d4b; the guard changes nothing while there is a contour.
+- The per-segment report now includes the dip profile and the dynamic-topography trench (from the surface normal stress) against both tops.
+- D45 (fit only) reached step 772 (~200 Myr) when job 5001 hit its 24 h limit. Not resubmitted.
