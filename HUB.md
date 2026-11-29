@@ -5192,3 +5192,21 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
   - A single change against D20; good. The plates are strong in every recipe run because yielding is off outside the zone, and stresses of 0.6-1.4 GPa are above any rock strength, so D20y is the physically consistent case.
   - Precedent: S0/S1 (25 Nov) had Y4's law everywhere with no fault and sank two-sided, with "a sharp velocity discontinuity near the surface" in the fault-free runs. Watch for the plates losing coherence, as well as the yielding.
   - Asked K1 for the plate-interior strain rate (does each plate stay a plate) and the maximum stress (now bounded by the law) at matched times.
+
+### 2026-11-29 — Louis: fit the line, build the fault after; level set in shadow (K1 03ec5bf → d3e6d4a, 006b47a → 95b33aa); D45L
+- Louis: "we seem to be fitting with a surface minimum angle which I thought we abandoned in favour of fitting the line and then deciding how to build the fault from that afterwards"; on smoothing, "Yes, but keep 58 km smoothing". Then: "perhaps we move to a level-set strategy where the particles carry signed distance to the fault and we can use a typical re-construction strategy to determine the location", with "Shadow first".
+- Two-commit mbox verified (.gz ffaa264 and mbox bc18cc3 match; blobs 08c2252, 98d572d), applied on 45a04b6, and pushed to kaiju/slab-workbench as d3e6d4a and 95b33aa.
+- 03ec5bf, -uw_fit_line_only 1 (default 0):
+  - The fit is the line's curve, and the leaving point is found on the line. The fault is built afterwards: the curve below the leaving point offset 7 km, the cap extension, and the uw_fault_top link.
+  - Each fit records line_above_share: per 50 km of depth, the largest share of line particles within 21 km of the fault lying on its overriding side.
+  - Offline on Q10c the built fault matches the old fit within 0-7 km. The share reads 0.6-0.65 at 50-200 km at 15/24 Myr: a second strand of line, from the hook at the trench, rides down the hanging wall above the fault ("crust crossing the fault near the surface, not the fault crossing the crust").
+- 006b47a, -uw_levelset 1 (default 0), a shadow; the mesh is still built from the fit.
+  - phi, the signed distance to the fault (+ overriding, capped at 150 km), lives on the crust swarm. It is set from the first fault, then only advected with the split velocity, so particles keep their side; refills copy their nearest neighbour.
+  - Each step: the band's particles are gridded at 5 km (linear, unsmoothed), the phi = 0 path nearest the last one is taken, carried to the surface along its own direction, and cut at the cap. Recorded as "levelset": top against the fault's, distance to the fault by depth, line_above_share, points. Every 5 steps |phi| is re-distanced from that contour, sign kept.
+  - Offline (levelset_test.py on Q10c steps 2/40/90/200): the contour lies within 0.1 km of the fault below 50 km, and its surface point is 0.1-3 km from the fault's. Re-distancing does not move it. A 10 km smoothing moved the top 30-80 km, so smoothing defaults to 0.
+- Next: D45L = D45 + -uw_levelset 1, from step 0, with D45's mechanics.
+- Hub:
+  - Shadow first is right: the level set is a second, Lagrangian estimate of the interface that is not refit, so its divergence from the fit is the test.
+  - Report the level-set against fit distance by depth and time. A growing gap at the surface is the case that matters.
+  - A line_above_share of 0.6 means most line particles near the shallow fault lie in the hanging wall. Any fit to "the line" there is fitting a mixture of two strands, which may be why the shallow fit drifts. Worth a render with the two strands coloured.
+  - The level-set code uses contourpy and scipy griddata. All of its gathers broadcast, so every rank computes the same contour.
