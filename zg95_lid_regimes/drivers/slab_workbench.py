@@ -398,6 +398,13 @@ params = uw.Params(
                                 #   plate, not the incoming plate's own crust); a passive radial link carries the spine to
                                 #   the surface (it is the curve bridge's run: give uw_bridge_weak 1 for none); the split
                                 #   and the damage zone start there
+    uw_levelset_from_km="",     # "D1,D2,...": the boundary from the slab side (Louis, 2026-11-30: "the discontinuity chops up
+                                #   the material around it. The idea of the level set is that it has information from
+                                #   further away which still defines the fault"; "The neutral fibre of the slab is a good
+                                #   plate to define a slab coordinate line ... Or multiple lines"): each contour
+                                #   phi = -D (slab side, in material the split does not chop) moved D along the field's
+                                #   gradient toward phi = 0; the boundary is their average (record "spread_km": their
+                                #   largest distance apart). Empty: the zero contour itself
     uw_levelset_band_km=150.0,  #   |phi| is capped at this; the particles within it reconstruct the contour
     uw_levelset_reinit_every=5,
     uw_levelset_grid_km=5.0,    #   the grid phi is interpolated onto for contouring
@@ -2174,17 +2181,51 @@ def levelset_step(faults_in_use, k, fit=None):
         sg = float(params.uw_levelset_smooth_km) / float(params.uw_levelset_grid_km)
         w = gaussian_filter(np.isfinite(G).astype(float), sg)
         G = np.where(np.isfinite(G), gaussian_filter(np.nan_to_num(G), sg) / np.maximum(w, 1e-9), np.nan)
-    lines = contourpy.contour_generator(xs, ys, G).lines(0.0)
+    from scipy.spatial import cKDTree
+    gen = contourpy.contour_generator(xs, ys, G)
+    lines = gen.lines(0.0)
     if not lines:
         out["note"] = "no zero contour"
         return out
     ref = LS["curve"] if LS["curve"] is not None else np.c_[r_o * (hint + wrap(np.arctan2(use_in[:, 1], use_in[:, 0]) - hint)),
                                                             -(r_o - np.hypot(use_in[:, 0], use_in[:, 1]))]
     def score(l):                                            # the mean distance from the reference curve to this one
-        from scipy.spatial import cKDTree
         return float(np.mean(cKDTree(l).query(ref)[0]))
     best = min(lines, key=score)
     out["paths"] = len(lines)
+    froms = [float(v) for v in str(params.uw_levelset_from_km).replace(",", " ").split() if v.strip()]
+    if froms:
+        # the boundary from the slab side: each phi = -D contour moved D along the unit gradient toward phi = 0
+        Gf = np.nan_to_num(G)
+        gyy, gxx = np.gradient(Gf, h)
+        ests = []
+        for D in froms:
+            Dm = D / km
+            cand = gen.lines(-Dm)
+            if not cand:
+                continue
+            c = min(cand, key=lambda l: float(np.mean(cKDTree(l).query(best)[0])))
+            ix = np.clip(np.round((c[:, 0] - xs[0]) / h).astype(int), 0, len(xs) - 1)
+            iy = np.clip(np.round((c[:, 1] - ys[0]) / h).astype(int), 0, len(ys) - 1)
+            nrm = np.c_[gxx[iy, ix], gyy[iy, ix]]
+            nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)[:, None]
+            ests.append(c + Dm * nrm)
+        if ests:
+            base = ests[len(ests) // 2]
+            stack, spread = [base], np.zeros(len(base))
+            for e in ests:
+                if e is base:
+                    continue
+                d, k = cKDTree(e).query(base)
+                ok = d < 0.01                                # within 29 km: the same stretch of boundary
+                q = np.where(ok[:, None], e[k], base)
+                stack.append(q)
+                spread = np.maximum(spread, np.where(ok, d, 0.0))
+            best = np.mean(stack, axis=0)
+            dep_b = -best[:, 1]
+            mm = (dep_b > 0.01) & (dep_b < cap)
+            out["spread_km"] = round(float(np.max(spread[mm]) * km) if mm.any() else float("nan"), 1)
+            out["from_km"] = froms
     best = best[::-1] if best[0, 1] < best[-1, 1] else best      # from its shallow end down (its own order: it may fold)
     deep = np.flatnonzero(-best[:, 1] > cap)
     best = best[:deep[0] + 1] if len(deep) else best           # to the cap
@@ -3142,7 +3183,7 @@ def git_head(path):
 
 CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch", "uw_warm_newton_switch",
                 "uw_rebuild_newton_switch", "uw_picard", "uw_retry_keep", "uw_spline_side", "uw_fault_follow",
-                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_yield_zone_to_surface", "uw_levelset", "uw_levelset_init", "uw_levelset_fault_top_km", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
+                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_yield_zone_to_surface", "uw_levelset", "uw_levelset_init", "uw_levelset_fault_top_km", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_from_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
