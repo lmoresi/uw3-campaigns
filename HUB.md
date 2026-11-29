@@ -5210,3 +5210,22 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
   - Report the level-set against fit distance by depth and time. A growing gap at the surface is the case that matters.
   - A line_above_share of 0.6 means most line particles near the shallow fault lie in the hanging wall. Any fit to "the line" there is fitting a mixture of two strands, which may be why the shallow fit drifts. Worth a render with the two strands coloured.
   - The level-set code uses contourpy and scipy griddata. All of its gathers broadcast, so every rank computes the same contour.
+
+### 2026-11-29 — D45L: the level set and the fit part at the surface; build the mesh from the level set (K1 593079f → 767cba6); D45B
+- D45L, 0-33 Myr, 114 steps, no frozen fits.
+  - The level set lies within 0-5 km of the fitted fault below 100 km.
+  - At the surface they part steadily: the level-set top lies toward the overriding plate by 16 / 82 / 158 / 181 km at 7.5 / 15 / 25 / 33 Myr.
+  - The level set rises at ~60-70 deg to the surface at the overriding plate's edge (the trench's cold downwarp). The fit's top runs out on the incoming plate at 5-10 deg.
+  - trench_point cannot arbitrate: it follows the fault's own top to 0 km.
+  - The red (phi > 0) crust, the hook and the hanging-wall strand, was on the overriding side when phi was set; the fit's straight top run passes under a short stretch of the line near the trench. So that crust starts above the fault, rather than crossing it. Render: launch/movies/levelset_line.py.
+- Louis: "Yeah, keep going with this parh" (build the mesh from the level set).
+- 593079f (on 006b47a), verified (.gz 2c31c42 and mbox b137b9c match, blob 430b518) and pushed to kaiju/slab-workbench as 767cba6. -uw_levelset_build 1:
+  - The zero contour is smoothed along its length (20 km running mean, ends kept), ended at the cap, given a stub above the wall, resampled at the rung spacing, and used as the fault the next mesh is built from (locator "levelset").
+  - There is no leaving point, so the curve bridge and the damage zone follow the whole contour.
+  - The fit runs on for comparison (levelset.to_fit_km, fit_top_km), and its failures stop nothing.
+  - Offline: the built fault's surface point is within 0.01 deg of the contour's, dip within 0.6 deg, distance median 0.0-0.1 km and at most 4 km at bends.
+- Run D45B from step 0 = D45 + -uw_levelset 1 -uw_levelset_build 1. D45L carries on as the shadow comparison.
+- Hub:
+  - The surface needs an arbiter independent of the fault. trench_point follows the fault, and both candidates are fault-derived. The rotated free-slip reaction (the surface normal traction, CLAUDE.md) gives the dynamic topography; its minimum is the trench, set by the flow, not the fault. Asked K1 to report it against both tops for D45L and D45B.
+  - With the fit no longer guarded, the level set needs its own stop: "no zero contour" or "the zero contour does not reach below the surface" for N steps in a row should end the run, like the fit-fail guard.
+  - D45B: if the contour is steep at the top but has a stretch under 45 deg deeper down, the split top can land in the 25-60 km band and be refused. Watch for a placement refusal.
