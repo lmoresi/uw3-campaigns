@@ -5259,3 +5259,13 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
      - Now: "weak melange (x0.001)".
      - M1's near-surface decoupling rests on which is true. Asked K1 to settle it from the code.
   3. A split top at 22 km sits next to the refused band: B20 was refused at 24 km at step 29. If the contour's 22 km crossing deepens, placement can refuse. Watch it.
+
+### 2026-11-29 — the melange is not weak (settled from the code); M1 aborted; -uw_yield_zone_to_surface (K1 4aeb2f4 → c544ec4); M1 restarted
+- Settled: crust_factor_on returns 1 - (1 - uw_crust_weak) x marker, so uw_crust_weak is the factor, and 0.999 leaves the melange at x0.999, not weakened. The 25/27 Nov record is right; K1's "x0.001" was wrong.
+- So M1 as submitted (job 5008) had nothing weak or yieldable over its top 22 km: split from 22 km, no bridge, damage zone from the leaving point. K1 cancelled it within minutes; the directory is renamed M1_welded_aborted.
+- 4aeb2f4 (on e3590a0), verified (.gz 33b86bd and mbox d976185 match, blob 4f4bc6a) and pushed to kaiju/slab-workbench as c544ec4. -uw_yield_zone_to_surface 1: with the curve machinery, the damage zone (the recipe's yield law, 40 km either side) follows the boundary's whole line from the surface. There is no imposed weakening; the 28 Nov stress renders show that rock reaching the law by itself. The split still starts at 22 km.
+- M1 restarts from step 0 with this option. Per-segment report as agreed: line_offset_km (fidelity only), minimum bend radius against D45's ~200 km, kin_check decoupling at 100/200/300 km, the dynamic-topography trench against the boundary's surface point, and a render every segment. K1 watches the first rebuilds for the 22 km split top near the band.
+- Hub:
+  - Above 22 km the plates are now coupled by rock at the yield law (50 MPa + 3 MPa/km, so about 50-116 MPa over 0-22 km). That is a physical choice rather than an imposed weakness, which fits Louis's "simpler".
+  - The 7/13 Nov records (a fault stopped short chokes subduction) still apply. Compare M1's convergence over the first 10 Myr with D45 and Q10c at matched times.
+  - D20y (the same law everywhere) bears on this directly: if Louis adopts it, the "damage zone" stops being a separate mechanism. Its result should come before more zone-specific options.
