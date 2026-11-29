@@ -377,6 +377,12 @@ params = uw.Params(
                                 #   use ("levelset" in the record); every uw_levelset_reinit_every steps each particle's
                                 #   |phi| is reset to its distance from that contour, its sign kept. A shadow: the mesh
                                 #   is still built from the fit
+    uw_levelset_build=0,        # 1 (Louis, 2026-11-29, on D45L's level set surfacing at the overriding plate's edge while
+                                #   the fit's top ran out along the incoming plate: "keep going with this path"): the
+                                #   level set's zero contour, smoothed along its length (uw_levelset_build_smooth_km),
+                                #   is the fault the next mesh is built from; the fit runs on for comparison only
+                                #   ("to_fit_km" in the record) and its failures stop nothing
+    uw_levelset_build_smooth_km=20.0,  # a running mean along the contour over this length (its ends kept)
     uw_levelset_band_km=150.0,  #   |phi| is capped at this; the particles within it reconstruct the contour
     uw_levelset_reinit_every=5,
     uw_levelset_grid_km=5.0,    #   the grid phi is interpolated onto for contouring
@@ -2058,7 +2064,49 @@ def _ls_signed(xy, line):
     return np.where(side == over, 1.0, -1.0) * np.minimum(dist, band)
 
 
-def levelset_step(faults_in_use, k):
+def levelset_fault(best):
+    """The fault from the level set's contour (map coordinates, from the surface down): smoothed along its length by a
+    running mean over uw_levelset_build_smooth_km (its ends kept), with a stub above the wall along its first
+    direction, resampled at the rung spacing in the plane; theta, dip and depth as the fit gives them."""
+    km = MODEL_UNIT["km"]
+    s = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(best, axis=0), axis=1))]
+    h = 0.5 * float(params.uw_levelset_grid_km) / km
+    t = np.arange(0.0, s[-1] + 1e-12, h)
+    c = np.c_[np.interp(t, s, best[:, 0]), np.interp(t, s, best[:, 1])]
+    n = max(1, int(round(float(params.uw_levelset_build_smooth_km) / km / h / 2)))
+    if len(c) > 2 * n + 2:
+        cs = c.copy()
+        for i in range(n, len(c) - n):
+            cs[i] = c[i - n:i + n + 1].mean(axis=0)
+        c = cs
+    cap = fault_depth_cap()
+    deep = np.flatnonzero(-c[:, 1] >= cap)
+    if len(deep) and deep[0] > 0:                            # ends at the cap exactly
+        j = int(deep[0])
+        f = (cap + c[j - 1, 1]) / (c[j - 1, 1] - c[j, 1])
+        c = np.vstack([c[:j], c[j - 1] + f * (c[j] - c[j - 1])])
+    d = c[min(4, len(c) - 1)] - c[0]
+    d = d / np.linalg.norm(d)
+    if d[1] >= 0:
+        return None
+    wall = c[0] - (-c[0, 1] / -d[1]) * d if c[0, 1] < 0 else c[0]
+    pol = np.vstack([wall - (0.02 / max(-d[1], 1e-6)) * d, wall, c[1:]])
+    radius = r_o + pol[:, 1]
+    poly = resample_polyline(np.c_[radius * np.cos(pol[:, 0] / r_o), radius * np.sin(pol[:, 0] / r_o)], S, 1)
+    rp = np.hypot(poly[:, 0], poly[:, 1])
+    k = int(np.argmax(rp <= r_o))
+    wk = (rp[k - 1] - r_o) / max(rp[k - 1] - rp[k], 1e-12)
+    at_wall = poly[k - 1] + wk * (poly[k] - poly[k - 1])
+    theta_t = float(np.arctan2(at_wall[1], at_wall[0]))
+    below = poly[np.argmin(np.abs(r_o - rp - 0.03))]
+    r_hat = at_wall / np.linalg.norm(at_wall)
+    down = (below - at_wall) / max(np.linalg.norm(below - at_wall), 1e-12)
+    dip = float(np.degrees(np.arctan2(-down @ r_hat, down @ np.array([-r_hat[1], r_hat[0]]))))
+    return {"points": poly.tolist(), "theta": theta_t, "dip": dip, "depth": float((r_o - rp).max()),
+            "locator": "levelset", "spline_top_dip": float(np.degrees(np.arctan2(-d[1], abs(d[0]))))}
+
+
+def levelset_step(faults_in_use, k, fit=None):
     """The level set's step (uw_levelset): initialise phi from the fault in use when it is still all zero; gather the
     particles within the band, grid phi (linear), smooth, contour phi = 0; keep the contour nearest the last one (or
     the fault in use), from the surface down to the cap; every uw_levelset_reinit_every steps reset |phi| to the
@@ -2134,6 +2182,17 @@ def levelset_step(faults_in_use, k):
         if m.any():
             by[str(z0)] = [round(float(np.median(d_use[m])), 1), round(float(d_use[m].max()), 1)]
     top = float(best[0, 0] / r_o)
+    if fit:                                                  # against the fit (with uw_levelset_build: for comparison)
+        fl = line_inside(np.asarray(fit[0]["points"], dtype=float))[0]
+        d_fit = segment_side(Zc, fl)[0] * km
+        byf = {}
+        for z0 in range(0, 450, 50):
+            m = (dep >= z0) & (dep < z0 + 50)
+            if m.any():
+                byf[str(z0)] = [round(float(np.median(d_fit[m])), 1), round(float(d_fit[m].max()), 1)]
+        out.update({"to_fit_km": byf, "fit_top_km": float(wrap(float(fit[0]["theta"]) - top) * r_o * km)})
+    if int(params.uw_levelset_build):
+        LS["built"] = levelset_fault(best)
     out.update({"top_theta": top, "top_km_from_fault": float(wrap(top - hint) * r_o * km),
                 "reach_km": float(dep.max()), "to_fault_km": by,
                 "points": np.c_[best[::2, 0] / r_o, -best[::2, 1]].round(6).tolist()})
@@ -3033,7 +3092,7 @@ def git_head(path):
 
 CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch", "uw_warm_newton_switch",
                 "uw_rebuild_newton_switch", "uw_picard", "uw_retry_keep", "uw_spline_side", "uw_fault_follow",
-                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_levelset", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
+                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_levelset", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
@@ -3266,7 +3325,8 @@ for k in range(k0, k0 + params.uw_steps):
         if found is None:
             uw.pprint(f"  {FIT_NAME}: no slab top reaching the cap from the surface; the fault keeps its place")
             fit_fails += 1
-            if faults and int(params.uw_fit_fail_stop) > 0 and fit_fails >= int(params.uw_fit_fail_stop) and not stopped:
+            if (faults and int(params.uw_fit_fail_stop) > 0 and fit_fails >= int(params.uw_fit_fail_stop) and not stopped
+                    and not (LEVELSET and int(params.uw_levelset_build))):
                 stopped = (f"the fit failed {fit_fails} times in a row to step {step}: the fault was left where an old "
                            f"fit put it; see the fit's message above")
             if not faults and not stopped:
@@ -3337,7 +3397,12 @@ for k in range(k0, k0 + params.uw_steps):
     check, check_flags = fault_checks(faulted.faults, faults, float(rec.get("slip_max", float("nan"))))
     record["fault_check"] = check
     if LEVELSET:
-        record["levelset"] = levelset_step(faulted.faults, k)
+        record["levelset"] = levelset_step(faulted.faults, k, fit=faults)
+        if int(params.uw_levelset_build) and faults and LS.get("built"):
+            faults[0].update(LS["built"])                    # the next mesh is built on the level set's contour
+            for key in ("spline_trench_depth",):              # the fit's leaving point does not apply to it
+                faults[0].pop(key, None)
+            LS["built"] = None
         ls = record["levelset"] or {}
         if ls.get("to_fault_km"):
             uw.pprint(f"  level set: top {ls['top_km_from_fault']:+.0f} km from the fault's, reaches {ls['reach_km']:.0f} km; "
