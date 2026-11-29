@@ -226,6 +226,11 @@ params = uw.Params(
                                 #   on above the surface over the incoming plate, so the zone took in its top before the
                                 #   trench)
     uw_yield_zone_km=40.0,      #   its width from the fault's line
+    uw_yield_zone_to_surface=0,  # 1 (with uw_bridge_kind curve): the damage zone follows the fault's line from the surface,
+                                #   not only from the leaving point down. M1 (2026-11-30): uw_crust_weak 0.999 is a factor
+                                #   (x0.999, no weakening), so with the split from 22 km nothing near the trench could yield
+                                #   and the top 22 km was welded; the stress renders (28 Nov) show that rock reaching the
+                                #   yield law by itself
     uw_yield_zone_depth_km=0.0,  #  only shallower than this; 0: along the whole fault
     uw_yield_damage=0.0,        #   > 0: damaged rock yields too, wherever the flow takes it, by the zone's law: plastic
                                 #   strain at least this, partly below it (the zone's weight is min(strain / this, 1)).
@@ -1690,7 +1695,7 @@ class FaultedMesh:
             by_name = {f["name"]: f for f in self.faults}
             for name, (spine, trace) in self.pieces.items():
                 line, th = line_inside(spine)
-                if BRIDGE == "curve":                # the flat run to the surface is tracked only: no damage zone on it
+                if BRIDGE == "curve" and not int(params.uw_yield_zone_to_surface):   # the flat run: no damage zone on it
                     line = below_leaving(by_name[name], spine)
                 dist, side = segment_side(centroids, line)
                 keep = dist < float(model.yield_zone)
@@ -3137,7 +3142,7 @@ def git_head(path):
 
 CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch", "uw_warm_newton_switch",
                 "uw_rebuild_newton_switch", "uw_picard", "uw_retry_keep", "uw_spline_side", "uw_fault_follow",
-                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_levelset", "uw_levelset_init", "uw_levelset_fault_top_km", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
+                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_yield_zone_to_surface", "uw_levelset", "uw_levelset_init", "uw_levelset_fault_top_km", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
