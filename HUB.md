@@ -5353,3 +5353,13 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - Runs Q10t/Q17t from step 0 = Q10s/Q17s + -uw_fault_above_ocrust_km 17.4 -uw_fault_top surface (17 km ladder in both until W1's fix).
 - Evolution render for Louis: launch/movies/slab_sector.py on Q17c steps 2-252. To 84 Myr the slab passes 670, then the upper slab ramps to a ~1,200 km flat segment at ~40 km beneath the strip.
 - Hub, for investigation: Q10t against Q10s changes two things, the top and the offset (7 → 17.4 km). The offset moves the split 12-14 km up along the whole slab top, into the crust and melange, not only at the surface. A difference at depth between Q10t and Q10s may be the offset, not the top.
+
+### 2026-11-30 — attach the fault to the surface (K1 770148a → 9fceab4); Q10u/Q17u replace Q10t/Q17t
+- Louis: "The behaviour of the fault seems fine, but we really do need to attach it to the surface as soon as we can. I am not sure about the best curve to fit in that case." Of the three joins K1 offered (a fillet of radius R; a bend from a chosen depth over the shortest distance the mesh can carry; attaching at the material trench): "Let's try this one, then", taken as the second (K1's recommendation). Recorded in DECISIONS.
+- 770148a (on 6883150), verified (.gz ec8ed65 and mbox 639fb18 match, blob 7e088bb) and pushed to kaiju/slab-workbench as 9fceab4. -uw_fault_top attach:
+  - The fitted curve from the cap up to -uw_fault_attach_km (20 km), then a cubic in depth against distance from the curve's depth and dip there to the surface, arriving horizontal.
+  - It is the shortest join whose radius of curvature stays at or above -uw_fault_attach_radius_km (0 = two rungs, 2S). If none fits, the curve itself to the surface.
+  - The split still starts at the leaving point.
+- Offline (attach_compare.py, Q17c checkpoints): the join is 61-69 km long at 19/40/67/84 Myr, where "surface" ran 123/186/274/590 km to the boundary. At 84 Myr it meets the surface at the hook of dragged crust (the overriding plate's edge). Below 20 km the two are the same curve.
+- Q10t/Q17t (job 5015, a few steps in) stopped as superseded. Q10u/Q17u from step 0 = Q10t/Q17t + -uw_fault_top attach. Still differ from Q10s/Q17s in both the top and the 17.4 km offset.
+- Hub, for investigation: the join's surface point is set by the 20 km depth and dip plus the radius limit, not by the flow. Compare where it lands with the dynamic-topography trench and the overriding plate's edge over time. At 84 Myr it already lands at the hook.
