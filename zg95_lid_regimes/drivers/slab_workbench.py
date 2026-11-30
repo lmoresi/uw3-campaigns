@@ -421,7 +421,14 @@ params = uw.Params(
                                 #   ("line_above_share": ~0 above the line, toward 1 where the fault crossed the crust).
                                 #   0: the fault offset first and its top found on the offset curve (every run before)
     uw_fault_above_ocrust_km=7.0,  # uw_fault_follow ocrust: the fault this far above the line
-    uw_fault_top="tangent",     # how the fault reaches the surface from where the fitted curve leaves the incoming plate
+    uw_fault_top="tangent",     # "surface" (Louis, 2026-11-30: the fit should follow "the slab top and the free surface";
+                                #   "fit this to the upper boundary of the domain ... The upper boundary part of the fault is
+                                #   not modelled mechanically"): above the leaving point the fault is the fitted curve
+                                #   itself, up to where it reaches the domain's upper boundary (depth 0: the circle in the
+                                #   annulus), no straight run. Meant with uw_fault_above_ocrust_km = uw_ocrust_depth_km, so
+                                #   the fault is the subducting plate's own upper surface and its flat part lies on the
+                                #   boundary; with the curve split only below the leaving point (uw_bridge_kind curve).
+                                #   Otherwise: how the fault reaches the surface from where the fitted curve leaves the incoming plate
                                 #   (one melange thickness below the curve's level on the plate). "tangent" (every run to
                                 #   2026-11-18): on along the curve's tangent there to the wall; on a gently bending plate
                                 #   this run has no bound (Y6o, 2026-11-18: 355 km at 3.4 deg). Louis, 2026-11-18: "There
@@ -691,8 +698,8 @@ def below_leaving(fault, spine):
     k = int(np.argmax(d >= float(z) - 1e-9))
     return spine[k:]
 FAULT_TOP = str(params.uw_fault_top)
-if FAULT_TOP not in ("tangent", "plate", "bounded"):
-    raise ValueError(f"-uw_fault_top must be tangent, plate or bounded, not {FAULT_TOP!r}")
+if FAULT_TOP not in ("tangent", "plate", "bounded", "surface"):
+    raise ValueError(f"-uw_fault_top must be tangent, plate, bounded or surface, not {FAULT_TOP!r}")
 JUMP_RUNGS = float(params.uw_fault_jump_rungs)
 
 
@@ -1501,6 +1508,24 @@ def crust_spline_points(faults):
         wall = np.array([Xp, 0.0])
         extra.update({"spline_plate_theta": Xp / r_o, "spline_plate_dvdx": float(g.max()),
                       "spline_join_depth": float(-seg[0, 1])})
+    elif FAULT_TOP == "surface":                     # the curve itself up to the upper boundary (depth 0), no straight run
+        up = F[:kt + 1][::-1]                        # from the leaving point back toward the incoming plate
+        dz = -up[:, 1]
+        hit = np.flatnonzero(dz <= 0.0)
+        if len(hit) and hit[0] > 0:
+            j = int(hit[0])
+            fr = dz[j - 1] / max(dz[j - 1] - dz[j], 1e-12)
+            wall = up[j - 1] + fr * (up[j] - up[j - 1])
+            wall[1] = 0.0
+            top = up[1:j][::-1]
+        else:                                        # the curve stays below the boundary: its shallowest point, raised
+            j = int(np.argmin(dz))
+            wall = np.array([up[j, 0], 0.0])
+            top = up[1:j + 1][::-1]
+        if len(top):
+            seg = np.vstack([top, seg])
+        extra["spline_surface_run"] = float(np.linalg.norm(np.diff(np.vstack([wall, seg[:len(top) + 1]]), axis=0),
+                                                           axis=1).sum())
     if FAULT_TOP != "tangent":                       # the link from the surface point to the curve
         to_wall = float(np.linalg.norm(seg[0] - wall))
         d = (seg[0] - wall) / to_wall
