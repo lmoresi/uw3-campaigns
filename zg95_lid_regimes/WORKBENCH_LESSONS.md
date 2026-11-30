@@ -64,3 +64,11 @@ Rules marked *ruled* are Louis's decisions; the rest are findings.
 `fault_on_slab.py` (top drift), `kin_check.py` (decoupling at the fault), `plate_budget.py` (convergence, fault share, slab
 tip), the fit counts, and the record's `fault_check` (fit, top, slip ratio; the thermal slab check over-reads where cold
 lithosphere is dragged down).
+
+## Caveat (30 Nov): the "10 km box" runs had a 17 km fault ladder
+
+The base option file sets `-uw_spacing 0.005859375` (17 km), which overrides the default rung spacing (one cell of the
+focus box). Every "10 km box" run to 30 Nov (R6, Q10, Q10b, Q10c, B, C, D, M) built its fault with 17 km rungs and a
+band ~42 km wide (2S x 1.25) on a 10 km mesh. So Q10c against Q17c refined the cells, not the fault: "the 10 km box
+does not change it" holds only for the cells. The wide band also made the placement refuse split tops 25-60 km deep
+(its cavity reached the surface). From Q10s (30 Nov) the box runs pass `-uw_spacing 0`.
