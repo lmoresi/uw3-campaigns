@@ -827,3 +827,18 @@ Measured here, not inherited.
 - 2026-11-27: MMPDE 1.3.0 (#90) merged and deposited as 10.6084/m9.figshare.33241170.v4 (new-version dispatch; identifiers #99; History DOI #100). The v4 PDF is clean (no banner, no comments block). #98 (fault-note publication timestamp) merged after approving its held checks.
 - 2026-11-27: textbook (Computational Geodynamics Primer) restarted in a wombat session "W Textbook" (session_01HxWvn7EzMowEQ4ZteSHc8e); hub sent the background brief (state of the repo, sources in EatYourWords/, read-only build check and disk search while waiting). Louis sets the content priorities.
 - 2026-11-30: underworld3 #1316 (docs/tutorial-equation-fixes): viscous stress eta/2 -> eta in tutorials 6, 8, 15 and the SNES_Stokes / SNES_NavierStokes docstrings; advection sign in 8 and 15; tutorial titles 5-11 renumbered to their files. Asked by W Textbook for Louis's talk deck. Left alone and flagged in the PR: constitutive-models-theory.md Voigt example (eta, eta, eta/2), consistent with tau = eta edot rather than 2 eta edot.
+- 2026-11-30: **Talk decks, underworld3 #1317** (W Textbook; branch docs/presentations-mkslides): MkSlides
+  reveal.js decks in docs/presentations/ (`slides` pixi env; docs-build also builds them into
+  docs/_build/html/presentations/NAME/); Quarto scaffolding removed. Decks: underworld3-fe-code and
+  underworld3-quickstart-ai (Louis Moresi and Stuart Clark, after Stuart's draft). Merge order: #1316 (tutorial
+  equation fixes) first; after Binder rebuilds, retake docs/presentations/figures/binder-notebook.png (tutorial 8,
+  cropped below the browser bar, ~1500 px). Both need Louis's admin merge; no RTD PR previews.
+  LAUNCH NOTE (talk order): 1. Primer, FEM first look:
+  https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/slides/fem-introduction/ (live, 200)
+  2. https://underworld3.readthedocs.io/en/latest/presentations/underworld3-fe-code/ (404 until #1317 merges)
+  3. https://underworld3.readthedocs.io/en/latest/presentations/underworld3-quickstart-ai/ (same)
+  Keys: S speaker notes, F full screen, Esc overview, down arrow for detail slides (FE deck).
+  Fallback: `pixi run -e slides docs-slides-serve NAME` then http://localhost:8000/, or
+  `pixi run -e slides docs-slides` then docs/presentations/_build/NAME/index.html. Needs internet (KaTeX, fonts,
+  Binder badge, Stuart's figure hotlinked from his repo pending his OK to copy). Hub watches #1316 and #1317 and
+  checks both RTD URLs after the merge.
