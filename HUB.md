@@ -5338,3 +5338,18 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - The 10 km band (-uw_spacing 0) was refused at Q10s's first placement: split top 24 km, "the ribbon's cavity reached the domain wall". The same 24 km top always placed with the 17 km band, as outcropping. The narrower band moves the refused interval shallower; it does not remove it.
   - Added to W1's case via H1. Reproducer: runs/wb_s0/Q10s_band10km_refused, step 0 (job 5013).
 - Q10s resumes on the 17 km band from step 114 (job 5014). Q17s continues in 5013. The 10 km band waits for W1's fix.
+
+### 2026-11-30 — the fault's flat part on the domain's upper boundary (K1 6883150 → d1637db); lessons caveat (b4d366c → 1bb27fd); Q10t/Q17t
+- Louis, on Q17c's refused fault (its tangent run at 0.7 deg ran 1,750 km beneath the incoming plate): "the asymptote far from the slab is clearly not the upper surface of the domain".
+- On the fault on the plate's own surface: "Agreed, but also fit this to the upper boundary of the domain (flat in Cartesian or in the circle for the annulus). The upper boundary part of the fault is not modelled mechanically". Recorded in DECISIONS.
+- Two-commit mbox verified (.gz 6219d77 and mbox d17c8ce match), split by branch:
+  - b4d366c (WORKBENCH_LESSONS.md, the 17 km ladder caveat) → zg95-annulus-for-kaiju 1bb27fd (blob 21a9fd1).
+  - 6883150 (-uw_fault_top surface, blob 6c7a129) → kaiju/slab-workbench d1637db. Above the leaving point the fault is the fitted curve itself, cut where it reaches depth 0 (the outer circle); no straight run. Meant with -uw_fault_above_ocrust_km 17.4 (= ocrust depth, so the fault lies on the subducting plate's surface and its flat part lies on the boundary) and the curve split only below the leaving point.
+- Offline (fit_shape_test.py, Q17c checkpoints):
+  - The split starts at 11 km at every step.
+  - The curve on to the boundary runs 59 km at 2 Myr, 186 at 40, 274 at 67, 590 at 84.
+  - At the refused step 253 it does not jump (10.9 deg dip, as at 252), where the tangent fit moved its top ~1,000 km.
+  - The new fault lies 12-14 km above the old one (the offset change).
+- Runs Q10t/Q17t from step 0 = Q10s/Q17s + -uw_fault_above_ocrust_km 17.4 -uw_fault_top surface (17 km ladder in both until W1's fix).
+- Evolution render for Louis: launch/movies/slab_sector.py on Q17c steps 2-252. To 84 Myr the slab passes 670, then the upper slab ramps to a ~1,200 km flat segment at ~40 km beneath the strip.
+- Hub, for investigation: Q10t against Q10s changes two things, the top and the offset (7 → 17.4 km). The offset moves the split 12-14 km up along the whole slab top, into the crust and melange, not only at the surface. A difference at depth between Q10t and Q10s may be the offset, not the top.
