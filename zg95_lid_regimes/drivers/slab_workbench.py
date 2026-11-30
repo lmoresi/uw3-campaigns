@@ -421,7 +421,15 @@ params = uw.Params(
                                 #   ("line_above_share": ~0 above the line, toward 1 where the fault crossed the crust).
                                 #   0: the fault offset first and its top found on the offset curve (every run before)
     uw_fault_above_ocrust_km=7.0,  # uw_fault_follow ocrust: the fault this far above the line
-    uw_fault_top="tangent",     # "surface" (Louis, 2026-11-30: the fit should follow "the slab top and the free surface";
+    uw_fault_attach_km=20.0,    # uw_fault_top attach: the depth from which the fault leaves the fitted curve for the surface
+    uw_fault_attach_radius_km=0.0,  # uw_fault_top attach: the join's least radius of curvature (0: two rungs, 2 x S)
+    uw_fault_top="tangent",     # "attach" (Louis, 2026-11-30: "we really do need to attach it to the surface as soon as we
+                                #   can"): the fitted curve from the cap up to uw_fault_attach_km, then a cubic (depth
+                                #   against distance) that starts with the curve's depth and dip there and meets the
+                                #   surface horizontal, as short as its curvature allows (radius >= uw_fault_attach_radius_km);
+                                #   the sag of the plate above that depth is left to the free surface. Meant with
+                                #   uw_fault_above_ocrust_km = uw_ocrust_depth_km and the split only below the leaving point.
+                                #   "surface" (Louis, 2026-11-30: the fit should follow "the slab top and the free surface";
                                 #   "fit this to the upper boundary of the domain ... The upper boundary part of the fault is
                                 #   not modelled mechanically"): above the leaving point the fault is the fitted curve
                                 #   itself, up to where it reaches the domain's upper boundary (depth 0: the circle in the
@@ -698,8 +706,8 @@ def below_leaving(fault, spine):
     k = int(np.argmax(d >= float(z) - 1e-9))
     return spine[k:]
 FAULT_TOP = str(params.uw_fault_top)
-if FAULT_TOP not in ("tangent", "plate", "bounded", "surface"):
-    raise ValueError(f"-uw_fault_top must be tangent, plate, bounded or surface, not {FAULT_TOP!r}")
+if FAULT_TOP not in ("tangent", "plate", "bounded", "surface", "attach"):
+    raise ValueError(f"-uw_fault_top must be tangent, plate, bounded, surface or attach, not {FAULT_TOP!r}")
 JUMP_RUNGS = float(params.uw_fault_jump_rungs)
 
 
@@ -1526,6 +1534,58 @@ def crust_spline_points(faults):
             seg = np.vstack([top, seg])
         extra["spline_surface_run"] = float(np.linalg.norm(np.diff(np.vstack([wall, seg[:len(top) + 1]]), axis=0),
                                                            axis=1).sum())
+    elif FAULT_TOP == "attach":                      # the curve to uw_fault_attach_km, a cubic from there to the surface
+        za = float(params.uw_fault_attach_km) / MODEL_UNIT["km"]
+        Rm = (float(params.uw_fault_attach_radius_km) / MODEL_UNIT["km"]) if float(params.uw_fault_attach_radius_km) > 0 \
+            else 2.0 * S
+        full = np.vstack([F[:kt], seg])                # the whole curve, from the incoming plate down
+        dz = -full[:, 1]
+        kd = int(np.argmax(dz))
+        above = np.flatnonzero(dz[:kd + 1] <= za)
+        ka = int(above[-1]) if len(above) else 0       # the last point at or above the attach depth, going down
+        pa = full[ka]
+        tvec = full[max(ka - 2, 0)] - full[min(ka + 2, len(full) - 1)]   # up the curve, toward the plate
+        tvec = tvec / max(np.linalg.norm(tvec), 1e-12)
+        sx = 1.0 if tvec[0] >= 0 else -1.0             # the horizontal direction of travel toward the plate
+        z0 = -pa[1]
+        slope = -abs(tvec[1]) / max(abs(tvec[0]), 1e-6)   # dz/du (depth falls as u grows)
+        join = None
+        for L in np.linspace(max(z0, 1e-4) * 1.05, 40.0 * max(z0, 1e-4) + 0.2, 400):
+            A = np.array([[L ** 2, L ** 3], [2 * L, 3 * L ** 2]])
+            c, d3 = np.linalg.solve(A, [-z0 - slope * L, -slope])
+            u = np.linspace(0.0, L, 80)
+            z = z0 + slope * u + c * u ** 2 + d3 * u ** 3
+            zp = slope + 2 * c * u + 3 * d3 * u ** 2
+            zpp = 2 * c + 6 * d3 * u
+            kap = np.abs(zpp) / (1 + zp ** 2) ** 1.5
+            if kap.max() <= 1.0 / Rm and (z >= -1e-9).all() and (np.diff(z) <= 1e-12).all():
+                join = np.c_[pa[0] + sx * u, -np.maximum(z, 0.0)]
+                break
+        if join is None:                             # as "surface": the curve itself up to the boundary
+            uw.pprint(f"  {FIT_NAME} (spline): no cubic join within the radius; the curve itself to the surface")
+            up = F[:kt + 1][::-1]
+            dzu = -up[:, 1]
+            hit = np.flatnonzero(dzu <= 0.0)
+            if len(hit) and hit[0] > 0:
+                j = int(hit[0])
+                fr = dzu[j - 1] / max(dzu[j - 1] - dzu[j], 1e-12)
+                wall = up[j - 1] + fr * (up[j] - up[j - 1])
+                wall[1] = 0.0
+                top = up[1:j][::-1]
+            else:
+                j = int(np.argmin(dzu))
+                wall = np.array([up[j, 0], 0.0])
+                top = up[1:j + 1][::-1]
+            if len(top):
+                seg = np.vstack([top, seg])
+            extra["spline_attach_fallback"] = True
+        else:
+            seg = np.vstack([join[::-1][:-1], full[ka:kd + 1] if kd >= ka else full[ka:]])
+            wall = join[-1].copy()
+            wall[1] = 0.0
+            extra.update({"spline_attach_depth": float(z0), "spline_attach_length": float(np.linalg.norm(
+                np.diff(join, axis=0), axis=1).sum()), "spline_attach_radius": float(Rm)})
+            seg = seg[1:] if np.linalg.norm(seg[0] - wall) < 1e-9 else seg
     if FAULT_TOP != "tangent":                       # the link from the surface point to the curve
         to_wall = float(np.linalg.norm(seg[0] - wall))
         d = (seg[0] - wall) / to_wall
