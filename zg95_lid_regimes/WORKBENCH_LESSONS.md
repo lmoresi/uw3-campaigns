@@ -72,3 +72,13 @@ focus box). Every "10 km box" run to 30 Nov (R6, Q10, Q10b, Q10c, B, C, D, M) bu
 band ~42 km wide (2S x 1.25) on a 10 km mesh. So Q10c against Q17c refined the cells, not the fault: "the 10 km box
 does not change it" holds only for the cells. The wide band also made the placement refuse split tops 25-60 km deep
 (its cavity reached the surface). From Q10s (30 Nov) the box runs pass `-uw_spacing 0`.
+
+## Caveat (1 Dec): the 58 km fit smoothing weakened the hinge
+
+The fit's smoothing spline (`-uw_spline_length_km 58`, the base file's) cut the corner of the plate's hinge (bend
+radius 60-90 km): the fault sat 8-10 km above the crust line at 10-45 km depth instead of its offset, so the split ran
+~9 km into the plate's top through the bend. At one cell (17 km) the fault follows the crust there (17.0-17.4 km
+above it with the 17.4 km offset; launch/prep/attach_gap_test.py), and convergence falls 2-5x at matched times
+(Q10v/Q17v against Q10u/Q17u: 0.9 against 4.1-4.2 cm/yr at 50 Myr, 0.5-0.6 against 2.4-2.6 at 100 Myr); the slab
+hangs and overturns. Every run fitted at 58 km carries that hidden weakening of the hinge, where plate bending
+controls convergence.
