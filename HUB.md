@@ -5309,3 +5309,17 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - The dual representation of the incoming plate's top (free surface plus the flat fault under it) is the open issue. K1 reports how the flat part behaves, without adding a rule for it.
 - Recorded in DECISIONS (zg95-annulus-for-kaiju) with the process ruling. The 28-30 Nov variants are superseded as a line of work; their options stay in the driver, off by default.
 - Hub, adjusting to the ruling: hub points go to K1 as items to investigate, not as gates on runs. One note for the record (not blocking): each resume starts from a guard-stop checkpoint, so the 10 frozen-fit steps before each stop (Q10c to 385, Q17c to 231) are inside the history. A one-line verdict on them, per lessons rule 5, completes the record.
+
+### 2026-11-30 — placement refusals: mechanism found, passed to W1; Q17c's two-band refusal; Q10s/Q17s
+- Louis: "The refusal needs to be worked out. That is way over 1 element in size and we should be able to place in that region. Failure should checkpoint and raise." (Stops already checkpoint and exit 3.)
+- Mechanism (K1):
+  - The base option file passes -uw_spacing 0.005859375 (17 km). That overrides effective_spacing's default (one cell of the focus box, 10 km), so on the 10 km box S = 16.99 km and the ladder band is 2S x 1.25, about 42 km wide.
+  - The cavity is band + clearance + one margin ring. For an interior split top 25-60 km deep it reaches the outer wall (place_surface.py:7699). Shallower tops are treated as outcropping; deeper ones stay clear.
+  - With -uw_spacing 0 the band narrows, but the refused interval only shrinks. An interior top within about one cavity radius of the surface cannot be placed at any spacing.
+  - Library fix proposed: outcrop the band, or trim the cavity at the wall, instead of refusing.
+- Second refusal: Q17c (job 5011, resumed on b912c3b) stopped at step 254 (~85 Myr): "the ladder band leaves the domain and re-enters it; place it as two bands". The fit's top jumped -25.8 → -34.5 deg in one step (a 1-2 deg flat top moving ~1,000 km), with the split running along the flat part.
+- Q10c continues past step 450. Q10s restarted from step 0 with -uw_spacing 0 (S = 10 km). K1: "Q10s/Q17s do not split the flat part"; their full argv was requested.
+- Both refusals went to H1 for W1, with the reproducers and the return path to C2 and K1.
+- Hub notes, for investigation:
+  - Every run on the "10 km box" so far (R6, Q10, B, C, D, M) had a 17 km ladder, because the base file sets uw_spacing. The 10 km against 17 km comparisons (Q10c vs Q17c: "the box does not change it") refined the cells but not the fault ladder.
+  - "Do not split the flat part" reads as a rule. Louis asked for no new rules, so it needs his OK if it is one.
