@@ -318,6 +318,11 @@ params = uw.Params(
     uw_bridge_to_surface=0,     # 1 with uw_bridge_kind curve (Louis, 2026-11-28, picked "Bridge to surface"): the bridge
                                 #   carries on from the leaving point along the fit's run to the surface, so the damage
                                 #   reaches the surface; the split and the damage zone still stop at the leaving point
+    uw_split_from_leaving=0,    # 1: the split starts no shallower than where the fitted curve leaves the incoming plate
+                                #   whatever carries the fault above it (with uw_bridge_kind curve it always does). With
+                                #   uw_bridge_kind plane (Louis, 2026-12-01: "add back the surface weakness and fault damage"):
+                                #   the TI weak plane (uw_eta_w) along the passive part from the split's top to the surface,
+                                #   and the damage zone along the whole line to the surface, as the runs to Q10c had them
     uw_bridge_weak=0.1,
     uw_bridge_km=20.0,          #   the bridge's width: cells whose centre lies within half of it (at least 0.75 of a
                                 #   base cell, so the band has no gaps) of the line
@@ -869,7 +874,7 @@ def fault_trace(fault):
     the rung spacing with its surface end above the wall."""
     spine = np.asarray(fault["points"], dtype=float)
     cut = cut_of(spine)
-    if BRIDGE == "curve" and fault.get("spline_trench_depth") is not None:
+    if (BRIDGE == "curve" or int(params.uw_split_from_leaving)) and fault.get("spline_trench_depth") is not None:
         # the split never runs up into the flat run to the surface (tracked only): it starts at the leaving point at
         # the shallowest (at least four points kept, as steep_part)
         d = r_o - np.hypot(cut[:, 0], cut[:, 1])
@@ -3268,7 +3273,7 @@ def git_head(path):
 
 CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch", "uw_warm_newton_switch",
                 "uw_rebuild_newton_switch", "uw_picard", "uw_retry_keep", "uw_spline_side", "uw_fault_follow",
-                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_yield_zone_to_surface", "uw_levelset", "uw_levelset_init", "uw_levelset_fault_top_km", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_from_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
+                "uw_fault_above_ocrust_km", "uw_fit_line_only", "uw_yield_zone_to_surface", "uw_levelset", "uw_levelset_init", "uw_levelset_fault_top_km", "uw_levelset_build", "uw_levelset_build_smooth_km", "uw_levelset_band_km", "uw_levelset_from_km", "uw_levelset_reinit_every", "uw_levelset_grid_km", "uw_levelset_smooth_km", "uw_fault_top", "uw_fault_link_km", "uw_fault_jump_rungs", "uw_fault_jump_after_myr", "uw_fit_gap_km", "uw_line_reseed", "uw_split_min_dip_deg", "uw_warm_shift", "uw_check_fit_km", "uw_check_slab_km", "uw_check_top_km", "uw_check_slip_ratio", "uw_check_stop_steps", "uw_fit_fail_stop", "uw_bridge_kind", "uw_split_from_leaving", "uw_bridge_to_surface", "uw_bridge_weak", "uw_bridge_km",
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
