@@ -5331,3 +5331,10 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
   - K1 cites Louis: "The slipping part of the system is whatever we can numerically fit along the steep / deep part of that line ... Damage can be an additional factor along the failing fault zone".
   - Q10s also has -uw_spacing 0 (S = 10 km); Q17s keeps 17 km. Everything else matches Q10c. Full argv in runs/wb_s0/Q10s|Q17s/run_info.json.
 - Hub, likely error raised with K1: in curve mode the damage zone stops at the leaving point unless -uw_yield_zone_to_surface 1 (4aeb2f4) is set, and it is not in the listed argv. With bridge_weak 1 and the melange at x0.999, the top ~22 km would have nothing weak or yieldable, the configuration K1 aborted as M1_welded. Asked K1 to check run_info.json and restart with the existing option if it is 0.
+
+### 2026-11-30 — Q10s/Q17s top not welded (hub concern withdrawn); the 10 km band refused at 24 km
+- uw_yield_zone_to_surface is 0 in Q10s/Q17s, deliberately. The yield zone is the cells within 40 km of the split's line; with the split's top at ~22 km, the zone round the top reaches the surface near the trench. to_surface 0 only removes the zone along the flat tangent run beyond, the passive free-surface part. So the top is not welded.
+  - Hub concern withdrawn. K1 also withdraws its M1 abort reason ("nothing yieldable above 22 km") on the same grounds.
+- The 10 km band (-uw_spacing 0) was refused at Q10s's first placement: split top 24 km, "the ribbon's cavity reached the domain wall". The same 24 km top always placed with the 17 km band, as outcropping. The narrower band moves the refused interval shallower; it does not remove it.
+  - Added to W1's case via H1. Reproducer: runs/wb_s0/Q10s_band10km_refused, step 0 (job 5013).
+- Q10s resumes on the 17 km band from step 114 (job 5014). Q17s continues in 5013. The 10 km band waits for W1's fix.
