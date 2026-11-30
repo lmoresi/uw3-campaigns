@@ -5363,3 +5363,21 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - Offline (attach_compare.py, Q17c checkpoints): the join is 61-69 km long at 19/40/67/84 Myr, where "surface" ran 123/186/274/590 km to the boundary. At 84 Myr it meets the surface at the hook of dragged crust (the overriding plate's edge). Below 20 km the two are the same curve.
 - Q10t/Q17t (job 5015, a few steps in) stopped as superseded. Q10u/Q17u from step 0 = Q10t/Q17t + -uw_fault_top attach. Still differ from Q10s/Q17s in both the top and the 17.4 km offset.
 - Hub, for investigation: the join's surface point is set by the 20 km depth and dip plus the radius limit, not by the flow. Compare where it lands with the dynamic-topography trench and the overriding plate's edge over time. At 84 Myr it already lands at the hook.
+
+### 2026-11-30 — Q10u/Q17u steady, no rollback; the 58 km smoothing cut the hinge; Q10v/Q17v; what physics changed since the old recipes
+- Louis on Q10u/Q17u: "The fault is steady, not doing anything exciting. It does not really roll back ... it does also seem to first bend down through the crust near the tightest part of the slab bending, and then curve back up towards the surface". He asked what mechanics/physics had been stripped out.
+- Measured: in Q10u at 16/28/54 Myr the fault sits 8-10 km above the crust line at 10-45 km depth (the hinge) instead of 17.4, and about 17 km at 120-435 km.
+  - Offline (attach_gap_test.py) the 58 km spline reproduces this exactly. With -uw_spline_length_km 17 (one cell) the gap is 17.0-17.4 km at every depth from 10 to 435 km, and the join is ~52 km.
+  - Cause: the 58 km smoothing cuts the hinge's corner (bend radius 60-90 km).
+- Louis: "yes". Q10v/Q17v (job 5023) = Q10u/Q17u + -uw_spline_length_km 17; same driver 770148a (= 9fceab4), numerics only. This supersedes "keep 58 km smoothing" (29 Nov).
+- Physics against the earlier recipes (K1, from the option files and Q10c's run_info):
+  1. The mantle, per the 24-25 Nov rulings. Then: ~2e22 uniform, LM x1, depth-only asth x0.1 at 348-670, cap ~1e25, floor 2.5e22. Now: 1e21, LM x30, no channel, cap 1e24, floor 1.26e21.
+  2. The TI weak plane above the split (uw_eta_w 0.001, bridge plane), in every run to Q10c/Q17c; absent in Q10u/Q17u (bridge curve, weak 1).
+  3. The yield zone along the whole line including the top run (Q10c); now only along the split, from the leaving point.
+  4. The yield law everywhere (528 MPa + 24 MPa/km) to 17 Nov; since Yg20, 50 + 3 MPa/km within 40 km or in damaged rock.
+  5. The slab halo at its own age since 25 Nov.
+  - Unchanged: strain weakening (0.5), healing, slip damage (20 km), yield_damage 0.5, the strip + continent, the inert melange (x0.999).
+  - K1's next, if Louis wants it: the weak plane along the passive top (item 2).
+- Hub, for Louis:
+  - Part of the old rollback came from the slab-weakening bug, not physics. 25 Nov, equal time: Rold (depth-only channel, which weakened the cold slab) rolled back 1,380 km at dip 11 deg; Rsw (the slab's strength kept) 270 km at dip 16 deg. Item 1 removed the bug, so less rollback is partly the correct result. Restoring the weak plane (item 2) would not bring that back.
+  - Item 4 answers D20y (30 Nov). The old "law everywhere" was 528 + 24 MPa/km, a plate-strength law. D20y applied the zone's weak law (50 + 3) everywhere, and the plate broke at the hinge. The old strong law everywhere is the natural candidate if Louis wants one law.
