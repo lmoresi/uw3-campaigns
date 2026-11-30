@@ -5381,3 +5381,18 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - Hub, for Louis:
   - Part of the old rollback came from the slab-weakening bug, not physics. 25 Nov, equal time: Rold (depth-only channel, which weakened the cold slab) rolled back 1,380 km at dip 11 deg; Rsw (the slab's strength kept) 270 km at dip 16 deg. Item 1 removed the bug, so less rollback is partly the correct result. Restoring the weak plane (item 2) would not bring that back.
   - Item 4 answers D20y (30 Nov). The old "law everywhere" was 528 + 24 MPa/km, a plate-strength law. D20y applied the zone's weak law (50 + 3) everywhere, and the plate broke at the hinge. The old strong law everywhere is the natural candidate if Louis wants one law.
+
+### 2026-12-01 — Q10v/Q17v: without the corner-cutting, convergence falls 2-5x; Louis: add back the surface weakness and fault damage (K1 e916fd1 → 2ec8b51); Q10w/Q17w
+- Q10v/Q17v (17 km smoothing; the fault on the plate's surface through the hinge) against Q10u/Q17u at matched times. Convergence cm/yr, Q10v / Q10u / Q17v / Q17u:
+  - 25 Myr: 1.7 / 3.8 / 2.0 / 3.7
+  - 50 Myr: 0.9 / 4.1 / 0.9 / 4.2
+  - 100 Myr: 0.5 / 2.6 / 0.6 / 2.4
+  - 200 Myr: Q10v 0.7, Q17v 1.3, Q17u 3.0
+- In Q10v the plate turns sharply at the trench and the slab hangs vertically. It overturns below ~150 km by 100 Myr, and by 200 Myr the upper slab has swung back beneath the incoming plate. Render: launch/movies/fault_parts.py (Q10u 252 against Q10v 130/236/394).
+- K1's reading: the 58 km corner-cutting put the split ~9 km into the plate's top through the hinge, thinning the plate where its bending controls convergence. Without it, the hinge keeps its strength.
+- Louis, 1 Dec: "Keep exploring - add back the surface weakness and fault damage".
+- e916fd1 (on 770148a), verified (.gz c0479f5 and mbox 8ca33df match, blob d340cd0) and pushed to kaiju/slab-workbench as 2ec8b51. -uw_split_from_leaving 1:
+  - The split starts no shallower than the leaving point, whatever carries the fault above it.
+  - With -uw_bridge_kind plane, the TI weak plane (uw_eta_w 0.001) lies along the passive part from the split's top to the surface, and the damage zone follows the whole line to the surface, as in every run to Q10c. Curve-mode runs are unchanged.
+- Runs Q10w/Q17w from step 0 = Q10v/Q17v with -uw_bridge_kind plane -uw_split_from_leaving 1 (replacing curve / bridge_weak 1). Slip damage, yield_damage 0.5 and the 40 km zone as before.
+- Hub, for investigation: Q10v says the hinge's strength sets convergence, and that a 9 km cut into the plate's top was worth 2-5x. Every run with 58 km smoothing (all recipe runs to Q10u) carried that cut, so their convergence numbers include it. Q10w adds two things at once (the weak plane on the passive top and the damage zone to the surface); if Q10w recovers convergence, a short split of the two would tell which matters.
