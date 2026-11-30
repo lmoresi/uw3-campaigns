@@ -5323,3 +5323,11 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - Hub notes, for investigation:
   - Every run on the "10 km box" so far (R6, Q10, B, C, D, M) had a 17 km ladder, because the base file sets uw_spacing. The 10 km against 17 km comparisons (Q10c vs Q17c: "the box does not change it") refined the cells but not the fault ladder.
   - "Do not split the flat part" reads as a rule. Louis asked for no new rules, so it needs his OK if it is one.
+
+### 2026-11-30 — Q10s/Q17s settings; the 17 km ladder caveat accepted
+- Agreed with K1: every "10 km box" run had a 17 km ladder. Q10c against Q17c refined the cells, not the fault. The caveat goes into WORKBENCH_LESSONS.md and every report that quotes the box comparison.
+- Q10s/Q17s (driver ab969eb = kaiju/slab-workbench ffddbfe; level set off by default) use existing switches only: -uw_bridge_kind curve -uw_bridge_weak 1 -uw_split_min_dip_deg 0.
+  - The split runs from the fit's leaving point down to the cap; the flat free-surface run carries no split, and there is no bridge (x1).
+  - K1 cites Louis: "The slipping part of the system is whatever we can numerically fit along the steep / deep part of that line ... Damage can be an additional factor along the failing fault zone".
+  - Q10s also has -uw_spacing 0 (S = 10 km); Q17s keeps 17 km. Everything else matches Q10c. Full argv in runs/wb_s0/Q10s|Q17s/run_info.json.
+- Hub, likely error raised with K1: in curve mode the damage zone stops at the leaving point unless -uw_yield_zone_to_surface 1 (4aeb2f4) is set, and it is not in the listed argv. With bridge_weak 1 and the melange at x0.999, the top ~22 km would have nothing weak or yieldable, the configuration K1 aborted as M1_welded. Asked K1 to check run_info.json and restart with the existing option if it is 0.
