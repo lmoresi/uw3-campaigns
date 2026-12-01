@@ -5416,3 +5416,11 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - The .err tail shows custom_mg "levels not nested ... restrict_unreached" warnings on levels 3/4, which also appear routinely.
 - Kept on kaiju: state_00538 and slurm_from385/532.out/.err in runs/wb_s0/Q10c (26 ranks, n3).
 - Hub, for the solver side if Louis wants it chased: a non-deterministic hang in a linear solve, with all the patch work on one rank, fits a rank-asymmetric collective or a message race in the FAC LU patch path (the "parallel rank asymmetry" item of the adversarial-review checklist). A stack dump of all ranks at the next hang (gdb attach, or py-spy dump on each rank) would show which call each rank is in.
+
+### 2026-12-01 — Q10c hang: Louis says chase it; passed to H1
+- Louis (via K1): "Yes, another session can work on the hang-up !"
+- Passed to H1 (session_01HxWvn98DsWPTz4ZpKByzQM), to take on or route to the FAC/custom_mg owner and tell C1, with the symptom and the reproducer:
+  - driver clone ~/+Claude/kaiju/clones/zg95-v2-b912c3b (= kaiju/slab-workbench 726d05c)
+  - workbench_seg.sh entry Q10c, 26 ranks, restart from state_00538
+  - logs slurm_from385/532.out/.err in runs/wb_s0/Q10c
+- K1 offers kaiju time with an all-rank stack dump, and leaves Q10c untouched meanwhile.
