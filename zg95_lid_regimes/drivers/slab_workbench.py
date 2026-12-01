@@ -1267,6 +1267,18 @@ def division_record(spine, width):
             "rung_max": float(seg.max()), "width": float(width)}
 
 
+STUB_MAX = 0.1   # model units (290 km); see stub_length
+
+
+def stub_length(d):
+    """How far the fault's line runs on above the wall along its top direction ``d`` (map coordinates, unit, Y = -depth):
+    to 0.02 above the wall, at most STUB_MAX. Uncapped (to 4ef92c0) a top that meets the surface flat made the stub
+    0.02 / sin(dip) long: 6,800 km at Q17y's 0.4 deg, and with -uw_fault_attach_radius_km -1 (Q17g, 2026-12-01) up to
+    ~250,000 km wrapped round the annulus many times, 15,000 rungs at step 10 and the step out of memory at 88G. The
+    stub is outside the domain; capped it ends just above the wall on a flat top, as the first 290 km did before."""
+    return min(0.02 / max(-d[1], 1e-6), STUB_MAX)
+
+
 def crust_spline_points(faults):
     """The fault on a smoothing spline through the melange layer's centre line, in arc length.
     In map coordinates (X = r_o theta about the trench hint, Y = -depth):
@@ -1628,7 +1640,7 @@ def crust_spline_points(faults):
                 bins[str(z0)] = round(float(np.max(share[m])), 2)
         extra.update({"line_above_share": bins, "line_far_km": float(tree.query(seg)[0].max() * KM_PER),
                       "line_leave_depth": float(zL + ct)})
-    pol = np.vstack([wall - (0.02 / max(-d[1], 1e-6)) * d, wall, seg])   # (X, Y = -depth)
+    pol = np.vstack([wall - stub_length(d) * d, wall, seg])   # (X, Y = -depth)
     if faults and jump_rungs() > 0:
         # the fault in use and this fit, each from where it crosses the surface down, paired by fraction of length;
         # moves measured and made in the plane
@@ -1652,7 +1664,7 @@ def crust_spline_points(faults):
             line = np.c_[r_o * (hint + wrap(np.arctan2(L[:, 1], L[:, 0]) - hint)), np.hypot(L[:, 0], L[:, 1]) - r_o]
             line[0, 1] = 0.0
             e = (line[1] - line[0]) / np.linalg.norm(line[1] - line[0])
-            pol = np.vstack([line[0] - (0.02 / max(-e[1], 1e-6)) * e, line])
+            pol = np.vstack([line[0] - stub_length(e) * e, line])
             uw.pprint(f"  {FIT_NAME} (spline): the fit lies up to {gap:.4f} from the fault in use; the fault moves "
                       f"{frac:.2f} of the way ({JUMP_RUNGS:g} rung limit)")
     # the stub above the wall (pol[0] -> pol[1]) in steps of a quarter rung in map coordinates, so that in the plane it
@@ -2223,7 +2235,7 @@ def levelset_fault(best):
     if d[1] >= 0:
         return None
     wall = c[0] - (-c[0, 1] / -d[1]) * d if c[0, 1] < 0 else c[0]
-    pol = np.vstack([wall - (0.02 / max(-d[1], 1e-6)) * d, wall, c[1:]])
+    pol = np.vstack([wall - stub_length(d) * d, wall, c[1:]])
     radius = r_o + pol[:, 1]
     poly = resample_polyline(np.c_[radius * np.cos(pol[:, 0] / r_o), radius * np.sin(pol[:, 0] / r_o)], S, 1)
     rp = np.hypot(poly[:, 0], poly[:, 1])
