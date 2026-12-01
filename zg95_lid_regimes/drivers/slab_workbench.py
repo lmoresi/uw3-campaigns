@@ -427,7 +427,12 @@ params = uw.Params(
                                 #   0: the fault offset first and its top found on the offset curve (every run before)
     uw_fault_above_ocrust_km=7.0,  # uw_fault_follow ocrust: the fault this far above the line
     uw_fault_attach_km=20.0,    # uw_fault_top attach: the depth from which the fault leaves the fitted curve for the surface
-    uw_fault_attach_radius_km=0.0,  # uw_fault_top attach: the join's least radius of curvature (0: two rungs, 2 x S)
+    uw_fault_attach_radius_km=0.0,  # uw_fault_top attach: the join's least radius of curvature (0: two rungs, 2 x S);
+                                #   < 0 (Louis, 2026-12-01: "I am keen to let the fault flatten if it wants"): no target, the
+                                #   gentlest join each step: of the joins that stay below the surface and climb all the way
+                                #   (no overshoot: "the flexural solution does overshoot to form the outer rise but we have
+                                #   no free surface here"), the one whose sharpest bend is least; one exists unless the
+                                #   curve dips steeper than ~70 deg there (no overshoot needs L <= 3 z0 / tan(dip))
     uw_fault_top="tangent",     # "attach" (Louis, 2026-11-30: "we really do need to attach it to the surface as soon as we
                                 #   can"): the fitted curve from the cap up to uw_fault_attach_km, then a cubic (depth
                                 #   against distance) that starts with the curve's depth and dip there and meets the
@@ -1554,7 +1559,8 @@ def crust_spline_points(faults):
         sx = 1.0 if tvec[0] >= 0 else -1.0             # the horizontal direction of travel toward the plate
         z0 = -pa[1]
         slope = -abs(tvec[1]) / max(abs(tvec[0]), 1e-6)   # dz/du (depth falls as u grows)
-        join = None
+        join, gentlest = None, float(params.uw_fault_attach_radius_km) < 0
+        best = np.inf                                # gentlest: the least largest curvature found so far
         for L in np.linspace(max(z0, 1e-4) * 1.05, 40.0 * max(z0, 1e-4) + 0.2, 400):
             A = np.array([[L ** 2, L ** 3], [2 * L, 3 * L ** 2]])
             c, d3 = np.linalg.solve(A, [-z0 - slope * L, -slope])
@@ -1563,9 +1569,15 @@ def crust_spline_points(faults):
             zp = slope + 2 * c * u + 3 * d3 * u ** 2
             zpp = 2 * c + 6 * d3 * u
             kap = np.abs(zpp) / (1 + zp ** 2) ** 1.5
-            if kap.max() <= 1.0 / Rm and (z >= -1e-9).all() and (np.diff(z) <= 1e-12).all():
+            ok = (z >= -1e-9).all() and (np.diff(z) <= 1e-12).all()
+            if gentlest:
+                if ok and kap.max() < best:
+                    best, join = kap.max(), np.c_[pa[0] + sx * u, -np.maximum(z, 0.0)]
+            elif ok and kap.max() <= 1.0 / Rm:
                 join = np.c_[pa[0] + sx * u, -np.maximum(z, 0.0)]
                 break
+        if gentlest and join is not None:
+            Rm = 1.0 / max(best, 1e-12)              # the radius the gentlest join reached
         if join is None:                             # as "surface": the curve itself up to the boundary
             uw.pprint(f"  {FIT_NAME} (spline): no cubic join within the radius; the curve itself to the surface")
             up = F[:kt + 1][::-1]
