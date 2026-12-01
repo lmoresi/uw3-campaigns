@@ -842,3 +842,4 @@ Measured here, not inherited.
   `pixi run -e slides docs-slides` then docs/presentations/_build/NAME/index.html. Needs internet (KaTeX, fonts,
   Binder badge, Stuart's figure hotlinked from his repo pending his OK to copy). Hub watches #1316 and #1317 and
   checks both RTD URLs after the merge.
+- 2026-12-01: CLAUDE.md -> AGENTS.md (Louis, via the AGU poster session): one PR, owned by the dev hub, tracked in underworld3 #1320. Docs side sent as a comment on #1320 (authority-map row, uw_guides/uw_guide rows, living vs dated docs to reword, #1317 deck wording, nesting: capability guides stay the per-subsystem layer; nested AGENTS.md only for directory-local rules in docs/, tests/, solver sources). Hub's #1321 closed in favour of it. To do after merge: a note or journal entry on the small tool-neutral entry point; tell agufall2026-02 if it lands before 7 Dec.
