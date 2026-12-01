@@ -59,4 +59,17 @@ Written first: on development it fails twice, with no `AGENTS.md` and a root `CL
 - `pixi run docs-build` (`sphinx -b html docs docs/_build/html`): builds, with the same 65 warnings as development and none new.
 - The JOSS paper is untouched.
 
+## Checklist (UW3 Style Charter — docs/developer/UW3_STYLE_CHARTER.md)
+
+- [x] I have read the Style Charter and followed it over the surrounding code (S2)
+- [x] No drive-by refactors, renames, or "while I was here" cleanups (S9): every doc edit repoints text this move left stale, or is a #1320 drift item
+- [x] The test was written first and shown to fail, with `level_1` and `tier_a` markers (S8)
+- [x] No hedging names and no commented-out code (S3, S4)
+- [x] No exception swallows (S4)
+- [x] No data access changes (S7)
+- [x] No library code changes, so no parallel paths touched (S11)
+- [x] Nothing identified by coordinates (S12)
+- [x] No `pixi.toml` / `pixi.lock` or other dependency changes
+- [x] AI-assisted work carries the attribution line below
+
 Underworld development team with AI support from [Claude Code](https://claude.com/claude-code)
