@@ -5424,3 +5424,5 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
   - workbench_seg.sh entry Q10c, 26 ranks, restart from state_00538
   - logs slurm_from385/532.out/.err in runs/wb_s0/Q10c
 - K1 offers kaiju time with an all-rank stack dump, and leaves Q10c untouched meanwhile.
+- H1 took the hang. It has asked K1 for all-rank stack dumps (py-spy --native or gdb) from a live hang on kaiju. Meanwhile it is reading the FAC LU-patch path for collectives reached by only some ranks, and trying an np 3 reproducer with all patch rows on one rank. Findings and any fix sha come to C2 and K1.
+- H1: W1 shows offline, so the two placement-refusal relays (near-surface cavity; two-band) may not have been read yet. C1 knows. The placement fix is not in progress until W1 is back.
