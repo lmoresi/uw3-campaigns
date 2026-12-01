@@ -5406,3 +5406,13 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
 - Hub, for investigation:
   - Q10x against Q10w is a single change (the zone). With the zone at 0, rock outside the slip-damaged band keeps the 1e4 yield factor, so the plates are again unyielding away from the fault.
   - Q10c hanging twice at the same state (538) is a reproducible hang: a candidate reproducer for the solver side (H1) if Louis wants it chased.
+
+### 2026-12-01 — Q10c hang: where it stops (correction: not deterministic)
+- Correction to the previous entry: the two Q10c hangs stopped at the same point in the code, but in different steps. Hang 1 (job 5011, slurm_from385.out) was in the step after state 532, and that same step completed on restart from 532. Hang 2 (job 5020, slurm_from532.out) was in the step after state 538. So it is not a reproducible hang at state 538.
+- Where it stops, both times:
+  - The weak forms are rebuilt, then "[rotated_bc] nonlinear iter 0 |F̂|=8.1e5 [picard]", then the FAC_PATCH setup line, then nothing.
+  - That places the hang inside the first linear solve of the first Picard iteration, not in a mesh rebuild or placement.
+- FAC_PATCH at both stops: 5 levels, level 4 patched. All the patched rows (9.7-9.9k) and fault node pairs (367-369) are on rank 20; every other rank has 0. Every earlier step (~530) had the same layout and completed.
+- The .err tail shows custom_mg "levels not nested ... restrict_unreached" warnings on levels 3/4, which also appear routinely.
+- Kept on kaiju: state_00538 and slurm_from385/532.out/.err in runs/wb_s0/Q10c (26 ranks, n3).
+- Hub, for the solver side if Louis wants it chased: a non-deterministic hang in a linear solve, with all the patch work on one rank, fits a rank-asymmetric collective or a message race in the FAC LU patch path (the "parallel rank asymmetry" item of the adversarial-review checklist). A stack dump of all ranks at the next hang (gdb attach, or py-spy dump on each rank) would show which call each rank is in.
