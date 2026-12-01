@@ -5396,3 +5396,13 @@ Rows handed over from "Open work" (state at hand-over; not updated here afterwar
   - With -uw_bridge_kind plane, the TI weak plane (uw_eta_w 0.001) lies along the passive part from the split's top to the surface, and the damage zone follows the whole line to the surface, as in every run to Q10c. Curve-mode runs are unchanged.
 - Runs Q10w/Q17w from step 0 = Q10v/Q17v with -uw_bridge_kind plane -uw_split_from_leaving 1 (replacing curve / bridge_weak 1). Slip damage, yield_damage 0.5 and the 40 km zone as before.
 - Hub, for investigation: Q10v says the hinge's strength sets convergence, and that a 9 km cut into the plate's top was worth 2-5x. Every run with 58 km smoothing (all recipe runs to Q10u) carried that cut, so their convergence numbers include it. Q10w adds two things at once (the weak plane on the passive top and the damage zone to the surface); if Q10w recovers convergence, a short split of the two would tell which matters.
+
+### 2026-12-01 — Q10x/Q17x without the 40 km zone; lessons: the 58 km smoothing (K1 4a838b4 → efc0dcc); Q10c hangs at state 538
+- Job 5025 (n2): Q10x/Q17x = Q10w/Q17w on driver e916fd1 (= kaiju/slab-workbench 2ec8b51) with -uw_yield_zone_km 0. Yielding only in rock damaged by the fault's own slip (yield_damage 0.5, sigma 20 km); the weak plane (purple) unchanged. No new code.
+  - Louis: "The 40km zone is very wide in my view ... eliminate that while we look at the effect of the near-surface damage near the fault. The purple zone should not change initially". Contracting the plane comes later.
+- Stopped: 5017 (Q10u/Q17u) and 5023 (Q10v/Q17v), comparisons done. 5020 (Q10c) hung a second time at state 538 (log stale since 30 Nov 21:50): a solver hang, for investigation.
+- Louis, for later: once elasticity is in, the bending stresses can be carried with the slab and take part in unbending; possibly an important part of the recipe.
+- Lessons patch 4a838b4 verified (.gz c6adc34 and mbox 638bb03 match) and pushed to zg95-annulus-for-kaiju as efc0dcc: the 58 km smoothing cut the hinge corner, the split ran ~9 km into the plate, worth 2-5x in convergence.
+- Hub, for investigation:
+  - Q10x against Q10w is a single change (the zone). With the zone at 0, rock outside the slip-damaged band keeps the 1e4 yield factor, so the plates are again unyielding away from the fault.
+  - Q10c hanging twice at the same state (538) is a reproducible hang: a candidate reproducer for the solver side (H1) if Louis wants it chased.
