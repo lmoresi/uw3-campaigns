@@ -1,0 +1,21 @@
+place_fault_ribbon_2d: WARNING: where the band meets the domain wall, a cell's smallest angle is 3.9 degrees. This is a known limit of an outcropping band: the angle depends on where the band crosses the wall, relative to the wall's own vertices. Moving the trace's top by 0.1-0.4 of a cell usually clears it (about three cases in four, fewer at dips below 20 degrees).
+RES dip=20 top_km=22.5 W=2S rings=2: placed
+RES dip=20 top_km=20 (moved -2.5) W=2S rings=1: placed
+RES dip=20 top_km=21.25 (moved -1.25) W=2S rings=1: placed
+RES dip=20 top_km=23.75 (moved +1.25) W=2S rings=1: refused (comes within 0.18 cells (0.000598) of th)
+RES dip=20 top_km=25 (moved +2.5) W=2S rings=1: refused (comes within 0.30 cells (0.00102) of the)
+RES dip=20 top_km=25.0 W=2S rings=2: placed
+RES dip=20 top_km=22.5 (moved -2.5) W=2S rings=1: refused (comes within 0.05 cells (0.000177) of th)
+RES dip=20 top_km=23.75 (moved -1.25) W=2S rings=1: refused (comes within 0.18 cells (0.000598) of th)
+RES dip=20 top_km=26.25 (moved +1.25) W=2S rings=1: placed
+RES dip=20 top_km=27.5 (moved +2.5) W=2S rings=1: placed
+RES dip=30 top_km=25.0 W=2S rings=2: placed
+RES dip=30 top_km=22.5 (moved -2.5) W=2S rings=1: placed
+RES dip=30 top_km=23.75 (moved -1.25) W=2S rings=1: refused (comes within 0.04 cells (0.000152) of th)
+RES dip=30 top_km=26.25 (moved +1.25) W=2S rings=1: refused (comes within 0.30 cells (0.00101) of the)
+RES dip=30 top_km=27.5 (moved +2.5) W=2S rings=1: placed
+RES dip=45 top_km=25.0 W=2S rings=2: placed
+RES dip=45 top_km=22.5 (moved -2.5) W=2S rings=1: placed
+RES dip=45 top_km=23.75 (moved -1.25) W=2S rings=1: placed
+RES dip=45 top_km=26.25 (moved +1.25) W=2S rings=1: refused (comes within 0.22 cells (0.000746) of th)
+RES dip=45 top_km=27.5 (moved +2.5) W=2S rings=1: placed
