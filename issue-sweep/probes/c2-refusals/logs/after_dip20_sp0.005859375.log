@@ -1,0 +1,20 @@
+base: 99328 cells, S 16.992 km, W 33.984 km, focus 10 km
+RES dip=20 S_km=16.992 top_km=20.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=22.5 placed attempt 1 (1, 0.7, 1.25) | [0] RuntimeError: place_thin_volume failed on the surgery rank: RuntimeError: the ribbon's band comes within 0.05 cells (0.000177) of the domain wall at (2.222, 0.01699), whose cells there are 0.0034. An interior band needs at least 0.3 cells between its skin and the wall: the
+RES dip=20 S_km=16.992 top_km=25.0 placed attempt 1 (1, 0.7, 1.25) | [0] RuntimeError: place_thin_volume failed on the surgery rank: RuntimeError: the ribbon's band comes within 0.30 cells (0.00102) of the domain wall at (2.222, 0.02039), whose cells there are 0.0034. An interior band needs at least 0.3 cells between its skin and the wall: the c
+RES dip=20 S_km=16.992 top_km=27.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=30.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=32.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=35.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=37.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=40.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=42.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=45.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=47.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=50.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=52.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=55.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=57.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=60.0 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=62.5 placed attempt 0 (1, 0.7, 1.0)
+RES dip=20 S_km=16.992 top_km=65.0 placed attempt 0 (1, 0.7, 1.0)

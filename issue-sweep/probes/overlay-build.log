@@ -1,0 +1,19 @@
+Building underworld3 (environment: runtime)
+
+  Building underworld3...
+Processing /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/sweep-2026-11-15
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: underworld3
+  Building wheel for underworld3 (pyproject.toml): started
+  Building wheel for underworld3 (pyproject.toml): finished with status 'done'
+  Created wheel for underworld3: filename=underworld3-0.0.0-cp312-cp312-macosx_11_0_arm64.whl size=4414278 sha256=988269858f537f0f004fe442828cf3b05ea7f34f79580607cccbb13b1636d356
+  Stored in directory: /private/var/folders/bt/jsh174p911lcyp7hslpkzktc0000gn/T/pip-ephem-wheel-cache-la8rvdda/wheels/91/a8/2c/fcb82264cdadc42511a1888a6048f252ec6feea0340329976e
+Successfully built underworld3
+Installing collected packages: underworld3
+Successfully installed underworld3-0.0.0
+
+Build complete!
+
+Next: ./uw test    (run tests)
+      ./uw doctor  (check configuration)
