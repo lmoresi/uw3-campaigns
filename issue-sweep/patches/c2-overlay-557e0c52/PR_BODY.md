@@ -60,6 +60,6 @@ Each shown to fail before its change; all tier B:
 
 Both parallel tests are added to `scripts/test.sh`. `scripts/check_test_coverage.py` passes.
 
-On this merge, on one rank, the 30 test files that call the placement (`place_thin_volume`, `place_fault_ribbon_2d`, `place_sheet`, `FaultNetwork`) give 233 passed and 1 skipped (test_0853's repair case, which skips when the fill leaves no thin cell). The parallel tests are to be run on a Linux server at np 2 and 3.
+On this merge, on one rank, the 30 test files that call the placement (`place_thin_volume`, `place_fault_ribbon_2d`, `place_sheet`, `FaultNetwork`) give 233 passed and 1 skipped (test_0853's repair case, which skips when the fill leaves no thin cell). On a Linux server under the MPI supervisor, at np 2 and 3: ptest_0855 (9 of 9), tests/parallel/test_0904 (4 of 4) and tests/parallel/test_0907 (1 of 1) pass on every rank, with no hang. At np 2 and 3 the slab model's tops (dip 30, 16.99 km rungs, 22.5-52.5 km) and a 24 km top at 10 km rungs (dips 20, 30, 45) place, and place alike at both counts.
 
 Underworld development team with AI support from Claude Code
