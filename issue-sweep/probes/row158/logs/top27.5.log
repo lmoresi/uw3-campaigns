@@ -1,0 +1,72 @@
+JUNCTION vertex 119955 at r=2.127067 th=0.157621 depth_km=275.95, 3 labelled edges, 110 facets in all
+   nbr 134611 |dx|=20.000 km, off the trace 3.622e-13 km
+   nbr 119956 |dx|=20.000 km, off the trace 4.025e-13 km
+   nbr 104567 |dx|=10.000 km, off the trace 8.049e-14 km
+   cell 42295: all three vertices labelled, area/longest^2 = 6.945e-16
+JUNCTION vertex 119956 at r=2.128390 th=0.154440 depth_km=272.11, 4 labelled edges, 110 facets in all
+   nbr 134613 |dx|=10.000 km, off the trace 5.232e-13 km
+   nbr 134614 |dx|=20.000 km, off the trace 2.012e-13 km
+   nbr 119955 |dx|=20.000 km, off the trace 2.415e-13 km
+   nbr 104567 |dx|=10.000 km, off the trace 8.049e-14 km
+   cell 42291: all three vertices labelled, area/longest^2 = 1.581e-14
+   cell 42293: all three vertices labelled, area/longest^2 = 1.583e-14
+   cell 42295: all three vertices labelled, area/longest^2 = 6.945e-16
+JUNCTION vertex 134613 at r=2.129059 th=0.152851 depth_km=270.17, 4 labelled edges, 110 facets in all
+   nbr 119956 |dx|=10.000 km, off the trace 4.025e-13 km
+   nbr 134614 |dx|=10.000 km, off the trace 2.012e-13 km
+   nbr 104567 |dx|=20.000 km, off the trace 8.049e-14 km
+   nbr 101888 |dx|=20.000 km, off the trace 1.207e-13 km
+   cell 42291: all three vertices labelled, area/longest^2 = 1.581e-14
+   cell 42293: all three vertices labelled, area/longest^2 = 1.583e-14
+   cell 42292: all three vertices labelled, area/longest^2 = 6.856e-16
+JUNCTION vertex 134614 at r=2.129734 th=0.151263 depth_km=268.22, 3 labelled edges, 110 facets in all
+   nbr 134613 |dx|=10.000 km, off the trace 5.232e-13 km
+   nbr 119956 |dx|=20.000 km, off the trace 4.025e-13 km
+   nbr 101888 |dx|=10.000 km, off the trace 1.207e-13 km
+   cell 42292: all three vertices labelled, area/longest^2 = 6.856e-16
+   cell 42293: all three vertices labelled, area/longest^2 = 1.583e-14
+JUNCTION vertex 104567 at r=2.127725 th=0.156030 depth_km=274.04, 3 labelled edges, 110 facets in all
+   nbr 119955 |dx|=10.000 km, off the trace 2.415e-13 km
+   nbr 119956 |dx|=10.000 km, off the trace 4.025e-13 km
+   nbr 134613 |dx|=20.000 km, off the trace 5.232e-13 km
+   cell 42295: all three vertices labelled, area/longest^2 = 6.945e-16
+   cell 42291: all three vertices labelled, area/longest^2 = 1.581e-14
+JUNCTION vertex 101888 at r=2.130414 th=0.149676 depth_km=266.24, 3 labelled edges, 110 facets in all
+   nbr 133583 |dx|=10.000 km, off the trace 5.232e-13 km
+   nbr 134613 |dx|=20.000 km, off the trace 5.232e-13 km
+   nbr 134614 |dx|=10.000 km, off the trace 2.012e-13 km
+   cell 42292: all three vertices labelled, area/longest^2 = 6.856e-16
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+WARN fault_mg: the fault(s) ['F0'] could not be carried onto add-on level 0 of 1 (ValueError: fault_split: the label meets itself at a junction. Junctions need a side assignment this version does not define; split each branch under its own label instead.); that level and the levels beneath it stay welded
+RES dip=20 S_km=10.000 top_km=27.5 junctions=6
