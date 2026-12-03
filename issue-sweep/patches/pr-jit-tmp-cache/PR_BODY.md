@@ -88,7 +88,7 @@ three cases that need two or more ranks, and test_0063's gdb case on a machine w
 `tests/test_00[0-4]*` and `tests/test_01*` exited 0 on the first version of the change.
 `scripts/check_test_coverage.py` passes.
 On a Linux workstation at 2 and 3 ranks, under the MPI supervisor: tests/parallel/test_0842 (4 of 4)
-and ptest_jit_cache (5 of 5) pass on every rank; without the cache-write commit, test_0842's
+and ptest_jit_cache (5 of 5) pass on every rank, and leave the temporary directory clean; without the cache-write commit, test_0842's
 cache-write case fails (rank 0 aborts alone at np 2; exit 134 at np 3).
 
 Underworld development team with AI support from Claude Code

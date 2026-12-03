@@ -13,7 +13,8 @@ Serial regression on 265aeade (macOS): test_0903, test_0004 (both), test_jit_cac
 tests/parallel/test_0842 and ptest_jit_cache at np 1: 42 passed, 4 skipped (test_0842's np >= 2
 cases; test_0063 needs gdb). check_test_coverage OK.
 np 2-3 (H1, on cfa617d7): test_0842 4/4, ptest_jit_cache 5/5 on every rank; fail-first confirmed.
-Owed: test_0842 at np 2-3 on 265aeade (its failed-build case now also removes the directory).
+np 2-3 (H1, on 265aeade, tree cad83621 confirmed): test_0842 4/4 at np 2 and 3, ptest_jit_cache 5/5 at np 2, on every
+rank; TMPDIR clean after each run (the failed-build directory left at 12 patches is gone). Ready to merge on green.
 
 For H1, at np 2-3 under the supervisor: tests/parallel/test_0842 and ptest_jit_cache on the head;
 test_0842's cache-write case also on 0011 (93 alone) to show it failing first.
