@@ -1,0 +1,75 @@
+/Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/__init__.py
+........................................................................ [ 17%]
+........................................................................ [ 35%]
+........................................................................ [ 53%]
+........................................................................ [ 71%]
+........................................................................ [ 89%]
+.........................ssssssssssssssss                                [100%]
+=============================== warnings summary ===============================
+test_0844_line_cut.py::test_a_cut_mesh_carries_a_step_viscosity_without_leaking_stress
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/tests/test_0844_line_cut.py:491: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0851_fault_network_3d.py: 28 warnings
+test_0863_fault_network_3d_width.py: 76 warnings
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/meshing/fault_network_3d.py:67: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+    cross = np.array([np.cross(P[(i + 1) % n] - P[i],
+
+test_0859_fault_network_junction_glue.py::test_the_patch_lands_between_the_cut_and_the_longer_fault
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/custom_mg.py:2378: UserWarning: fault_mg: 4 of 5 weak coarse fault copies in a split-level transfer have no recorded-parent row to repair them, so they keep a (nearly) empty column and the coarse level may have null directions (#1120). This happens when the coarse levels do not follow a move of the finest; the count is in solve_report.config['multigrid_hierarchy']['unrepaired_fault_copies'].
+    Pn = fault_mg.cell_located_prolongation(
+
+test_0859_fault_network_junction_glue.py::test_the_patch_lands_between_the_cut_and_the_longer_fault
+test_0859_fault_network_junction_glue.py::test_the_patch_lands_between_the_cut_and_the_longer_fault
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:2669: UserWarning: custom_mg: coarse level 2 and the level above it are not nested, and 1 coarse unknown(s) on level 2 were combinations of others with the same fine images; each was merged into them, which keeps the coarse space (#1101). Only coarse unknowns with at most 4 fine images are checked; dependent ones with wider support can remain.
+    Pl = rotated_split_transfers(solver, h, Ps, Q, normal_rows)
+
+test_0859_fault_network_junction_glue.py::test_the_patch_lands_between_the_cut_and_the_longer_fault
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/fault_mg.py:1299: UserWarning: fault_mg: the fault(s) ['Main', 'Splay'] could not be carried onto add-on level 0 of 1 (RuntimeError: snapping inverted 1 cell(s); snap_frac=0.1 is too large for this mesh.); that level and the levels beneath it stay welded there, the 0 finer add-on level(s) are split.
+    warnings.warn(
+
+test_0866_fault_pair_sign_at_a_junction.py::test_every_strand_slips_the_way_the_rock_says
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/fault_mg.py:1299: UserWarning: fault_mg: the fault(s) ['Main', 'Splay'] could not be carried onto add-on level 0 of 1 (RuntimeError: the cut leaves 1 flat cell(s) (area below 1e-09 of the cell's longest edge squared), the worst at (0.683851, 0.654269), beside the trace's sample at (0.683851, 0.654269); the trace runs straight there. A sharp turn needs a mesh vertex of its own, and so do the samples just beside it (add_fault puts one on each sample it pulls); reduce the turn's angle, or resample the trace near it about a cell apart.); that level and the levels beneath it stay welded there, the 0 finer add-on level(s) are split.
+    warnings.warn(
+
+test_0897_add_fault_refuses_an_empty_or_partial_cut.py::test_a_trace_that_came_back_short_is_split_whole[was_empty]
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/line_cut.py:1601: UserWarning: pull_vertex_onto: 15 of the call's 21 target(s) were left without a vertex, the first at (0.6579721148075873, 0.32496585385737686): a later target of the call chose the same vertex and took it. The trace is sampled finer than the mesh there; thin it to the cell spacing (line_cut.resample) or refine the mesh (#559).
+    warnings.warn(
+
+test_0897_add_fault_refuses_an_empty_or_partial_cut.py::test_a_trace_that_came_back_short_is_split_whole[was_short]
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/line_cut.py:1601: UserWarning: pull_vertex_onto: 12 of the call's 21 target(s) were left without a vertex, the first at (0.3547633508334245, 0.35059224467627326): a later target of the call chose the same vertex and took it. The trace is sampled finer than the mesh there; thin it to the cell spacing (line_cut.resample) or refine the mesh (#559).
+    warnings.warn(
+
+test_0897_add_fault_refuses_an_empty_or_partial_cut.py::test_a_whole_cut_is_added
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/line_cut.py:1601: UserWarning: pull_vertex_onto: 1 of the call's 7 target(s) were left without a vertex, the first at (0.46992953793750825, 0.4588558373261279): a later target of the call chose the same vertex and took it. The trace is sampled finer than the mesh there; thin it to the cell spacing (line_cut.resample) or refine the mesh (#559).
+    warnings.warn(
+
+test_0897_add_fault_refuses_an_empty_or_partial_cut.py::test_a_tip_keeps_its_vertex
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/line_cut.py:1601: UserWarning: pull_vertex_onto: 5 of the call's 13 target(s) were left without a vertex, the first at (0.36772174508825706, 0.3610735516612871): a later target of the call chose the same vertex and took it. The trace is sampled finer than the mesh there; thin it to the cell spacing (line_cut.resample) or refine the mesh (#559).
+    warnings.warn(
+
+test_0897_add_fault_refuses_an_empty_or_partial_cut.py::test_a_turn_keeps_its_vertex
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/line_cut.py:1601: UserWarning: pull_vertex_onto: 6 of the call's 11 target(s) were left without a vertex, the first at (0.39229729161262283, 0.5085275294261167): a later target of the call chose the same vertex and took it. The trace is sampled finer than the mesh there; thin it to the cell spacing (line_cut.resample) or refine the mesh (#559).
+    warnings.warn(
+
+test_0940_essential_condition_on_a_fault_with_a_law.py::test_conditions_on_both_sides_without_a_law_still_solve
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/tests/test_0940_essential_condition_on_a_fault_with_a_law.py:63: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    s.solve()
+
+test_1079_thin_sheet_sphere_faults.py::test_a_killing_field_leaves_the_fault_untouched
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/line_cut.py:1601: UserWarning: pull_vertex_onto: 2 of the call's 9 target(s) were left without a vertex, the first at (0.9238795325112867, -0.3826834323650898, 0.0): a later target of the call chose the same vertex and took it. The trace is sampled finer than the mesh there; thin it to the cell spacing (line_cut.resample) or refine the mesh (#559).
+    warnings.warn(
+
+test_1079_thin_sheet_sphere_faults.py::test_a_viscous_interface_law_penalises_the_slip_on_the_sphere
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/cut-seam-pr/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/utilities/line_cut.py:1601: UserWarning: pull_vertex_onto: 2 of the call's 9 target(s) were left without a vertex, the first at (0.9824733131012553, -0.18640329676226988, 0.0): a later target of the call chose the same vertex and took it. The trace is sampled finer than the mesh there; thin it to the cell spacing (line_cut.resample) or refine the mesh (#559).
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] tests/parallel/test_0912_3d_split_gate_tests_the_cell_star_parallel.py: need --with-mpi option to run
+SKIPPED [2] tests/parallel/test_0848_fault_split_3d_parallel.py: need --with-mpi option to run
+SKIPPED [8] tests/parallel/test_0897_add_fault_refusal_agrees_across_ranks_parallel.py:109: need --with-mpi option to run
+SKIPPED [2] tests/parallel/test_0897_add_fault_refusal_agrees_across_ranks_parallel.py:127: need --with-mpi option to run
+SKIPPED [2] tests/parallel/test_0897_add_fault_refusal_agrees_across_ranks_parallel.py: need --with-mpi option to run
+385 passed, 16 skipped, 118 warnings in 767.54s (0:12:47)
+OK: all 542 test files are reachable from scripts/test.sh (0 deferred by decision); 19 of 40 ptest files run (21 deferred with a reason).
