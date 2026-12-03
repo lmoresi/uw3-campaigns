@@ -1,7 +1,7 @@
 From 95962c741ccbc4feb3f6321f22b89296f5aa5f98 Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Sat, 28 Nov 2026 15:01:46 +1100
-Subject: [PATCH 08/12] Review: a serial job is dumped too; after a kill only
+Subject: [PATCH 08/13] Review: a serial job is dumped too; after a kill only
  the asked processes' empty files stay
 
 The parentage rule of the last commit took a rank's Python children for

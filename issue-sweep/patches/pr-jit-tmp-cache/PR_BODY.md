@@ -16,7 +16,9 @@ session on the machine. A developer laptop's `/tmp` held 2,866 build directories
   removes it once the module is loaded and stored in the disk cache. The loaded module does not
   need the file: the mapped `.so` survives its unlink on Linux and macOS (a solve after the
   removal is tested). The directory is kept with `UW_JIT_KEEP_BUILD=1` (kernels unchanged) or
-  `debug=True`, and after a failed build, whose error names it. The removal is rank-local,
+  `debug=True`. A failed build removes its directory too, and its error carries the last
+  lines of the compiler's output and says how to keep the sources; kept on request, the
+  error names the directory. The removal is rank-local,
   best-effort and decides nothing, so the ranks cannot diverge on it.
 - The supervisor removes its handler directory and the empty placeholders at exit, and its own
   stacks directory if that is then empty. Dumped stacks stay. After a kill the placeholders stay
@@ -65,7 +67,10 @@ JIT cache failed on rank(s) [0], so it fails on every rank".
 - **test_0903** (tier B): three compiles leave a private `TMPDIR` empty, with every build
   directory made under it; a Poisson solve on kernels whose build directory is gone is exact, and
   the module reached the disk cache first; `debug=True` and `UW_JIT_KEEP_BUILD=1` keep the
-  directory. It fails before the change (directories under `/tmp`, and left there).
+  directory. It fails before the change (directories under `/tmp`, and left there). A failed
+  build (a compiler flag that does not exist) leaves the private `TMPDIR` empty and its error
+  holds the compiler's complaint; with `UW_JIT_KEEP_BUILD=1` its one directory is kept and
+  named. The first fails before its change (the failed build's directory was left).
 - **test_0063**: three supervised jobs leave the temporary directory empty; a two-rank hang
   keeps the answering rank's stack and the silent rank's (it ignores SIGUSR1) empty file, and the
   rank's exited python subprocess leaves none; a serial supervised hang leaves one non-empty
@@ -78,10 +83,12 @@ JIT cache failed on rank(s) [0], so it fails on every rank".
 - **test_0004** removes the build directories its `debug=True` compiles keep.
 
 On this branch, serial on macOS: test_0903, both test_0004 files, test_jit_cache, test_0063, and
-tests/parallel/test_0842 and ptest_jit_cache at one rank give 40 passed and 4 skipped (test_0842's
+tests/parallel/test_0842 and ptest_jit_cache at one rank give 42 passed and 4 skipped (test_0842's
 three cases that need two or more ranks, and test_0063's gdb case on a machine without gdb).
 `tests/test_00[0-4]*` and `tests/test_01*` exited 0 on the first version of the change.
 `scripts/check_test_coverage.py` passes.
-Still to run on a Linux workstation at 2-3 ranks: tests/parallel/test_0842 and ptest_jit_cache.
+On a Linux workstation at 2 and 3 ranks, under the MPI supervisor: tests/parallel/test_0842 (4 of 4)
+and ptest_jit_cache (5 of 5) pass on every rank; without the cache-write commit, test_0842's
+cache-write case fails (rank 0 aborts alone at np 2; exit 134 at np 3).
 
 Underworld development team with AI support from Claude Code

@@ -1,7 +1,7 @@
 From 36381dd4f679536d90c178818bb6b34310b731f7 Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Sat, 28 Nov 2026 14:56:53 +1100
-Subject: [PATCH 07/12] Review: a supervisor ended by a signal ends the job
+Subject: [PATCH 07/13] Review: a supervisor ended by a signal ends the job
  first; only ranks get a stack file
 
 - A SIGTERM or SIGHUP to the supervisor left mpirun and the ranks running,

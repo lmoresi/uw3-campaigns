@@ -1,7 +1,7 @@
 From 4d1fc3598bf1ca552ef89c804beba598902585da Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Sat, 28 Nov 2026 16:51:24 +1100
-Subject: [PATCH 11/12] Review: only the asked files are read into the report;
+Subject: [PATCH 11/13] Review: only the asked files are read into the report;
  ranks sort as numbers; a lone process is not called a collective
 
 - The report read every non-empty stack file, so a launcher holding a dump

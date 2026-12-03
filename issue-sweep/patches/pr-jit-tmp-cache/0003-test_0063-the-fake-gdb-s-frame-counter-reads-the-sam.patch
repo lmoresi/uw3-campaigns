@@ -1,7 +1,7 @@
 From 589fbfd827518da83ff6e9676ecf1f58bd76d3ce Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Fri, 27 Nov 2026 16:01:27 +1100
-Subject: [PATCH 03/12] test_0063: the fake gdb's frame counter reads the same
+Subject: [PATCH 03/13] test_0063: the fake gdb's frame counter reads the same
  on BSD wc
 
 BSD wc pads its count with spaces, so the fake gdb printed 'frame_       1'

@@ -1,7 +1,7 @@
 From f6b3d11344136dd3beb0f7fb8760bb23b48f8e6d Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Fri, 27 Nov 2026 16:01:27 +1100
-Subject: [PATCH 02/12] The MPI supervisor removes its temporary directories
+Subject: [PATCH 02/13] The MPI supervisor removes its temporary directories
  when the job ends
 
 Every supervised job left a handler directory (uw-supervisor-*) and,

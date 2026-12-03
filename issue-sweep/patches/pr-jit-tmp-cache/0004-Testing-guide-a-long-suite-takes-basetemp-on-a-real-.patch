@@ -1,7 +1,7 @@
 From af07c1c2e7a3c44e16f9b8cdfb3324cc6a9e7604 Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Fri, 27 Nov 2026 16:01:27 +1100
-Subject: [PATCH 04/12] Testing guide: a long suite takes --basetemp on a real
+Subject: [PATCH 04/13] Testing guide: a long suite takes --basetemp on a real
  disk
 
 pytest's default base directory under the system temporary directory kept

@@ -1,7 +1,7 @@
 From cfa617d7d38b232cb8b2f9a91819bd00be916365 Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Sat, 28 Nov 2026 13:57:52 +1100
-Subject: [PATCH 12/12] A JIT cache write that fails on rank 0 alone raises on
+Subject: [PATCH 12/13] A JIT cache write that fails on rank 0 alone raises on
  every rank
 
 When some rank has no cache directory but rank 0 has one, every rank

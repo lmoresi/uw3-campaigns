@@ -1,0 +1,187 @@
+From 265aeadecb23836cdd6fd78bbe68fb226a081b8f Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Thu, 3 Dec 2026 19:47:46 +0000
+Subject: [PATCH 13/13] A failed JIT build removes its build directory; its
+ error carries the compiler's output
+
+compile_and_load raised before returning the directory, so a failed build
+left one (sources, setup.py, the build tree) per failed compile per rank,
+which nothing removed. It now removes it, unless the caller keeps builds
+(debug=True or UW_JIT_KEEP_BUILD=1), in which case the error names it as
+before. The error already carried the last lines of the compiler's output;
+it now says the directory was removed and how to keep it. A module that
+builds but does not load is discarded the same way.
+
+test_0903: a failed build (a compiler flag that does not exist) leaves the
+private TMPDIR empty and its error holds the compiler's complaint; with
+UW_JIT_KEEP_BUILD=1 the one directory is kept and the error names it. The
+first fails before the change (the directory is left).
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/utilities/_jitextension.py    | 51 +++++++++++++------
+ .../test_0903_jit_build_leaves_no_temp_dir.py | 33 ++++++++++++
+ 2 files changed, 69 insertions(+), 15 deletions(-)
+
+diff --git a/src/underworld3/utilities/_jitextension.py b/src/underworld3/utilities/_jitextension.py
+index 0c01411b..94daedf9 100644
+--- a/src/underworld3/utilities/_jitextension.py
++++ b/src/underworld3/utilities/_jitextension.py
+@@ -1024,7 +1024,8 @@ def getext(
+                         )
+                     try:
+                         module, tmpdir = compile_and_load(
+-                            real_modname, codeguys_final, verbose=verbose
++                            real_modname, codeguys_final, verbose=verbose,
++                            keep=_keep_build(debug)
+                         )
+                     except Exception as error:
+                         build_error = error
+@@ -1065,7 +1066,8 @@ def getext(
+                         # fail here alone, so its outcome is agreed too.
+                         try:
+                             module, _tmpdir = compile_and_load(
+-                                real_modname, codeguys_final, verbose=verbose
++                                real_modname, codeguys_final, verbose=verbose,
++                                keep=_keep_build(debug)
+                             )
+                         except Exception as error:
+                             fallback_error = error
+@@ -1082,7 +1084,8 @@ def getext(
+                 if module is None:
+                     try:
+                         module, tmpdir = compile_and_load(
+-                            real_modname, codeguys_final, verbose=verbose
++                            real_modname, codeguys_final, verbose=verbose,
++                            keep=_keep_build(debug)
+                         )
+                         compiled = True
+                     except Exception as error:
+@@ -2208,7 +2211,7 @@ def _discard_build(tmpdir, keep=False):
+     shutil.rmtree(tmpdir, ignore_errors=True)
+ 
+ 
+-def compile_and_load(modname, codeguys, verbose=False):
++def compile_and_load(modname, codeguys, verbose=False, keep=False):
+     """Write ``codeguys`` files to a temp directory, build with Cython, and dynamically load.
+ 
+     Split out of the former ``_createext`` so that generation and compilation
+@@ -2222,6 +2225,12 @@ def compile_and_load(modname, codeguys, verbose=False):
+         Source files from :func:`generate_c_source`.
+     verbose : bool, optional
+         Print build diagnostics on failure.
++    keep : bool, optional
++        Keep the build directory when the build fails (``_keep_build``:
++        ``debug=True`` or ``UW_JIT_KEEP_BUILD=1``). Otherwise a failed build's
++        directory is removed: the error carries the compiler's output. A
++        successful build's directory is returned either way; the caller
++        removes it once the module is loaded and cached (``_discard_build``).
+ 
+     Returns
+     -------
+@@ -2238,7 +2247,8 @@ def compile_and_load(modname, codeguys, verbose=False):
+ 
+     # Under the temporary directory Python is pointed at (TMPDIR), unique to
+     # this call. The caller removes it once the module is loaded and cached
+-    # (_discard_build); a failed build keeps it, since the error names it.
++    # (_discard_build); a failed build removes it here unless ``keep``, and its
++    # error carries the compiler's output instead.
+     try:
+         tmpdir = tempfile.mkdtemp(prefix=f"{modname}_")
+     except OSError as e:
+@@ -2287,23 +2297,34 @@ def compile_and_load(modname, codeguys, verbose=False):
+         return _load(spec)
+ 
+     module = None
+-    if os.path.exists(tmpdir):
+-        for _file in os.listdir(tmpdir):
+-            if _file.endswith(".so"):
+-                module = load_dynamic(modname, os.path.join(tmpdir, _file))
+-                break
+-    elif verbose:
+-        print(f"Warning: tmpdir {tmpdir} does not exist - build process may have failed")
++    try:
++        if os.path.exists(tmpdir):
++            for _file in os.listdir(tmpdir):
++                if _file.endswith(".so"):
++                    module = load_dynamic(modname, os.path.join(tmpdir, _file))
++                    break
++        elif verbose:
++            print(f"Warning: tmpdir {tmpdir} does not exist - build process may have failed")
++    except BaseException:
++        # a module that built but will not load: nothing returns the directory
++        _discard_build(tmpdir, keep=keep)
++        raise
+ 
+     if module is None:
+-        raise RuntimeError(
+-            f"The Underworld extension module does not appear to have been built successfully. "
+-            f"The generated module may be found at:\n    {str(tmpdir)}\n"
++        _discard_build(tmpdir, keep=keep)
++        where = (
++            f"The generated module is kept at:\n    {str(tmpdir)}\n"
+             f"To investigate, you may attempt to build it manually by running\n"
+             f"    python3 setup.py build_ext --inplace\n"
+             f"from the above directory. Note that a new module will always be written by "
+             f"Underworld and therefore any modifications to the above files will not persist into "
+             f"your Underworld runtime.\n"
++            if keep else
++            f"Its build directory has been removed; set UW_JIT_KEEP_BUILD=1 (or pass "
++            f"debug=True) to keep the sources of a failed build.\n")
++        raise RuntimeError(
++            f"The Underworld extension module does not appear to have been built successfully. "
++            f"{where}"
+             f"Please contact the developers if you are unable to resolve the issue."
+             f"{build_output}"
+         )
+diff --git a/tests/test_0903_jit_build_leaves_no_temp_dir.py b/tests/test_0903_jit_build_leaves_no_temp_dir.py
+index 2e39a1a5..434926d0 100644
+--- a/tests/test_0903_jit_build_leaves_no_temp_dir.py
++++ b/tests/test_0903_jit_build_leaves_no_temp_dir.py
+@@ -16,6 +16,8 @@ What is asserted:
+   degree-2 field reproduces it (solver tolerance 1e-12, asserted to 1e-9), and
+   the module was stored in the disk cache before its build directory went;
+ * ``debug=True``, or ``UW_JIT_KEEP_BUILD=1``, keeps the directory.
++* a failed build leaves nothing either, and its error carries the compiler's
++  output; kept on request, its error names the directory.
+ """
+ import os
+ import tempfile
+@@ -114,3 +116,34 @@ def test_the_environment_keeps_the_build_directory(private_tmp, monkeypatch):
+     mesh = uw.meshing.UnstructuredSimplexBox(cellSize=0.25)
+     _compile(mesh, 11)
+     assert len(built) == 1 and os.path.exists(os.path.join(built[0], "cy_ext.h")), built
++
++
++BAD_FLAG = "-fthis-flag-does-not-exist-0903"
++
++
++def test_a_failed_build_leaves_nothing_and_its_error_carries_the_compilers_output(
++        private_tmp, monkeypatch):
++    """A failed build kept its directory (the sources, setup.py, the build tree),
++    one per failed compile per rank; nothing ever removed it. The error carries the
++    compiler's output, so the directory is removed too."""
++    tmp, _built = private_tmp
++    monkeypatch.setenv("UW3_JIT_CFLAGS", BAD_FLAG)
++    mesh = uw.meshing.UnstructuredSimplexBox(cellSize=0.25)
++    with pytest.raises(RuntimeError) as err:
++        _compile(mesh, 13)
++    assert sorted(os.listdir(tmp)) == [], f"left in the temporary directory: {os.listdir(tmp)}"
++    assert "this-flag-does-not-exist-0903" in str(err.value), str(err.value)[-2000:]
++    assert "UW_JIT_KEEP_BUILD" in str(err.value), str(err.value)[-2000:]
++
++
++def test_a_failed_build_is_kept_when_asked_and_its_error_names_it(private_tmp, monkeypatch):
++    tmp, _built = private_tmp
++    monkeypatch.setenv("UW3_JIT_CFLAGS", BAD_FLAG)
++    monkeypatch.setenv("UW_JIT_KEEP_BUILD", "1")
++    mesh = uw.meshing.UnstructuredSimplexBox(cellSize=0.25)
++    with pytest.raises(RuntimeError) as err:
++        _compile(mesh, 17)
++    left = [os.path.join(tmp, d) for d in os.listdir(tmp)]
++    kept = [d for d in left if os.path.exists(os.path.join(d, "cy_ext.h"))]
++    assert len(kept) == 1, left
++    assert kept[0] in str(err.value), str(err.value)[:2000]
+-- 
+2.39.5 (Apple Git-154)
+

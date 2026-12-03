@@ -1,7 +1,7 @@
 From 87366d089aab31e4524a43e34aa638cee691d93a Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Fri, 27 Nov 2026 16:09:01 +1100
-Subject: [PATCH 05/12] Review: the supervisor tidies when ended by a signal,
+Subject: [PATCH 05/13] Review: the supervisor tidies when ended by a signal,
  and keeps a silent rank's placeholder after a kill
 
 A SIGTERM or SIGHUP (a walltime, a timeout, a cancelled CI job) ended the
