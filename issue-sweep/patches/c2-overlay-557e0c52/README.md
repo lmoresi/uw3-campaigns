@@ -32,3 +32,13 @@ The tree should match: `git diff cba81270` is empty where cba81270 is reachable.
 Built and swept on macOS, serial: `probes/overlay-build.log`.
 
 Underworld development team with AI support from Claude Code
+
+## The PR branch (not pushed)
+
+The same 25 commits merged with development c105255d (a `--no-ff` merge, no
+conflicts; development's 13 new commits touch none of the series' files) is the
+local branch `bugfix/placement-near-wall-refusals`, head d53d17c5. Its diff
+against c105255d is exactly the series' 14 files, +1668/-77. `git am` of these
+patches onto c105255d gives the same tree. Serial regression on it: 233 passed,
+1 skipped (30 placement test files). The PR body is `PR_BODY.md`. Opening the
+PR waits on Louis's word that the GitHub pause is lifted.

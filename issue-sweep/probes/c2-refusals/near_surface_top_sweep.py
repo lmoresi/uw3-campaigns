@@ -16,6 +16,7 @@ or each attempt's refusal.
 """
 import os
 import sys
+import warnings
 
 import numpy as np
 
@@ -64,7 +65,11 @@ for top_km in np.arange(float(params.uw_top_from), float(params.uw_top_to) + 1e-
     P = trace(top_km, dip)
     refusals = []
     placed = None
+    caught = []
     for n, (rings, clearance, widen) in enumerate(ATTEMPTS):
+        rec = warnings.catch_warnings(record=True)
+        got = rec.__enter__()
+        warnings.simplefilter("always")       # every warning, not once per code location
         try:
             net = uw.meshing.FaultNetwork([("F0", P)])
             net.prepare(h=S, verbose=False)
@@ -74,6 +79,10 @@ for top_km in np.arange(float(params.uw_top_from), float(params.uw_top_to) + 1e-
             break
         except (RuntimeError, ValueError) as err:
             refusals.append(f"[{n}] {type(err).__name__}: {' '.join(str(err).split())[:260]}")
+        finally:
+            rec.__exit__(None, None, None)
+            caught += [f"[{n}] {w.category.__name__}: {' '.join(str(w.message).split())[:300]}" for w in got]
     verdict = (f"placed attempt {placed} {ATTEMPTS[placed]}" if placed is not None else "REFUSED")
     uw.pprint(f"RES dip={dip:g} S_km={S * KM:.3f} top_km={top_km:.1f} {verdict}"
-              + ("" if not refusals else " | " + " | ".join(refusals)))
+              + ("" if not refusals else " | " + " | ".join(refusals))
+              + ("" if not caught else f" || warnings {len(caught)}: " + " | ".join(caught)))
