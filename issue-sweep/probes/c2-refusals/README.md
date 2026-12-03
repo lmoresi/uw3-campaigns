@@ -51,12 +51,27 @@ The wall cells there are 0.0034 model units (9.9 km). No top in 25-60 km stays
 refused under the driver's retries; the 25 km top at S = 16.99 km lands under
 0.3 cells on the first attempt at every dip.
 
-## Side observation
+## Side observation: fault_mg leaves the fault welded on add-on level 0 (dip 20, 10 km rungs)
 
-`after_dip20_sp0.log` carries five `fault_mg` warnings that the fault could not
-be carried onto add-on level 0 of 1 and stays welded there (four "snapping
-inverted N cells; snap_frac=0.1 is too large", one "the label meets itself at a
-junction"). stderr is not interleaved with the RES lines, so which tops they
-belong to is not recorded. Placement itself succeeded for every top.
+`./run_sweep.sh warn` repeats the after arm, recording every warning of every
+attempt per top (`warnings.simplefilter("always")`; the default filter shows a
+warning once per code location, which is why the after log showed only five).
+`logs/warn_dip*_sp*.log`, field `|| warnings`.
+
+Only dip 20 at 10 km rungs warns, and there at 17 of 19 tops (clean: 25 and
+62.5 km). Every top still places on attempt 0. The warning is fault_mg's: the
+fault "could not be carried onto add-on level 0 of 1", so that level stays
+welded. The cause it gives:
+
+| cause | tops (km) |
+|---|---|
+| "snapping inverted N cell(s); snap_frac=0.1 is too large for this mesh" (N = 1-4) | 20, 22.5, 30, 32.5, 35, 40, 42.5, 45, 47.5, 50, 52.5, 55, 57.5, 60, 65 |
+| "fault_split: the label meets itself at a junction" | 27.5, 37.5 |
+
+The trace is one straight segment, so the junction is not real: the label on
+the coarse add-on level branches where the straight trace has none. Dips 30
+and 45, and every dip at 16.99 km rungs, give no warning. The same five
+warnings are in `before_dip20_sp0.log` (plain development 557e0c52), so this
+predates the placement series.
 
 Underworld development team with AI support from Claude Code
