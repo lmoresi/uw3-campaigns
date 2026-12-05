@@ -249,6 +249,9 @@ params = uw.Params(
                                 #   Above the split (uw_split_inset) the fault's line to the surface takes the shallowest
                                 #   pair's slip rate.
                                 #   0: the slip makes no damage (every run to 2026-11-19)
+    uw_slip_damage_side="both",  # with uw_slip_damage_sigma_km > 0 (Louis, 2026-12-05: "Do we need to damage both the upper
+                                #   and lower plates ?"): "both" (to 2026-12-05), "upper" (only the overriding plate's side of the
+                                #   fault's line) or "lower" (only the subducting plate's side)
     uw_slip_damage_sigma_km=0.0,  # > 0 (Louis, 2026-11-20: "introduce something like a gaussian damage (source) away from
                                 #   the fault as a way to connect a natural length-scale that is not just the ladder
                                 #   width"): the slip's damage is spread across the fault as a Gaussian of this width in
@@ -848,6 +851,8 @@ if model.heal_time > 0:
         heal_rate = heal_rate * (1 + sympy.tanh((T_b.sym[0] - model.heal_T) / 0.02)) / 2
 SLIP_SIGMA = float(model.slip_damage_sigma)
 SLIP_DAMAGE = float(model.slip_damage) > 0 or SLIP_SIGMA > 0
+if str(params.uw_slip_damage_side) not in ("both", "upper", "lower"):
+    raise ValueError(f"-uw_slip_damage_side must be both, upper or lower, not {params.uw_slip_damage_side!r}")
 if SLIP_DAMAGE:                              # and the fault's slip as a source of damage in its ladder
     strain_adv.f = edot_p_b.sym[0] + slip_src_b.sym[0] - gamma_b.sym[0] * heal_rate
 else:
@@ -2180,6 +2185,15 @@ class FaultedMesh:
                 d, k = cKDTree(self.slip_xy).query(np.asarray(model_xy(slip_src_b)))
                 if SLIP_SIGMA > 0:
                     near = d < 3 * SLIP_SIGMA
+                    if str(params.uw_slip_damage_side) != "both" and getattr(self, "pieces", None):
+                        xy = np.asarray(model_xy(slip_src_b))
+                        keep = np.zeros(len(xy), dtype=bool)
+                        for spine, _ in self.pieces.values():   # each node's side of the nearest fault's line
+                            line, th = line_inside(spine)
+                            dist, side = segment_side(xy[near], line)
+                            over = side == overriding_side(line, th)
+                            keep[np.flatnonzero(near)] |= over if params.uw_slip_damage_side == "upper" else ~over
+                        near &= keep
                     src[near] = (self.slip_rate[k[near]] * np.exp(-0.5 * (d[near] / SLIP_SIGMA) ** 2)
                                  / (SLIP_SIGMA * np.sqrt(2 * np.pi)))
                 else:
