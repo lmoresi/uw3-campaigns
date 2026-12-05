@@ -217,7 +217,8 @@ params = uw.Params(
     # "That's an extraordinary level of damage in the upper plate ... we don't really manage to decouple the two plates
     # by the fault itself. ... keep the yielding only in the fault's damage zone. Let that be a plastic damage evolution
     # too. Upper plate only v. Upper and lower")
-    uw_yield_zone_side="none",  # "none": the yield law above everywhere (every run to 2026-11-17). "upper": yielding only
+    uw_yield_zone_side="none",  # "none": the yield law above everywhere (every run to 2026-11-17). "lower" (2026-12-06): as
+                                #   "upper" on the subducting plate's side. "upper": yielding only
                                 #   within uw_yield_zone_km of the fault on the overriding plate's side, "both": on both
                                 #   sides; there the yield stress is uw_zone_tau0_mpa + uw_zone_tau1_mpa_km x depth, with
                                 #   the same strain weakening and healing (the plastic strain is the damage); elsewhere
@@ -795,8 +796,8 @@ deta = uw.expression(r"\Delta\eta", model.deta, "viscosity contrast across the l
 tau0 = uw.expression(r"\tau_0", model.tau0, "yield stress at the surface")
 tau1 = uw.expression(r"\tau_1", model.tau1, "yield stress gradient with depth")
 YIELD_ZONE = str(params.uw_yield_zone_side) != "none"
-if str(params.uw_yield_zone_side) not in ("none", "upper", "both"):
-    raise ValueError(f"-uw_yield_zone_side must be none, upper or both, not {params.uw_yield_zone_side!r}")
+if str(params.uw_yield_zone_side) not in ("none", "upper", "lower", "both"):
+    raise ValueError(f"-uw_yield_zone_side must be none, upper, lower or both, not {params.uw_yield_zone_side!r}")
 YIELD_DAMAGE = float(params.uw_yield_damage)
 if YIELD_DAMAGE < 0 or (YIELD_DAMAGE > 0 and not YIELD_ZONE):
     raise ValueError("-uw_yield_damage is a plastic strain >= 0, and > 0 needs -uw_yield_zone_side upper or both")
@@ -1829,6 +1830,8 @@ class FaultedMesh:
                     keep &= (r_o - np.hypot(centroids[:, 0], centroids[:, 1])) < float(model.yield_zone_depth)
                 if str(params.uw_yield_zone_side) == "upper":
                     keep &= side == overriding_side(line, th)
+                elif str(params.uw_yield_zone_side) == "lower":     # the subducting plate's side only (2026-12-06)
+                    keep &= side != overriding_side(line, th)
                 inz |= keep
             self.yzone.array[:, 0, 0] = inz.astype(float)
             zone_cells = int(uw.utilities.gather_data(int(inz.sum()), bcast=True).sum())
