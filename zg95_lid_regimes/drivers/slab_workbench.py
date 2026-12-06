@@ -3517,6 +3517,12 @@ for k in range(k0, k0 + params.uw_steps):
     dt = min(dt_accuracy, params.uw_courant * dt_crossing, model.dt_max)
     adv.solve(timestep=dt)
     strain_adv.solve(timestep=dt)
+    _g = np.asarray(gamma_b.array[:, 0, 0])      # diagnostic (Louis, 2026-12-07: "measure it, but only for our tests"):
+    _gmin = float(uw.utilities.gather_data(np.array([_g.min() if len(_g) else 0.0]), bcast=True).min())
+    _gmax = float(uw.utilities.gather_data(np.array([_g.max() if len(_g) else 0.0]), bcast=True).max())
+    _gneg = int(uw.utilities.gather_data(np.array([int((_g < 0).sum())]), bcast=True).sum())
+    _gn = int(uw.utilities.gather_data(np.array([len(_g)]), bcast=True).sum())
+    uw.pprint(f"DAMAGE pre-clip step {step}: min {_gmin:.4g} max {_gmax:.4g} negative nodes {_gneg} of {_gn}")
     gamma_b.array[:, 0, 0] = np.maximum(gamma_b.array[:, 0, 0], 0.0)
     t_energy_strain = time.perf_counter() - t_phase
     t_phase = time.perf_counter()
