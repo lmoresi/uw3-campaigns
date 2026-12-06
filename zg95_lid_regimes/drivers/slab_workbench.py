@@ -250,6 +250,13 @@ params = uw.Params(
                                 #   Above the split (uw_split_inset) the fault's line to the surface takes the shallowest
                                 #   pair's slip rate.
                                 #   0: the slip makes no damage (every run to 2026-11-19)
+    uw_damage_degree=2,         # the damage field's (plastic strain's) degree, continuous: 2 (to 2026-12-07) or 1 (Louis,
+                                #   2026-12-07: "P1 feels better for damage"; the P2 field rang at the band's edges and the
+                                #   clip to >= 0 kept the undershoots as cell-sized holes)
+    uw_edot_smoothing_km=0.0,   # > 0: the plastic strain rate's projection (the damage source) smoothed over this length
+                                #   (the library's screened-Poisson smoothing, alpha = L^2): the plain L2 projection of the
+                                #   cell-by-cell yield switch onto P1 oscillates, and the clip to >= 0 left hexagonal holes
+                                #   one cell across around single vertices (render of 2026-12-07). 0: no smoothing
     uw_slip_damage_side="both",  # with uw_slip_damage_sigma_km > 0 (Louis, 2026-12-05: "Do we need to damage both the upper
                                 #   and lower plates ?"): "both" (to 2026-12-05), "upper" (only the overriding plate's side of the
                                 #   fault's line) or "lower" (only the subducting plate's side)
@@ -674,7 +681,7 @@ T_b = uw.discretisation.MeshVariable("T", base, 1, degree=2)
 V_b = uw.discretisation.MeshVariable("V", base, base.dim, degree=2)
 log_eta_b = uw.discretisation.MeshVariable("log10_eta", base, 1, degree=1)
 yield_ratio_b = uw.discretisation.MeshVariable("yield_ratio", base, 1, degree=1)
-gamma_b = uw.discretisation.MeshVariable("plastic_strain", base, 1, degree=2)
+gamma_b = uw.discretisation.MeshVariable("plastic_strain", base, 1, degree=int(params.uw_damage_degree))
 edot_p_b = uw.discretisation.MeshVariable("edot_plastic", base, 1, degree=1)
 slip_src_b = uw.discretisation.MeshVariable("slip_damage_rate", base, 1, degree=1)   # uw_slip_damage_km's source
 
@@ -800,7 +807,7 @@ if str(params.uw_yield_zone_side) not in ("none", "upper", "lower", "both"):
     raise ValueError(f"-uw_yield_zone_side must be none, upper, lower or both, not {params.uw_yield_zone_side!r}")
 YIELD_DAMAGE = float(params.uw_yield_damage)
 if YIELD_DAMAGE < 0 or (YIELD_DAMAGE > 0 and not YIELD_ZONE):
-    raise ValueError("-uw_yield_damage is a plastic strain >= 0, and > 0 needs -uw_yield_zone_side upper or both")
+    raise ValueError("-uw_yield_damage is a plastic strain >= 0, and > 0 needs -uw_yield_zone_side upper, lower or both")
 zone_tau0 = uw.expression(r"\tau_{0,z}", model.zone_tau0, "yield stress at the surface in the damage zone")
 zone_tau1 = uw.expression(r"\tau_{1,z}", model.zone_tau1, "yield stress gradient in the damage zone")
 H = uw.expression(r"H", model.heating, "internal heating rate")
@@ -1925,6 +1932,8 @@ class FaultedMesh:
         self.ratio_projection = uw.systems.Projection(mesh, self.yield_ratio)
         self.ratio_projection.uw_function = eta_eff / self.eta_T
         self.edot_projection = uw.systems.Projection(mesh, self.edot_p)
+        if float(params.uw_edot_smoothing_km) > 0:
+            self.edot_projection.smoothing = (float(params.uw_edot_smoothing_km) / MODEL_UNIT["km"]) ** 2
         self.edot_projection.uw_function = self.host_cm._strainrate_inv_II / felt * sympy.Max(
             0, 1 - eta_eff / (self.eta_T * weak))
         self.diagnostics = AnnulusDiagnostics(T_b, self.v, eta_eff, self.eta_T, heating)
