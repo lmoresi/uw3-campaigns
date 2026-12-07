@@ -253,6 +253,10 @@ params = uw.Params(
     uw_damage_degree=2,         # the damage field's (plastic strain's) degree, continuous: 2 (to 2026-12-07) or 1 (Louis,
                                 #   2026-12-07: "P1 feels better for damage"; the P2 field rang at the band's edges and the
                                 #   clip to >= 0 kept the undershoots as cell-sized holes)
+    uw_damage_kappa=1.0e-6,     # the damage field's diffusivity, as a factor of the thermal one (model units; to 2026-12-07
+                                #   always 1e-6). Under SUPG with almost none, the transported damage band undershoots by
+                                #   5-7 % of its peak once the plates speed up (steps 35-60 of Q17yhMd/Ms, diagnostic
+                                #   d40c690): ~1e-2 diffuses it ~6 km in 100 Myr, ~1e-3 ~2 km
     uw_edot_smoothing_km=0.0,   # > 0: the plastic strain rate's projection (the damage source) smoothed over this length
                                 #   (the library's screened-Poisson smoothing, alpha = L^2): the plain L2 projection of the
                                 #   cell-by-cell yield switch onto P1 oscillates, and the clip to >= 0 left hexagonal holes
@@ -851,7 +855,7 @@ adv.add_dirichlet_bc(1.0, "Lower")
 # and healing where the material has warmed into the mantle.
 strain_adv = uw.systems.AdvDiffusion(base, gamma_b, V_b.sym, order=1)
 strain_adv.constitutive_model = uw.constitutive_models.DiffusionModel
-strain_adv.constitutive_model.Parameters.diffusivity = 1.0e-6
+strain_adv.constitutive_model.Parameters.diffusivity = float(params.uw_damage_kappa)
 heal_rate = 0
 if model.heal_time > 0:
     heal_rate = 1 / model.heal_time
