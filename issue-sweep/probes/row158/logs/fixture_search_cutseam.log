@@ -1,0 +1,120 @@
+RES h=0.1 regular=1 angle=0 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=0 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=0 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=0 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=0 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=0 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=5 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=5 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=5 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=5 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=5 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=5 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=10 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=10 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=10 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=10 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=10 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=10 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=15 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=15 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=15 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=15 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=15 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=15 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=20 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=20 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=20 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=20 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=20 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=20 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=25 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=25 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=25 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=25 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=25 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=25 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=30 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=30 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=30 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=30 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=30 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=30 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=35 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=35 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=35 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=35 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=35 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=35 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=40 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=40 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=40 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=40 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=40 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=40 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=1 angle=45 sampling=0.5h offset=0 placed
+RES h=0.1 regular=1 angle=45 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=1 angle=45 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=1 angle=45 sampling=0.25h offset=0 placed
+RES h=0.1 regular=1 angle=45 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=1 angle=45 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=0 angle=0 sampling=0.5h offset=0 placed
+RES h=0.1 regular=0 angle=0 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=0 sampling=0.5h offset=0.031 REFUSED snapping inverted 8 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=0 sampling=0.25h offset=0 placed
+RES h=0.1 regular=0 angle=0 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=0 angle=0 sampling=0.25h offset=0.031 REFUSED snapping inverted 10 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=5 sampling=0.5h offset=0 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=5 sampling=0.5h offset=0.013 REFUSED the cut leaves 3 flat cell(s) (area below 1e-09 of the cell's longest edge squared), the worst at (0.712239, 0
+RES h=0.1 regular=0 angle=5 sampling=0.5h offset=0.031 REFUSED snapping inverted 1 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=5 sampling=0.25h offset=0 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=5 sampling=0.25h offset=0.013 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=5 sampling=0.25h offset=0.031 REFUSED snapping inverted 4 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=10 sampling=0.5h offset=0 REFUSED the cut leaves 2 flat cell(s) (area below 1e-09 of the cell's longest edge squared), the worst at (0.713375, 0
+RES h=0.1 regular=0 angle=10 sampling=0.5h offset=0.013 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=10 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=0 angle=10 sampling=0.25h offset=0 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=10 sampling=0.25h offset=0.013 REFUSED the cut leaves 2 flat cell(s) (area below 1e-09 of the cell's longest edge squared), the worst at (0.619688, 0
+RES h=0.1 regular=0 angle=10 sampling=0.25h offset=0.031 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=15 sampling=0.5h offset=0 REFUSED the cut leaves 3 flat cell(s) (area below 1e-09 of the cell's longest edge squared), the worst at (0.548296, 0
+RES h=0.1 regular=0 angle=15 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=15 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=0 angle=15 sampling=0.25h offset=0 REFUSED snapping inverted 1 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=15 sampling=0.25h offset=0.013 REFUSED the cut leaves 3 flat cell(s) (area below 1e-09 of the cell's longest edge squared), the worst at (0.271519, 0
+RES h=0.1 regular=0 angle=15 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=0 angle=20 sampling=0.5h offset=0 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=20 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=20 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=0 angle=20 sampling=0.25h offset=0 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=20 sampling=0.25h offset=0.013 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=20 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=0 angle=25 sampling=0.5h offset=0 placed
+RES h=0.1 regular=0 angle=25 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=25 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=0 angle=25 sampling=0.25h offset=0 placed
+RES h=0.1 regular=0 angle=25 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=0 angle=25 sampling=0.25h offset=0.031 REFUSED snapping inverted 1 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=30 sampling=0.5h offset=0 placed
+RES h=0.1 regular=0 angle=30 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=30 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=0 angle=30 sampling=0.25h offset=0 placed
+RES h=0.1 regular=0 angle=30 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=0 angle=30 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=0 angle=35 sampling=0.5h offset=0 placed
+RES h=0.1 regular=0 angle=35 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=35 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=0 angle=35 sampling=0.25h offset=0 placed
+RES h=0.1 regular=0 angle=35 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=0 angle=35 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=0 angle=40 sampling=0.5h offset=0 placed
+RES h=0.1 regular=0 angle=40 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=40 sampling=0.5h offset=0.031 placed
+RES h=0.1 regular=0 angle=40 sampling=0.25h offset=0 REFUSED the cut leaves 2 flat cell(s) (area below 1e-09 of the cell's longest edge squared), the worst at (0.417012, 0
+RES h=0.1 regular=0 angle=40 sampling=0.25h offset=0.013 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=40 sampling=0.25h offset=0.031 placed
+RES h=0.1 regular=0 angle=45 sampling=0.5h offset=0 placed
+RES h=0.1 regular=0 angle=45 sampling=0.5h offset=0.013 placed
+RES h=0.1 regular=0 angle=45 sampling=0.5h offset=0.031 REFUSED snapping inverted 1 cell(s); snap_frac=0.1 is too large for this mesh.
+RES h=0.1 regular=0 angle=45 sampling=0.25h offset=0 placed
+RES h=0.1 regular=0 angle=45 sampling=0.25h offset=0.013 placed
+RES h=0.1 regular=0 angle=45 sampling=0.25h offset=0.031 REFUSED snapping inverted 2 cell(s); snap_frac=0.1 is too large for this mesh.

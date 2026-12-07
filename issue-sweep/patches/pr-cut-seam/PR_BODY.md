@@ -124,8 +124,11 @@ fault; the gate now refuses it on every rank, before the per-label loop (an empt
 On this branch, serial on macOS, the fault, conforming-surface, line-cut and fault-split files
 (31 files, test_0897-0899, test_0912 and test_1174 among them) and the three parallel files at
 one rank give 385 passed and 16 skipped (the parallel files, which need MPI).
-`scripts/check_test_coverage.py` passes. Still to run at 2-3 ranks: tests/parallel/test_0912,
-test_0848 and test_0897.
+`scripts/check_test_coverage.py` passes. On a Linux workstation at 2 and 3 ranks, under the MPI supervisor:
+tests/parallel/test_0912 (2 of 2), test_0848 (2 of 2) and test_0897 (12 of 12) pass on every rank;
+with the seam-gate tests but not the fix, test_0912 fails at 2 and 3 ranks. Merged with
+`development` at 7ce5b9e2 (no conflicts): test_0845, test_0897-0899, test_0912 and test_1174 give
+52 passed on one rank.
 
 Before the 3-D gate: fault, conforming-surface and line-cut suites: 433 passed, 1 skipped, serial (before the last
 two wording commits; test_0897-0899 and test_1174 re-run after them). The round-1 code ran at 2-4
