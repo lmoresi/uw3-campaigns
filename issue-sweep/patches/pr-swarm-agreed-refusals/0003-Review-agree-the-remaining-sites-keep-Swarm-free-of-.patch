@@ -1,7 +1,7 @@
 From 0a48560258d990e883e1725d4e2beab5eac95fc5 Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Tue, 8 Dec 2026 10:04:08 -0800
-Subject: [PATCH 15/17] Review: agree the remaining sites, keep Swarm() free of
+Subject: [PATCH 3/5] Review: agree the remaining sites, keep Swarm() free of
  communication
 
 - Swarm.__init__ builds its own variables before any rank can hold a

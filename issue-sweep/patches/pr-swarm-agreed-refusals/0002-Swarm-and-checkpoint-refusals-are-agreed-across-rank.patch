@@ -1,7 +1,7 @@
 From ba8d25deb1c2d69928c58bef841f0e59991bcb60 Mon Sep 17 00:00:00 2001
 From: lmoresi <louis.moresi@anu.edu.au>
 Date: Tue, 8 Dec 2026 09:49:46 -0800
-Subject: [PATCH 14/17] Swarm and checkpoint refusals are agreed across ranks
+Subject: [PATCH 2/5] Swarm and checkpoint refusals are agreed across ranks
  before a collective
 
 Several checks raised on the one rank that saw the condition, just before a
