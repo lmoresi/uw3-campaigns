@@ -1,0 +1,90 @@
+From 1976ccd8425ec5aec8e5a08a95321eaad003057c Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 10:59:34 -0800
+Subject: [PATCH 4/7] An index-variable write is collective: say so, with the
+ mesh rule (#1355)
+
+A write to an IndexSwarmVariable refreshes its mask proxies, which is
+collective, so every rank makes it, even with an empty selection. Inside
+swarm.migration_control() the writes are deferred to an exit every rank leaves
+together, so there they may differ by rank, as mesh-variable writes may inside
+uw.synchronised_array_update(). The IndexSwarmVariable and SwarmVariable.array
+docstrings say so, and data-access.md gains "Writes in Parallel" with the
+table for mesh, index and other swarm variables.
+
+Underworld development team with AI support from Claude Code
+---
+ docs/developer/subsystems/data-access.md | 26 ++++++++++++++++++++++++
+ src/underworld3/swarm.py                 | 12 +++++++++++
+ 2 files changed, 38 insertions(+)
+
+diff --git a/docs/developer/subsystems/data-access.md b/docs/developer/subsystems/data-access.md
+index d35e15c8..9b105aa5 100644
+--- a/docs/developer/subsystems/data-access.md
++++ b/docs/developer/subsystems/data-access.md
+@@ -57,6 +57,32 @@ with uw.synchronised_array_update():
+ 
+ This defers PETSc synchronization until all assignments complete, ensuring atomic updates and better performance for batch operations.
+ 
++### Writes in Parallel
++
++A write that synchronises at once is collective when its synchronisation is, so every rank makes it, including a rank whose selection is empty. A write deferred to the exit of a collective context may differ from rank to rank, because the exit synchronises every variable that any rank wrote.
++
++| Variable | Write outside a context | Context where ranks may write unevenly |
++|---|---|---|
++| `MeshVariable` | collective (the pack into the PETSc vectors) | `uw.synchronised_array_update()` |
++| `IndexSwarmVariable` | collective (the mask proxies are refreshed) | `swarm.migration_control()` |
++| other `SwarmVariable` | rank-local (the proxy is only marked stale) | not needed |
++
++```python
++# Safe: every rank writes; on some ranks the mask selects nothing
++material.array[mask] = 1
++
++# Hangs: the refresh runs on rank 0 alone
++if uw.mpi.rank == 0:
++    material.array[...] = 1
++
++# Safe: deferred to the exit, which every rank leaves together
++with swarm.migration_control():
++    if uw.mpi.rank == 0:
++        material.array[...] = 1
++```
++
++`swarm.migration_disabled()` (`migration_control(disable=True)`) does not count: it need not be entered on every rank, so its exit synchronises each rank's own writes only.
++
+ ### Solver Integration
+ 
+ Solvers access data through the `vec` property, which provides direct PETSc vector access:
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index 665ab20b..5a757fc3 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -2137,6 +2137,10 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         """
+         Set variable data through the view's write path, as MeshVariable does.
+ 
++        For an :class:`IndexSwarmVariable` the write is collective (it
++        refreshes the mask proxies): every rank makes it, outside
++        ``swarm.migration_control()``; see the class docstring.
++
+         The view's ``__setitem__`` converts units and packs tensor layouts.
+         Writing the magnitude straight into ``.data`` stored a dimensional
+         number as non-dimensional (#993).
+@@ -2702,6 +2706,14 @@ class IndexSwarmVariable(SwarmVariable):
+     symbolic mask expressions for each material index, enabling material-
+     dependent properties in constitutive models.
+ 
++    Collective writes: a write to ``.array`` refreshes the mask proxies, which
++    is collective, so every rank makes the write, together, even a rank whose
++    selection is empty (``material.array[mask] = 1`` with ``mask`` all False is
++    fine; the same write under ``if uw.mpi.rank == 0:`` hangs). Inside
++    ``swarm.migration_control()`` the writes are deferred to its exit, which
++    every rank leaves together, so there the ranks may write unevenly. This is
++    the rule mesh-variable writes follow with ``uw.synchronised_array_update()``.
++
+     Parameters
+     ----------
+     name : str
+-- 
+2.39.5 (Apple Git-154)
+

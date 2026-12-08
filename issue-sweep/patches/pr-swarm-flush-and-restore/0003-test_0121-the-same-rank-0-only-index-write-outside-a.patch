@@ -1,0 +1,38 @@
+From 3201de76ad856a0d8f31edbaa7395b766da5cf96 Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 10:57:59 -0800
+Subject: [PATCH 3/7] test_0121: the same rank-0-only index write outside any
+ context (#1355)
+
+An empty-selection write still runs the eager proxy update (probed serially),
+so the hazard may be any rank-dependent index write, not the flush alone.
+
+Underworld development team with AI support from Claude Code
+---
+ ...21_flush_pending_set_differs_by_rank_parallel.py | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/tests/parallel/test_0121_flush_pending_set_differs_by_rank_parallel.py b/tests/parallel/test_0121_flush_pending_set_differs_by_rank_parallel.py
+index f801d80a..b1364343 100644
+--- a/tests/parallel/test_0121_flush_pending_set_differs_by_rank_parallel.py
++++ b/tests/parallel/test_0121_flush_pending_set_differs_by_rank_parallel.py
+@@ -46,3 +46,16 @@ def test_an_index_write_on_rank_0_only_is_flushed_without_a_hang(context, proxy_
+     expected = 1 if uw.mpi.rank == 0 else 0
+     held = uw.mpi.comm.allgather(bool(np.all(material.array[...] == expected)))
+     assert all(held), held
++
++
++@pytest.mark.parametrize("proxy_location", ["integration_points", "nodes"])
++def test_an_index_write_on_rank_0_only_outside_any_context(proxy_location):
++    # the same write with no context: it packs at once, and the pack refreshes
++    # the proxy (collective) on the writing rank only
++    _mesh, swarm, material = _swarm_with_material(proxy_location)
++    if uw.mpi.rank == 0:
++        material.array[...] = 1
++    swarm._invalidate_canonical_data()
++    expected = 1 if uw.mpi.rank == 0 else 0
++    held = uw.mpi.comm.allgather(bool(np.all(material.array[...] == expected)))
++    assert all(held), held
+-- 
+2.39.5 (Apple Git-154)
+
