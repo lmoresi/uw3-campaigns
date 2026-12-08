@@ -894,6 +894,7 @@ DMG_SWARM = bool(int(params.uw_damage_swarm))
 if DMG_SWARM:
     dmg_swarm = uw.swarm.Swarm(base)
     dmg_var = uw.swarm.SwarmVariable("damage", dmg_swarm, 1, proxy_location="cells", proxy_degree=1)
+DMG_LOG = {}
 _DMG_PAD = np.array([[0.5 * (r_o + r_i), 0.0]])       # one interior point every rank evaluates (no empty evaluations)
 
 
@@ -905,6 +906,13 @@ def _eval_at(expr, xy):
 
 def dmg_xy():
     return np.asarray(dmg_swarm._particle_coordinates.data, dtype=float).reshape(-1, 2)
+
+
+def dmg_migrate():
+    """migrate the damage swarm, deleting lost points; skipped while it is empty everywhere (Swarm.migrate fails on an
+    empty swarm: "negative dimensions are not allowed", job 5117). Collective."""
+    if uw.mpi.comm.allreduce(len(dmg_xy())) > 0:
+        dmg_swarm.migrate(delete_lost_points=True)
 
 
 def _dmg_scales():
@@ -925,13 +933,15 @@ def damage_to_base():
     allp = np.vstack([q for q in parts if len(q)]) if any(len(q) for q in parts) else np.zeros((0, 3))
     nodes = np.asarray(model_xy(gamma_b), dtype=float).reshape(-1, 2)
     out_v = np.zeros(len(nodes))
-    if len(allp):
-        tree = cKDTree(allp[:, :2])
-        for i, near in enumerate(tree.query_ball_point(nodes, rk)):
-            if near:
-                d2 = np.sum((allp[near, :2] - nodes[i]) ** 2, axis=1)
-                w = np.exp(-0.5 * d2 / sig ** 2)
-                out_v[i] = float(w @ allp[near, 2]) / max(float(w.sum()), w_full)
+    if len(allp) and len(nodes):
+        # every (node, particle) pair within the kernel at once (the ndarray form keeps zero distances: a particle
+        # born on a node), then the weighted sums as two bincounts
+        pairs = cKDTree(nodes).sparse_distance_matrix(cKDTree(allp[:, :2]), rk, output_type="ndarray")
+        if len(pairs):
+            w = np.exp(-0.5 * pairs["v"] ** 2 / sig ** 2)
+            wsum = np.bincount(pairs["i"], weights=w, minlength=len(nodes))
+            wd = np.bincount(pairs["i"], weights=w * allp[pairs["j"], 2], minlength=len(nodes))
+            out_v = wd / np.maximum(wsum, w_full)
     gamma_b.array[:, 0, 0] = out_v
 
 
@@ -948,7 +958,7 @@ def damage_swarm_step(faulted_mesh, dt):
         v2 = _eval_at(faulted_mesh.v.sym, onto(x0 + 0.5 * dt * v1) if len(x0) else x0)
         if len(x0):
             dmg_swarm._particle_coordinates.data[...] = onto(x0 + dt * v2)
-    dmg_swarm.migrate(delete_lost_points=True)
+    dmg_migrate()
     # the source on the solver mesh (each side its own; the band's peak), slip's on the base
     src_expr = sympy.Max(faulted_mesh.edot_p.sym[0], 0)
     x = dmg_xy()
@@ -989,8 +999,12 @@ def damage_swarm_step(faulted_mesh, dt):
         xy = dmg_xy()
         xy[gone] = 0.0                                 # the annulus's centre: outside the mesh, dropped by migrate
         dmg_swarm._particle_coordinates.data[...] = xy
-    dmg_swarm.migrate(delete_lost_points=True)
+    dmg_migrate()
+    t0 = time.perf_counter()
     damage_to_base()
+    DMG_LOG["t_transfer"] = time.perf_counter() - t0
+    DMG_LOG["heal_dt_max"] = uw.mpi.comm.allreduce(float(np.max(heal) * dt) if len(heal) else 0.0,
+                                                   op=__import__("mpi4py").MPI.MAX)
     n = uw.mpi.comm.allreduce(len(dmg_xy()))
     return n, uw.mpi.comm.allreduce(int(born)), uw.mpi.comm.allreduce(int(gone.sum()))
 
@@ -3660,7 +3674,9 @@ for k in range(k0, k0 + params.uw_steps):
     adv.solve(timestep=dt)
     if DMG_SWARM:
         _dn, _db, _dg = damage_swarm_step(faulted, dt)
-        uw.pprint(f"DAMAGE SWARM step {step}: {_dn} particles, {_db} born, {_dg} removed")
+        uw.pprint(f"DAMAGE SWARM step {step}: {_dn} particles, {_db} born, {_dg} removed; transfer "
+                  f"{DMG_LOG.get('t_transfer', 0):.2f} s; max heal x dt {DMG_LOG.get('heal_dt_max', 0):.3g}; base damage "
+                  f"{gamma_b.min():.4g}..{gamma_b.max():.4g}")
     else:
         strain_adv.solve(timestep=dt)
         gamma_b.array[:, 0, 0] = np.maximum(gamma_b.array[:, 0, 0], 0.0)
