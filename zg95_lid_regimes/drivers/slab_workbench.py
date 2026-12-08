@@ -986,7 +986,9 @@ def damage_swarm_step(faulted_mesh, dt):
     if len(cand):                                      # thin the candidates among themselves (one per spacing cell)
         _, keep = np.unique(np.floor(cand / sp).astype(np.int64), axis=0, return_index=True)
         cand = cand[np.sort(keep)]
-    born = dmg_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand)) if len(cand) else 0
+    # collective (it creates a communicator): every rank calls it, with or without candidates (job 5118 hung at step 0:
+    # ranks with none went on into global_evaluate's barrier while the rest sat in ompi_comm_nextcid)
+    born = dmg_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand.reshape(-1, 2)))
     # a newborn continues the field so far (add keeps only the points this rank owns, so read it at the particles)
     d_new = _eval_at(gamma_b.sym[0], dmg_xy()[-born:] if born else np.zeros((0, 2))).ravel()
     if born:
@@ -2890,6 +2892,10 @@ def crust_layer_points(spacing, surface_only=False):
     return xy[layer_marker(xy, crust_thick) > 0.5]
 
 
+# add_particles_with_coordinates ends in the swarm DM's migrate, which is collective: every rank must call it, with or
+# without points. To 2026-12-09 the refills called it only where this rank had candidates (ranks drop the candidates
+# near their own particles, so near a full layer one rank can have none), and that rank went on alone; the probable cause
+# of the Q10c hangs (job 5118, the damage swarm, hung the same way at step 0: the rest in ompi_comm_nextcid / migrate)
 def refill_crust():
     """Top up the melange layer on the subducting plate's surface: lattice points of the dense layer
     (uw_crust_ppc spacing) where the layer is (its proxy >= 0.5) and no melange particle on this
@@ -2906,7 +2912,7 @@ def refill_crust():
     mine = xy[old["crust"] > 0.5]
     if len(mine) and len(cand):
         cand = cand[cKDTree(mine).query(cand)[0] > 0.75 * spacing]
-    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand)) if len(cand) else 0
+    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(np.asarray(cand).reshape(-1, 2)))
     if added:
         new_xy = np.asarray(swarm_xy(), dtype=float).reshape(-1, 2)[-added:]
         nearest = cKDTree(xy).query(new_xy)[1] if len(xy) else None
@@ -2958,7 +2964,7 @@ def ridge_crust(faults):
         mine = xy[old[target] > 0.5]
         if len(mine) and len(cand):
             cand = cand[cKDTree(mine).query(cand)[0] > 0.75 * spacing]
-        added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand)) if len(cand) else 0
+        added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(np.asarray(cand).reshape(-1, 2)))
         if added:
             new_xy = np.asarray(swarm_xy(), dtype=float).reshape(-1, 2)[-added:]
             nearest = cKDTree(xy).query(new_xy)[1] if len(xy) else None
@@ -3005,7 +3011,7 @@ def reseed_line_along_fault(fault):
     if len(P) and len(pts):
         cand = pts[cKDTree(P).query(pts)[0] > 0.75 * sp]
     cand = onto(cand) if len(cand) else np.zeros((0, 2))
-    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand)) if len(cand) else 0
+    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(np.asarray(cand).reshape(-1, 2)))
     if added:
         new_xy = np.asarray(swarm_xy(), dtype=float).reshape(-1, 2)[-added:]
         nearest = cKDTree(xy).query(new_xy)[1] if len(xy) else None
@@ -3103,7 +3109,7 @@ def refill_line(faults, target, line_d):
                 fill.append(a + np.outer(np.arange(1, n) / n, b - a))
         if fill:
             cand = onto(np.vstack(fill))
-    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand)) if len(cand) else 0
+    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(np.asarray(cand).reshape(-1, 2)))
     if added:
         new_xy = np.asarray(swarm_xy(), dtype=float).reshape(-1, 2)[-added:]
         nearest = cKDTree(xy).query(new_xy)[1] if len(xy) else None
@@ -3193,7 +3199,7 @@ def reset_melange(faults):
     mine = xy[old["crust"] > 0.5]
     if len(mine) and len(cand):
         cand = cand[cKDTree(mine).query(cand)[0] > 0.75 * spacing]
-    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand)) if len(cand) else 0
+    added = crust_swarm.add_particles_with_coordinates(np.ascontiguousarray(np.asarray(cand).reshape(-1, 2)))
     if added:
         new_xy = np.asarray(swarm_xy(), dtype=float).reshape(-1, 2)[-added:]
         nearest = cKDTree(xy).query(new_xy)[1] if len(xy) else None
@@ -3327,7 +3333,7 @@ else:
             nodes = np.asarray(model_xy(gamma_b), dtype=float).reshape(-1, 2)
             dv = np.asarray(gamma_b.array[:, 0, 0], dtype=float)
             sel = dv > float(params.uw_damage_eps)
-            n0 = dmg_swarm.add_particles_with_coordinates(np.ascontiguousarray(nodes[sel])) if sel.any() else 0
+            n0 = dmg_swarm.add_particles_with_coordinates(np.ascontiguousarray(nodes[sel].reshape(-1, 2)))   # every rank
             v0 = _eval_at(gamma_b.sym[0], dmg_xy()[-n0:] if n0 else np.zeros((0, 2))).ravel()   # every rank
             if n0:
                 dmg_var.array[-n0:, 0, 0] = v0
