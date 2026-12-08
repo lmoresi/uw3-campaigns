@@ -1,0 +1,206 @@
+From fbc1579cae33c9ce399df2008b814c79b9ada1e2 Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 10:36:28 -0800
+Subject: [PATCH 17/17] Review round 2: pin the reader-only check, agree the
+ rank-count check
+
+- test_0120 gains four cases: a file missing on a rank that does not read it
+  is no refusal for SwarmVariable.read_timestep (the every-rank check
+  refused it); rank 0's read failing after the files are found is raised on
+  every rank; the migrating global add agrees its coordinate check; the mesh
+  restore agrees its coordinate-shape check.
+- SwarmVariable.read_timestep warns about a dtype mismatch outside the
+  read's try, so an error-filter warning is not reported as a read failure;
+  its docstring says rank 0 must be able to read the files.
+- read_snapshot: the rank-count check reads the wrapper per rank, so it is
+  agreed with the read.
+- The serial test's docstring no longer suggests a swarm built on some
+  ranks only is safe to keep: building it makes no exchange, but it is
+  registered with the model, and numbered, on those ranks only.
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/checkpoint/disk_snapshot.py   | 18 +++---
+ .../discretisation/discretisation_mesh.py     |  5 +-
+ src/underworld3/swarm.py                      | 21 ++++---
+ ...est_0120_swarm_refusals_agreed_parallel.py | 59 +++++++++++++++++++
+ ...120_building_a_swarm_needs_no_agreement.py |  7 ++-
+ 5 files changed, 89 insertions(+), 21 deletions(-)
+
+diff --git a/src/underworld3/checkpoint/disk_snapshot.py b/src/underworld3/checkpoint/disk_snapshot.py
+index 0cf7fafd..b9a65196 100644
+--- a/src/underworld3/checkpoint/disk_snapshot.py
++++ b/src/underworld3/checkpoint/disk_snapshot.py
+@@ -505,15 +505,17 @@ def read_snapshot(model, path: str) -> None:
+             error(problem)
+         except Exception:
+             error = RuntimeError
++    if problem is None:
++        # read per rank, so agreed with the read
++        write_size = int(md.get("mpi_ranks_at_write", 1))
++        if write_size != int(uw.mpi.size):
++            problem, error = (
++                f"snapshot at {path} was written on {write_size} MPI rank(s); "
++                f"this run uses {uw.mpi.size}. Exact disk restart requires the "
++                "same rank count; use mesh.write_timestep/read_timestep for "
++                "coordinate-remapped field transfer."
++            ), ValueError
+     uw.mpi.collective_raise(problem, error=error)
+-    write_size = int(md.get("mpi_ranks_at_write", 1))
+-    if write_size != int(uw.mpi.size):
+-        raise ValueError(
+-            f"snapshot at {path} was written on {write_size} MPI rank(s); "
+-            f"this run uses {uw.mpi.size}. Exact disk restart requires the "
+-            "same rank count; use mesh.write_timestep/read_timestep for "
+-            "coordinate-remapped field transfer."
+-        )
+ 
+     bulk_dir = _bulk_dir_for(path)
+     # agreed over the ranks: a file system that is not shared can differ from
+diff --git a/src/underworld3/discretisation/discretisation_mesh.py b/src/underworld3/discretisation/discretisation_mesh.py
+index f7a5bf4f..fc4e7eb8 100644
+--- a/src/underworld3/discretisation/discretisation_mesh.py
++++ b/src/underworld3/discretisation/discretisation_mesh.py
+@@ -7031,8 +7031,9 @@ class Mesh(Stateful, uw_object):
+             with self._coord_mutation():
+                 self._deform_mesh(coords)
+ 
+-        # Every variable is synced and checked before any is written, and the
+-        # first problem agreed over the ranks: the shapes are per rank, and
++        # Every variable is synced and checked before any is written (the
++        # coordinates above have already moved), and the first problem agreed
++        # over the ranks: the shapes are per rank, and
+         # the sync and the scatter below are collective, so no rank may leave
+         # the loop early.
+         current_vars = {var.clean_name: var for var in self.vars.values()}
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index 78331546..660cc1e1 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -2610,7 +2610,9 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         * this variable's data:
+           ``{outputPath}/{data_filename}.{swarmID}.{data_name}.{index:05}.h5``
+ 
+-        Both files must exist (``RuntimeError`` otherwise).
++        Rank 0 reads both files, so they must exist and be readable there
++        (``RuntimeError`` when missing, the read's own error class otherwise),
++        and every rank raises the same error.
+ 
+         Parameters
+         ----------
+@@ -2681,17 +2683,20 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+                         h5py.File(f"{swarmFilename}", "r") as h5f_swarm,
+                     ):
+                         file_dtype = h5f_data["data"].dtype
+-                        if self.dtype != file_dtype:
+-                            warnings.warn(
+-                                f"{os.path.basename(filename)} dtype ({file_dtype}) "
+-                                f"does not match {self.name} swarm variable dtype "
+-                                f"({self.dtype}) which may result in a loss of data.",
+-                                stacklevel=2,
+-                            )
+                         X_chunk = h5f_swarm["coordinates"][()].reshape(-1, dim)
+                         D_chunk = h5f_data["data"][()].reshape(-1, n_components)
+                 except Exception as err:
+                     problem, error = _read_failure(err, swarmFilename, filename)
++                else:
++                    # outside the read's try, so an error-filter warning is not
++                    # reported as a read failure
++                    if self.dtype != file_dtype:
++                        warnings.warn(
++                            f"{os.path.basename(filename)} dtype ({file_dtype}) "
++                            f"does not match {self.name} swarm variable dtype "
++                            f"({self.dtype}) which may result in a loss of data.",
++                            stacklevel=2,
++                        )
+         uw.mpi.collective_raise(problem, error=error)
+ 
+         tmp_swarm = uw.swarm.Swarm(self.swarm.mesh)
+diff --git a/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py b/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py
+index 5829b18c..79f02b19 100644
+--- a/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py
++++ b/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py
+@@ -223,3 +223,62 @@ def test_deferred_writes_that_no_longer_fit_on_one_rank():
+                 swarm.dm.addNPoints(1)
+ 
+     _raised_everywhere(_call, RuntimeError, "Cannot flush deferred writes")
++
++
++def test_variable_read_timestep_needs_the_files_on_the_reader_only(tmp_path, monkeypatch):
++    # rank 0 alone reads: a file the other ranks cannot see is no refusal
++    out = MPI.COMM_WORLD.bcast(str(tmp_path), root=0)
++    _mesh_, swarm, s = _populated_swarm()
++    s.array[...] = 2.0
++    swarm.write_timestep("t0120n", "swarm", 0, swarmVars=[s], outputPath=out)
++    s.array[...] = 0.0
++    _absent_on(LAST, monkeypatch, "isfile", os.path.join(out, "t0120n.swarm.00000.h5"))
++    raised = None
++    try:
++        s.read_timestep("t0120n", "swarm", "s", 0, outputPath=out)
++    except Exception as err:
++        raised = f"{type(err).__name__}: {err}"
++    raised = uw.mpi.comm.allgather(raised)
++    assert raised == [None] * uw.mpi.size, raised
++    restored = uw.mpi.comm.allgather(bool(np.all(s.array[...] == 2.0)))
++    assert all(restored), restored
++
++
++def test_variable_read_timestep_whose_read_fails_on_the_reader(tmp_path, monkeypatch):
++    # the files exist, but rank 0's read of them fails
++    out = MPI.COMM_WORLD.bcast(str(tmp_path), root=0)
++    _mesh_, swarm, s = _populated_swarm()
++    swarm.write_timestep("t0120f", "swarm", 0, swarmVars=[s], outputPath=out)
++    real = h5py.File
++
++    def _file(name, *args, **kwargs):
++        if str(name).endswith("t0120f.swarm.s.00000.h5"):
++            raise OSError("unable to open file (truncated)")
++        return real(name, *args, **kwargs)
++
++    _on_rank(0, monkeypatch, h5py, "File", _file)
++    _raised_everywhere(lambda: s.read_timestep("t0120f", "swarm", "s", 0, outputPath=out),
++                       OSError, "truncated")
++
++
++def test_a_flat_empty_array_in_the_migrating_global_add():
++    mesh = _mesh()
++    swarm = uw.swarm.Swarm(mesh)
++    _s = uw.swarm.SwarmVariable("s", swarm, 1)
++    pts = _rank_0_points(mesh)          # collective (cell sizes): every rank
++    if uw.mpi.rank != 0:
++        pts = np.array([])
++    _raised_everywhere(lambda: swarm.add_particles_with_global_coordinates(pts, migrate=True),
++                       ValueError, "two dimensional")
++
++
++def test_mesh_payload_coordinates_that_do_not_fit_on_one_rank():
++    mesh = _mesh()
++    _T = uw.discretisation.MeshVariable("T", mesh, 1)
++    payload = mesh.snapshot_payload()
++    payload["captured_mesh_version"] = payload["mesh_version"]
++    if uw.mpi.rank == LAST:
++        coords = np.asarray(payload["coords"])
++        payload["coords"] = np.zeros((coords.shape[0] + 1, *coords.shape[1:]))
++    _raised_everywhere(lambda: mesh.apply_snapshot_payload(payload),
++                       SnapshotInvalidatedError, "coordinate shape changed")
+diff --git a/tests/test_0120_building_a_swarm_needs_no_agreement.py b/tests/test_0120_building_a_swarm_needs_no_agreement.py
+index b0445f56..89873968 100644
+--- a/tests/test_0120_building_a_swarm_needs_no_agreement.py
++++ b/tests/test_0120_building_a_swarm_needs_no_agreement.py
+@@ -3,9 +3,10 @@
+ The "already populated" refusal in ``SwarmVariable`` is agreed over the ranks
+ (``uw.mpi.collective_raise``), which makes creating a variable collective.
+ ``Swarm.__init__`` creates its own coordinate variables the same way, but on a
+-swarm no rank can have populated yet, so it skips the agreement: a swarm built
+-on some ranks only (a throwaway swarm under ``if uw.mpi.rank == 0:``) must not
+-wait for the others.
++swarm no rank can have populated yet, so it skips the agreement: building a
++swarm makes no exchange between ranks. (That does not make a swarm built on
++some ranks only safe to keep: it is registered with the model, and numbered,
++on those ranks only.)
+ 
+ Run: pixi run python -m pytest tests/test_0120_building_a_swarm_needs_no_agreement.py -v
+ """
+-- 
+2.39.5 (Apple Git-154)
+

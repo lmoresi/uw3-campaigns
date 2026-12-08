@@ -1,0 +1,644 @@
+From 0a48560258d990e883e1725d4e2beab5eac95fc5 Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 10:04:08 -0800
+Subject: [PATCH 15/17] Review: agree the remaining sites, keep Swarm() free of
+ communication
+
+- Swarm.__init__ builds its own variables before any rank can hold a
+  particle, so it skips the agreement: building a swarm stays free of
+  communication (a swarm built on some ranks only no longer waits). A
+  user's SwarmVariable stays agreed and its docstring says it is collective.
+- add_particles_with_coordinates (and the global add with migrate=True)
+  agree the coordinate-array check: np.array([]) on a rank with no points
+  has shape (0,) and was refused on that rank alone.
+- SwarmVariable.read_timestep: only rank 0 reads, so only rank 0 checks the
+  files, and its read failures are agreed too (the check on every rank
+  refused reads that need the files on rank 0 only).
+- Swarm.read_timestep (migrate=True): every rank's read is agreed before the add.
+- disk_snapshot.read_snapshot: the wrapper read is agreed, keeping a
+  built-in error class.
+- Mesh.apply_snapshot_payload: the coordinate-shape check is agreed before
+  the collective move, and every variable is synced and checked before any
+  is written, with the first problem agreed.
+
+Tests: test_0120 (parallel) now covers twelve sites, asserts one class and
+one text on every rank, holds its variables (the swarm keeps weak
+references) and checks its fixture on every rank together.
+test_0120_building_a_swarm_needs_no_agreement (serial) fails before this
+commit: Swarm() made a verdict exchange.
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/checkpoint/disk_snapshot.py   |  16 +-
+ .../discretisation/discretisation_mesh.py     |  19 +-
+ src/underworld3/swarm.py                      | 147 ++++++++++-----
+ ...est_0120_swarm_refusals_agreed_parallel.py | 177 +++++++++++++-----
+ ...120_building_a_swarm_needs_no_agreement.py |  44 +++++
+ 5 files changed, 300 insertions(+), 103 deletions(-)
+ create mode 100644 tests/test_0120_building_a_swarm_needs_no_agreement.py
+
+diff --git a/src/underworld3/checkpoint/disk_snapshot.py b/src/underworld3/checkpoint/disk_snapshot.py
+index a4808ed4..0cf7fafd 100644
+--- a/src/underworld3/checkpoint/disk_snapshot.py
++++ b/src/underworld3/checkpoint/disk_snapshot.py
+@@ -491,7 +491,21 @@ def read_snapshot(model, path: str) -> None:
+     """
+     import h5py
+ 
+-    md = read_snapshot_metadata(path)
++    # Every rank opens the wrapper; on a file system that is not shared it can
++    # be missing or unreadable on some ranks only, and the restore below is
++    # collective, so the outcome is agreed. A built-in error class is kept
++    # (a missing file stays FileNotFoundError, a foreign file ValueError).
++    md, problem, error = None, None, RuntimeError
++    try:
++        md = read_snapshot_metadata(path)
++    except Exception as err:
++        problem = f"{type(err).__name__}: {err}" if not str(err) else str(err)
++        error = type(err) if type(err).__module__ == "builtins" else RuntimeError
++        try:
++            error(problem)
++        except Exception:
++            error = RuntimeError
++    uw.mpi.collective_raise(problem, error=error)
+     write_size = int(md.get("mpi_ranks_at_write", 1))
+     if write_size != int(uw.mpi.size):
+         raise ValueError(
+diff --git a/src/underworld3/discretisation/discretisation_mesh.py b/src/underworld3/discretisation/discretisation_mesh.py
+index 62315c88..f7a5bf4f 100644
+--- a/src/underworld3/discretisation/discretisation_mesh.py
++++ b/src/underworld3/discretisation/discretisation_mesh.py
+@@ -7010,12 +7010,15 @@ class Mesh(Stateful, uw_object):
+ 
+         coords = numpy.asarray(payload["coords"])
+         expected_shape = numpy.asarray(self._coords).shape
++        # the shapes are per rank and the move below is collective: agreed
++        problem = None
+         if coords.shape != expected_shape:
+-            raise SnapshotInvalidatedError(
++            problem = (
+                 f"mesh {self.name!r}: coordinate shape changed "
+                 f"({coords.shape} vs current {expected_shape}); programming "
+                 f"error since _mesh_version matched"
+             )
++        uw.mpi.collective_raise(problem, error=SnapshotInvalidatedError)
+         # Snapshot restore: variables are reloaded just below, so this is a
+         # sanctioned internal coordinate move (no live-state transfer needed).
+         # Only when the geometry actually moved: a move bumps the mesh version
+@@ -7028,22 +7031,32 @@ class Mesh(Stateful, uw_object):
+             with self._coord_mutation():
+                 self._deform_mesh(coords)
+ 
++        # Every variable is synced and checked before any is written, and the
++        # first problem agreed over the ranks: the shapes are per rank, and
++        # the sync and the scatter below are collective, so no rank may leave
++        # the loop early.
+         current_vars = {var.clean_name: var for var in self.vars.values()}
++        problem = None
+         for var_clean_name, saved_array in payload["vars"].items():
+             var = current_vars.get(var_clean_name)
+             if var is None:
+-                raise SnapshotInvalidatedError(
++                problem = problem or (
+                     f"mesh {self.name!r}: variable {var_clean_name!r} "
+                     f"from snapshot is no longer present"
+                 )
++                continue
+             var._sync_lvec_to_gvec()
+             current_shape = numpy.asarray(var._gvec.array).shape
+             if saved_array.shape != current_shape:
+-                raise SnapshotInvalidatedError(
++                problem = problem or (
+                     f"mesh {self.name!r}: variable {var_clean_name!r} gvec "
+                     f"shape changed ({saved_array.shape} vs current "
+                     f"{current_shape})"
+                 )
++        uw.mpi.collective_raise(problem, error=SnapshotInvalidatedError)
++
++        for var_clean_name, saved_array in payload["vars"].items():
++            var = current_vars[var_clean_name]
+             var._gvec.array[...] = saved_array
+             iset, subdm = self.dm.createSubDM(var.field_id)
+             subdm.globalToLocal(var._gvec, var._lvec, addv=False)
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index b2c98637..78331546 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -257,6 +257,38 @@ def _validate_index_proxy_sampling(proxy_location, proxy_sampling):
+     return proxy_sampling
+ 
+ 
++def _read_failure(err, *paths):
++    """The message and class for a saved file that could not be read, to agree
++    over the ranks. A built-in class is kept (it takes the message alone); any
++    other becomes a RuntimeError naming it."""
++    names = ", ".join(os.path.abspath(p) for p in paths)
++    message = f"cannot read {names}: {type(err).__name__}: {err}"
++    error = type(err) if type(err).__module__ == "builtins" else RuntimeError
++    try:
++        error(message)
++    except Exception:
++        error = RuntimeError
++    return message, error
++
++
++def _coordinates_problem(points, cdim):
++    """(message, class) when ``points`` is not an ``(n, cdim)`` numpy array,
++    else ``(None, None)``: the add methods' input check, as a verdict that
++    can be agreed over the ranks."""
++    if not isinstance(points, np.ndarray):
++        return "'coordinateArray' must be provided as a numpy array", TypeError
++    if not len(points.shape) == 2:
++        return "The 'coordinateArray' is expected to be two dimensional.", ValueError
++    if not points.shape[1] == cdim:
++        return (
++            "The 'coordinateArray' must have shape (n, cdim), where 'n' is the "
++            "number of particles to add, and 'cdim' is the embedding (coordinate) "
++            f"dimensionality of the supporting mesh ({cdim}); got shape {points.shape}. "
++            "A rank adding no particle passes np.zeros((0, cdim))."
++        ), ValueError
++    return None, None
++
++
+ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object):
+     r"""
+     Variable supported by a particle swarm (point cloud).
+@@ -265,6 +297,10 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+     a mesh-based proxy representation for use in symbolic expressions. This
+     enables Lagrangian tracking of material properties through deformation.
+ 
++    Collective: every rank creates the variable, together, before the swarm
++    holds particles, because the swarm's fields must match on every rank and
++    the "already populated" refusal is agreed over the ranks.
++
+     Parameters
+     ----------
+     name : str
+@@ -550,7 +586,14 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+                     f"  variable = swarm.add_variable('{name}', {size})  # Create variables first\n"
+                     f"  swarm.populate(fill_param=3)  # Then populate with particles"
+                 )
+-            uw.mpi.collective_raise(problem)
++            if getattr(self.swarm, "_building", False):
++                # the swarm's own variables, made in Swarm.__init__ before any
++                # rank can hold a particle: no agreement, so that building a
++                # swarm stays free of communication
++                if problem is not None:
++                    raise RuntimeError(problem)
++            else:
++                uw.mpi.collective_raise(problem)
+ 
+             self.swarm.dm.registerField(self.clean_name, self.num_components, dtype=petsc_type)
+ 
+@@ -2603,14 +2646,6 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         swarmFilename = output_base_name + f".{swarmID}.{index:05}.h5"
+         filename = output_base_name + f".{swarmID}.{data_name}.{index:05}.h5"
+ 
+-        # both files must exist; agreed over the ranks, since a file system
+-        # that is not shared can differ from rank to rank
+-        problem = None
+-        for path in (swarmFilename, filename):
+-            if not os.path.isfile(os.path.abspath(path)):  # easier to debug abs path
+-                problem = f"{os.path.abspath(path)} does not exist"
+-                break
+-        uw.mpi.collective_raise(problem)
+         print(f"Reading swarm information from {swarmFilename}", flush=True)
+         print(f"Reading variable information from {filename}", flush=True)
+ 
+@@ -2628,24 +2663,36 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         n_components = self.num_components
+         dim = self.swarm.mesh.dim
+ 
++        # Only rank 0 reads, so only rank 0 checks the files; its verdict
++        # (a file missing or unreadable) is agreed before the collective
++        # routing below.
++        X_chunk = np.empty((0, dim), dtype=np.float64)
++        D_chunk = np.empty((0, n_components), dtype=np.float64)
++        problem, error = None, RuntimeError
+         if uw.mpi.rank == 0:
+-            with (
+-                h5py.File(f"{filename}", "r") as h5f_data,
+-                h5py.File(f"{swarmFilename}", "r") as h5f_swarm,
+-            ):
+-                file_dtype = h5f_data["data"].dtype
+-                if self.dtype != file_dtype:
+-                    warnings.warn(
+-                        f"{os.path.basename(filename)} dtype ({file_dtype}) "
+-                        f"does not match {self.name} swarm variable dtype "
+-                        f"({self.dtype}) which may result in a loss of data.",
+-                        stacklevel=2,
+-                    )
+-                X_chunk = h5f_swarm["coordinates"][()].reshape(-1, dim)
+-                D_chunk = h5f_data["data"][()].reshape(-1, n_components)
+-        else:
+-            X_chunk = np.empty((0, dim), dtype=np.float64)
+-            D_chunk = np.empty((0, n_components), dtype=np.float64)
++            missing = [path for path in (swarmFilename, filename)
++                       if not os.path.isfile(os.path.abspath(path))]  # easier to debug abs path
++            if missing:
++                problem = f"{os.path.abspath(missing[0])} does not exist"
++            else:
++                try:
++                    with (
++                        h5py.File(f"{filename}", "r") as h5f_data,
++                        h5py.File(f"{swarmFilename}", "r") as h5f_swarm,
++                    ):
++                        file_dtype = h5f_data["data"].dtype
++                        if self.dtype != file_dtype:
++                            warnings.warn(
++                                f"{os.path.basename(filename)} dtype ({file_dtype}) "
++                                f"does not match {self.name} swarm variable dtype "
++                                f"({self.dtype}) which may result in a loss of data.",
++                                stacklevel=2,
++                            )
++                        X_chunk = h5f_swarm["coordinates"][()].reshape(-1, dim)
++                        D_chunk = h5f_data["data"][()].reshape(-1, n_components)
++                except Exception as err:
++                    problem, error = _read_failure(err, swarmFilename, filename)
++        uw.mpi.collective_raise(problem, error=error)
+ 
+         tmp_swarm = uw.swarm.Swarm(self.swarm.mesh)
+         saved = SwarmVariable(
+@@ -3491,6 +3538,7 @@ class Swarm(Stateful, uw_object):
+         self._vars = weakref.WeakValueDictionary()
+ 
+         # add variable to handle particle coords - match name from PIC_Swarm for consistency
++        self._building = True
+         self._coord_var = SwarmVariable(
+             "DMSwarmPIC_coor",
+             self,
+@@ -3522,6 +3570,7 @@ class Swarm(Stateful, uw_object):
+             _proxy=False,
+             rebuild_on_cycle=False,
+         )
++        self._building = False
+ 
+         self._X0_uninitialised = True
+         # Callables run at the top of advection(), before any particle moves:
+@@ -4734,18 +4783,10 @@ class Swarm(Stateful, uw_object):
+             Number of points actually added on this rank.
+         """
+ 
+-        if not isinstance(coordinatesArray, np.ndarray):
+-            raise TypeError("'coordinateArray' must be provided as a numpy array")
+-        if not len(coordinatesArray.shape) == 2:
+-            raise ValueError("The 'coordinateArray' is expected to be two dimensional.")
+-        if not coordinatesArray.shape[1] == self.mesh.cdim:
+-            raise ValueError(
+-                """The 'coordinateArray' must have shape (n, cdim), where 'n' is the
+-                              number of particles to add, and 'cdim' is the embedding
+-                              (coordinate) dimensionality of the supporting mesh ({}).""".format(
+-                    self.mesh.cdim
+-                )
+-            )
++        # agreed over the ranks: each rank passes its own array, and the add
++        # ends in a collective migration
++        problem, error = _coordinates_problem(coordinatesArray, self.mesh.cdim)
++        uw.mpi.collective_raise(problem, error=error or ValueError)
+ 
+         # A point on a partition seam is claimed by every rank on the seam; it
+         # goes to the lowest of them, so it is added once.
+@@ -4836,18 +4877,13 @@ class Swarm(Stateful, uw_object):
+             Number of points added on this rank before migration.
+         """
+ 
+-        if not isinstance(globalCoordinatesArray, np.ndarray):
+-            raise TypeError("'coordinateArray' must be provided as a numpy array")
+-        if not len(globalCoordinatesArray.shape) == 2:
+-            raise ValueError("The 'coordinateArray' is expected to be two dimensional.")
+-        if not globalCoordinatesArray.shape[1] == self.mesh.cdim:
+-            raise ValueError(
+-                """The 'coordinateArray' must have shape (n, cdim), where 'n' is the
+-                                number of particles to add, and 'cdim' is the embedding
+-                                (coordinate) dimensionality of the supporting mesh ({}).""".format(
+-                    self.mesh.cdim
+-                )
+-            )
++        # agreed over the ranks when the add migrates (collective); with
++        # migrate=False each rank inserts on its own and refuses on its own
++        problem, error = _coordinates_problem(globalCoordinatesArray, self.mesh.cdim)
++        if migrate:
++            uw.mpi.collective_raise(problem, error=error or ValueError)
++        elif problem is not None:
++            raise error(problem)
+ 
+         npoints = len(globalCoordinatesArray)
+         swarm_size = self.dm.getLocalSize()
+@@ -5116,8 +5152,15 @@ class Swarm(Stateful, uw_object):
+             # Reading everywhere and inserting via the *global* method with
+             # migration restores one copy of the swarm per rank — migration
+             # is a scatter with no deduplication (issue #324).
+-            with h5py.File(f"{swarm_file}", "r") as h5f:
+-                coordinates = h5f["coordinates"][:]
++            # every rank reads; a file missing or unreadable on some ranks
++            # (a file system that is not shared) is agreed before the add
++            coordinates, problem, error = None, None, RuntimeError
++            try:
++                with h5py.File(f"{swarm_file}", "r") as h5f:
++                    coordinates = h5f["coordinates"][:]
++            except Exception as err:
++                problem, error = _read_failure(err, swarm_file)
++            uw.mpi.collective_raise(problem, error=error)
+ 
+             self.add_particles_with_coordinates(coordinates)
+         else:
+diff --git a/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py b/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py
+index 2fead541..6a140747 100644
+--- a/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py
++++ b/tests/parallel/test_0120_swarm_refusals_agreed_parallel.py
+@@ -1,21 +1,30 @@
+-"""A swarm refusal decided on one rank is raised on every rank.
++"""A swarm or checkpoint refusal decided on one rank is raised on every rank.
+ 
+ Several swarm and checkpoint calls checked a rank-local condition and raised on
+-that rank alone, just before a collective step: a swarm holding particles on
+-one rank only (``populate``, ``add_variable``, ``SwarmVariable``), a directory
+-or file missing on one rank (``write_timestep``, ``SwarmVariable.read_timestep``,
+-``read_snapshot`` on a file system that is not shared), and a snapshot payload
+-that does not fit on one rank (``apply_snapshot_payload``). The raising rank
+-left; the others went on into the collective and hung. Each check is now agreed
+-over the ranks (``uw.mpi.collective_raise``), so every rank raises the first
+-failing rank's error.
++that rank alone, just before a collective step:
+ 
+-The file-system cases fake the missing path on the last rank only.
++- a swarm holding particles on one rank only (``populate``, ``add_variable``,
++  ``SwarmVariable``);
++- a rank passing a badly shaped coordinate array (``add_particles_with_coordinates``);
++- a directory or file missing on one rank, on a file system that is not shared
++  (``write_timestep``, both ``read_timestep``, ``load_state`` of a disk snapshot);
++- a snapshot payload that does not fit on one rank (swarm and mesh
++  ``apply_snapshot_payload``);
++- deferred writes that no longer fit the particle layout on one rank (the
++  flush at a ``migration_control`` exit).
++
++The raising rank left; the others went on into the collective and hung (or,
++with nothing collective after the check, returned without an error). Each check
++is now agreed over the ranks (``uw.mpi.collective_raise``), so every rank raises
++the first failing rank's error, with the same class and the same text.
++
++The file-system cases fake the missing path on one rank only.
+ 
+ Run: mpirun -n 2 python -m pytest --with-mpi tests/parallel/test_0120_swarm_refusals_agreed_parallel.py
+ """
+ import os
+ 
++import h5py
+ import numpy as np
+ import pytest
+ from mpi4py import MPI
+@@ -35,17 +44,27 @@ def _mesh():
+ 
+ 
+ def _rank_0_points(mesh):
+-    # a few of rank 0's own cell centroids, computed on every rank
++    # a few of rank 0's own cell centroids; no points on the other ranks
+     centroids = np.asarray(mesh._get_cell_radii()[1], dtype=float)[:, :2]
+     return centroids[:5] if uw.mpi.rank == 0 else np.zeros((0, 2))
+ 
+ 
++def _populated_swarm():
++    mesh = _mesh()
++    swarm = uw.swarm.Swarm(mesh)
++    s = uw.swarm.SwarmVariable("s", swarm, 1)
++    swarm.populate(fill_param=1)
++    return mesh, swarm, s
++
++
+ def _held_on_rank_0_only():
+     mesh = _mesh()
+     swarm = uw.swarm.Swarm(mesh)
+     s = uw.swarm.SwarmVariable("s", swarm, 1)
+     swarm.add_particles_with_coordinates(_rank_0_points(mesh))
+-    assert (swarm.local_size > 0) == (uw.mpi.rank == 0)
++    # checked on every rank together, so a fixture fault fails, not hangs
++    held = uw.mpi.comm.allgather(swarm.local_size > 0)
++    assert held == [r == 0 for r in range(uw.mpi.size)], held
+     return mesh, swarm, s
+ 
+ 
+@@ -53,19 +72,26 @@ def _raised_everywhere(call, error, match):
+     caught = None
+     try:
+         call()
+-    except error as err:
+-        caught = str(err)
+-    messages = uw.mpi.comm.allgather(caught)
+-    assert all(m is not None and match in m for m in messages), messages
++    except Exception as err:      # any class: a rank must not leave the gather
++        caught = (type(err).__name__, str(err))
++    caught = uw.mpi.comm.allgather(caught)
++    assert all(c is not None for c in caught), caught
++    # one class and one text on every rank: the first failing rank's
++    assert len(set(caught)) == 1, caught
++    assert caught[0][0] == error.__name__ and match in caught[0][1], caught
+ 
+ 
+-def _missing_on_the_last_rank(monkeypatch, name, target):
+-    # os.path.<name> says the target is absent, on the last rank only
+-    if uw.mpi.rank == LAST:
+-        real = getattr(os.path, name)
+-        target = os.path.abspath(target)
+-        monkeypatch.setattr(os.path, name,
+-                            lambda p: False if os.path.abspath(p) == target else real(p))
++def _on_rank(rank, monkeypatch, obj, name, fake):
++    if uw.mpi.rank == rank:
++        monkeypatch.setattr(obj, name, fake)
++
++
++def _absent_on(rank, monkeypatch, name, target):
++    # os.path.<name> says the target is absent, on one rank only
++    real = getattr(os.path, name)
++    target = os.path.abspath(target)
++    _on_rank(rank, monkeypatch, os.path, name,
++             lambda p: False if os.path.abspath(p) == target else real(p))
+ 
+ 
+ def test_populate_refused_on_every_rank():
+@@ -86,52 +112,109 @@ def test_add_variable_on_a_populated_swarm_refused_on_every_rank():
+                        "Cannot add variable")
+ 
+ 
+-def test_write_timestep_to_a_directory_missing_on_one_rank(tmp_path, monkeypatch):
+-    out = MPI.COMM_WORLD.bcast(str(tmp_path), root=0)
++def test_a_flat_empty_array_on_some_ranks_refused_on_every_rank():
++    # the common mistake: np.array([]) has shape (0,), not (0, dim)
+     mesh = _mesh()
+     swarm = uw.swarm.Swarm(mesh)
+-    s = uw.swarm.SwarmVariable("s", swarm, 1)
+-    swarm.populate(fill_param=1)
+-    _missing_on_the_last_rank(monkeypatch, "exists", out)
++    _s = uw.swarm.SwarmVariable("s", swarm, 1)   # held: the swarm keeps weak references
++    pts = _rank_0_points(mesh) if uw.mpi.rank == 0 else np.array([])
++    _raised_everywhere(lambda: swarm.add_particles_with_coordinates(pts), ValueError,
++                       "two dimensional")
++
++
++def test_write_timestep_to_a_directory_missing_on_one_rank(tmp_path, monkeypatch):
++    out = MPI.COMM_WORLD.bcast(str(tmp_path), root=0)
++    _mesh_, swarm, s = _populated_swarm()
++    _absent_on(LAST, monkeypatch, "exists", out)
+     _raised_everywhere(lambda: swarm.write_timestep("t0120", "swarm", 0, swarmVars=[s],
+                                                     outputPath=out),
+                        RuntimeError, "does not exist")
+ 
+ 
+-def test_read_timestep_of_a_file_missing_on_one_rank(tmp_path, monkeypatch):
++def test_variable_read_timestep_of_a_file_the_reader_cannot_see(tmp_path, monkeypatch):
++    # rank 0 alone reads the files, so it alone decides they are missing
+     out = MPI.COMM_WORLD.bcast(str(tmp_path), root=0)
+-    mesh = _mesh()
+-    swarm = uw.swarm.Swarm(mesh)
+-    s = uw.swarm.SwarmVariable("s", swarm, 1)
+-    swarm.populate(fill_param=1)
++    _mesh_, swarm, s = _populated_swarm()
+     swarm.write_timestep("t0120r", "swarm", 0, swarmVars=[s], outputPath=out)
+-    swarm_file = os.path.join(out, "t0120r.swarm.00000.h5")
+-    _missing_on_the_last_rank(monkeypatch, "isfile", swarm_file)
++    _absent_on(0, monkeypatch, "isfile", os.path.join(out, "t0120r.swarm.00000.h5"))
+     _raised_everywhere(lambda: s.read_timestep("t0120r", "swarm", "s", 0, outputPath=out),
+                        RuntimeError, "does not exist")
+ 
+ 
+-def test_read_snapshot_with_its_directory_missing_on_one_rank(tmp_path, monkeypatch):
++def test_swarm_read_timestep_of_a_file_missing_on_one_rank(tmp_path, monkeypatch):
++    # every rank reads the coordinates (migrate=True)
++    out = MPI.COMM_WORLD.bcast(str(tmp_path), root=0)
++    mesh, swarm, s = _populated_swarm()
++    swarm.write_timestep("t0120s", "swarm", 0, swarmVars=[s], outputPath=out)
++    target = os.path.abspath(os.path.join(out, "t0120s.swarm.00000.h5"))
++    real = h5py.File
++
++    def _file(name, *args, **kwargs):
++        if os.path.abspath(str(name)) == target:
++            raise FileNotFoundError(f"no such file: {target}")
++        return real(name, *args, **kwargs)
++
++    _on_rank(LAST, monkeypatch, h5py, "File", _file)
++    fresh = uw.swarm.Swarm(mesh)
++    _raised_everywhere(lambda: fresh.read_timestep("t0120s", "swarm", 0, outputPath=out),
++                       FileNotFoundError, "no such file")
++
++
++def test_load_state_of_a_wrapper_unreadable_on_one_rank(tmp_path, monkeypatch):
+     from underworld3.checkpoint import disk_snapshot
+     path = MPI.COMM_WORLD.bcast(str(tmp_path / "state.h5"), root=0)
+     _mesh()
+     model = uw.get_default_model()
+     model.save_state(file=path)
+-    bulk = disk_snapshot._bulk_dir_for(path)
+-    _missing_on_the_last_rank(monkeypatch, "isdir", bulk)
++
++    def _missing(p):
++        raise FileNotFoundError(f"no such file: {p}")
++
++    _on_rank(LAST, monkeypatch, disk_snapshot, "read_snapshot_metadata", _missing)
++    _raised_everywhere(lambda: model.load_state(path), FileNotFoundError, "no such file")
++
++
++def test_load_state_with_its_bulk_directory_missing_on_one_rank(tmp_path, monkeypatch):
++    from underworld3.checkpoint import disk_snapshot
++    path = MPI.COMM_WORLD.bcast(str(tmp_path / "state.h5"), root=0)
++    _mesh()
++    model = uw.get_default_model()
++    model.save_state(file=path)
++    _absent_on(LAST, monkeypatch, "isdir", disk_snapshot._bulk_dir_for(path))
+     _raised_everywhere(lambda: model.load_state(path), FileNotFoundError,
+                        "bulk directory missing")
+ 
+ 
+-def test_a_snapshot_payload_that_does_not_fit_on_one_rank():
+-    mesh = _mesh()
+-    src = uw.swarm.Swarm(mesh)
+-    uw.swarm.SwarmVariable("s", src, 1)
+-    src.populate(fill_param=1)
+-    payload = src.snapshot_payload()
++def test_a_swarm_payload_that_does_not_fit_on_one_rank():
++    _mesh_, swarm, _s = _populated_swarm()
++    payload = swarm.snapshot_payload()
+     if uw.mpi.rank == LAST:
+         # one value too many for this rank's particles
+-        payload["vars"]["s"] = np.zeros((payload["vars"]["s"].shape[0] + 1,
+-                                         *payload["vars"]["s"].shape[1:]))
+-    _raised_everywhere(lambda: src.apply_snapshot_payload(payload),
++        saved = payload["vars"]["s"]
++        payload["vars"]["s"] = np.zeros((saved.shape[0] + 1, *saved.shape[1:]))
++    _raised_everywhere(lambda: swarm.apply_snapshot_payload(payload),
+                        SnapshotInvalidatedError, "shape mismatch")
++
++
++def test_a_mesh_payload_that_does_not_fit_on_one_rank():
++    mesh = _mesh()
++    T = uw.discretisation.MeshVariable("T", mesh, 1)
++    payload = mesh.snapshot_payload()
++    if uw.mpi.rank == LAST:
++        saved = payload["vars"][T.clean_name]
++        payload["vars"][T.clean_name] = np.zeros((saved.shape[0] + 1, *saved.shape[1:]))
++    _raised_everywhere(lambda: mesh.apply_snapshot_payload(payload),
++                       SnapshotInvalidatedError, "gvec shape changed")
++
++
++def test_deferred_writes_that_no_longer_fit_on_one_rank():
++    _mesh_, swarm, s = _populated_swarm()
++
++    def _call():
++        with swarm.migration_control():
++            s.array[...] = 1.0              # deferred: packed at the exit
++            if uw.mpi.rank == LAST:
++                # the layout changes under the cached array on this rank only
++                swarm.dm.addNPoints(1)
++
++    _raised_everywhere(_call, RuntimeError, "Cannot flush deferred writes")
+diff --git a/tests/test_0120_building_a_swarm_needs_no_agreement.py b/tests/test_0120_building_a_swarm_needs_no_agreement.py
+new file mode 100644
+index 00000000..b0445f56
+--- /dev/null
++++ b/tests/test_0120_building_a_swarm_needs_no_agreement.py
+@@ -0,0 +1,44 @@
++"""Building a swarm makes no exchange between ranks.
++
++The "already populated" refusal in ``SwarmVariable`` is agreed over the ranks
++(``uw.mpi.collective_raise``), which makes creating a variable collective.
++``Swarm.__init__`` creates its own coordinate variables the same way, but on a
++swarm no rank can have populated yet, so it skips the agreement: a swarm built
++on some ranks only (a throwaway swarm under ``if uw.mpi.rank == 0:``) must not
++wait for the others.
++
++Run: pixi run python -m pytest tests/test_0120_building_a_swarm_needs_no_agreement.py -v
++"""
++import pytest
++
++import underworld3 as uw
++
++pytestmark = [pytest.mark.level_1, pytest.mark.tier_b]
++
++
++def test_building_a_swarm_makes_no_verdict_exchange(monkeypatch):
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.5)
++
++    def _exchange(*args, **kwargs):
++        raise AssertionError("Swarm() made a verdict exchange")
++
++    monkeypatch.setattr(uw.mpi, "first_verdict", _exchange)
++    swarm = uw.swarm.Swarm(mesh)
++    assert swarm.local_size == 0
++
++
++def test_a_user_variable_is_still_agreed(monkeypatch):
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.5)
++    swarm = uw.swarm.Swarm(mesh)
++    sites = []
++    real = uw.mpi.first_verdict
++
++    def _counted(*args, **kwargs):
++        sites.append(kwargs.get("site"))
++        return real(*args, **kwargs)
++
++    monkeypatch.setattr(uw.mpi, "first_verdict", _counted)
++    uw.swarm.SwarmVariable("s", swarm, 1)
++    assert sites == ["mpi.collective_raise"]
+-- 
+2.39.5 (Apple Git-154)
+

@@ -1,0 +1,40 @@
+From da632179bf552e33aae664446dc5577206c519bc Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 09:16:17 -0800
+Subject: [PATCH 12/17] Review: the arc's chord is held by the marked band
+ grown by one layer
+
+The docstring said the chord's sag lies far inside the marked band. A cell
+the chord crosses has corners up to a cell diameter plus the sag from the
+trace, and mark_polylines marks one diameter: the layer of growth the
+partition adds (layers=1) is what holds them.
+
+Underworld development team with AI support from Claude Code
+---
+ ...est_0913_addon_replay_splits_the_levels_parallel.py | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/tests/parallel/test_0913_addon_replay_splits_the_levels_parallel.py b/tests/parallel/test_0913_addon_replay_splits_the_levels_parallel.py
+index 4192235e..fb3557b5 100644
+--- a/tests/parallel/test_0913_addon_replay_splits_the_levels_parallel.py
++++ b/tests/parallel/test_0913_addon_replay_splits_the_levels_parallel.py
+@@ -13,9 +13,13 @@ on the add-on level (about twice as coarse) it is sampled at under a cell: the
+ case the resampling fixes. This test asserts that every add-on level comes
+ back split, with no "could not be carried" warning, for seven straight
+ traces (four shallow angles, two offsets) and for a circular arc. Before the
+-resampling, five of the eight were left welded, serially. On an arc the resampled chord leaves the trace by its sag,
+-h^2 / (8 R), about 1e-4 here: far inside the marked band of one cell
+-diameter, so a curved trace is not refused at the seam at np > 1 for that.
++resampling, five of the eight were left welded, serially.
++
++On an arc the resampled chord leaves the trace by its sag,
++h^2 / (8 R), about 1e-4 here. A cell the chord crosses has its corners within
++a cell diameter plus that sag of the trace; ``mark_polylines`` marks one
++diameter, and the partition grows the marked star by a layer of cells
++(``layers=1``), which holds the rest.
+ 
+ Two fixtures are left out because the snapping inverts a cell, a separate
+ cause: at 20 degrees with the offset the finest cut itself, and on an arc of
+-- 
+2.39.5 (Apple Git-154)
+

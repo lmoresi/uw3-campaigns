@@ -1,0 +1,64 @@
+From 9adc2c9a7dbf964a946df5f4724009e07f17d0e7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 26 Nov 2026 04:30:13 +1100
+Subject: [PATCH 04/17] Tests: the adjoint lid datum is a velocity
+
+test_0033 and the parallel test_0035 set the lid speed to alpha*x*(1 - x),
+a length squared on a velocity field, which the dimension check of a
+symbolic value now refuses. The lid is one model velocity times the same
+profile in one model length (1 and 1 without reference quantities), so
+every value is unchanged.
+
+Underworld development team with AI support from Claude Code
+---
+ .../test_0035_adjoint_datum_sensitivity_parallel.py  | 12 +++++++++++-
+ .../test_0033_adjoint_gradients_in_a_units_model.py  | 10 +++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/tests/parallel/test_0035_adjoint_datum_sensitivity_parallel.py b/tests/parallel/test_0035_adjoint_datum_sensitivity_parallel.py
+index 7531508b..5adbfcf0 100644
+--- a/tests/parallel/test_0035_adjoint_datum_sensitivity_parallel.py
++++ b/tests/parallel/test_0035_adjoint_datum_sensitivity_parallel.py
+@@ -42,7 +42,17 @@ def test_a_lid_datum_gradient_matches_central_differences(references, datum):
+     stokes.constitutive_model.Parameters.shear_viscosity_0 = (
+         uw.quantity(1e21, "Pa*s") if references else 1.0)
+     stokes.bodyforce = sympy.Matrix([0, -sympy.sin(sympy.pi * x)])
+-    lid = alpha * x * (1 - x)
++    # The lid speed is a velocity: one model velocity times a profile in one
++    # model length (1 and 1 without reference quantities), so every value is
++    # unchanged and the datum has the velocity field's dimension.
++    if references:
++        one = lambda units: uw.dimensionalise(
++            1.0, target_dimensionality=dict((1.0 * uw.units(units)).dimensionality))
++        V = uw.expression(r"V_{lid}", one("m/s"), "one model velocity")
++        L_lid = uw.expression(r"L_{lid}", one("m"), "one model length")
++    else:
++        V, L_lid = 1, 1
++    lid = alpha * V * (x / L_lid) * (1 - x / L_lid)
+     if datum == "field":
+         g = uw.discretisation.MeshVariable("g_lid", mesh, 1, degree=1)
+         g.data[:, 0] = 1.0 + 0.3 * g.coords_nd[:, 0]
+diff --git a/tests/test_0033_adjoint_gradients_in_a_units_model.py b/tests/test_0033_adjoint_gradients_in_a_units_model.py
+index 9d881003..0c059d58 100644
+--- a/tests/test_0033_adjoint_gradients_in_a_units_model.py
++++ b/tests/test_0033_adjoint_gradients_in_a_units_model.py
+@@ -51,7 +51,15 @@ def _box(case, references):
+     else:
+         stokes.constitutive_model.Parameters.shear_viscosity_0 = model_units(1.0, "Pa*s")
+     stokes.bodyforce = sympy.Matrix([0, -sympy.sin(sympy.pi * x)])
+-    lid = alpha * x * (1 - x) if case == "datum" else 0.0
++    # The lid speed is a velocity: one model velocity times a profile in one
++    # model length (1 and 1 without reference quantities), so every value is
++    # unchanged and the datum has the velocity field's dimension.
++    if references:
++        V = uw.expression(r"V_{lid}", model_units(1.0, "m/s"), "one model velocity")
++        L = uw.expression(r"L_{lid}", model_units(1.0, "m"), "one model length")
++    else:
++        V, L = 1, 1
++    lid = alpha * V * (x / L) * (1 - x / L) if case == "datum" else 0.0
+     free_top = case in ("traction", "dimensional traction")
+     stokes.add_dirichlet_bc((lid, None if free_top else 0.0), "Top")
+     for wall in ("Bottom", "Left", "Right"):
+-- 
+2.39.5 (Apple Git-154)
+

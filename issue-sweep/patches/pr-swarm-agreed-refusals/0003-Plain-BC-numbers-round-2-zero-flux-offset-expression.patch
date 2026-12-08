@@ -1,0 +1,293 @@
+From 39a4dc3d0dfda2c13ae2d78ad76827fcea82e432 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 26 Nov 2026 03:00:24 +1100
+Subject: [PATCH 03/17] Plain BC numbers, round 2: zero flux, offset
+ expressions, short tuples
+
+The parallel review of #1312 at bd3a4091:
+
+- A plain zero natural condition (an insulating wall) on a degC or degF
+  field was refused; "0 is not 0 K" is about a value of the field, not a
+  flux. The offset rule applies to essential conditions only.
+- A lone degC expression on a degC field raised pint's
+  OffsetUnitCalculusError from 1 * unit; dimensions are compared on the
+  units themselves.
+- A symbolic value is dimension-checked in a lone value and in a tuple
+  alike: of another dimension than the field's, it is refused (1 - y on a K
+  field); with no units, or dimensionless, it is taken (sin(pi*y/W)).
+- Fewer values than the field has components are refused in every model,
+  a one-entry tuple included, outside the deprecated components= form: they
+  set the first components only, silently.
+- add_basal_traction checks each quantity against a stress, and refuses a
+  plain entry naming it, where a mixed row's message named the converted
+  quantity.
+- A complex constant (I, zoo) is refused as not real; a 0-d numpy array is
+  a plain number. LevelSet's refusal of a plain far_field names far_field.
+
+Underworld development team with AI support from Claude Code
+---
+ .../cython/petsc_generic_snes_solvers.pyx     | 70 +++++++++++--------
+ src/underworld3/level_set.py                  |  5 +-
+ src/underworld3/systems/solvers.py            | 20 +++++-
+ ...y_condition_quantities_in_a_units_model.py | 62 +++++++++++++++-
+ 4 files changed, 123 insertions(+), 34 deletions(-)
+
+diff --git a/src/underworld3/cython/petsc_generic_snes_solvers.pyx b/src/underworld3/cython/petsc_generic_snes_solvers.pyx
+index 222e7d50..a04ee93f 100644
+--- a/src/underworld3/cython/petsc_generic_snes_solvers.pyx
++++ b/src/underworld3/cython/petsc_generic_snes_solvers.pyx
+@@ -5553,7 +5553,6 @@ class SolverBaseClass(uw_object):
+         # reference quantities, or in a dimension the model has no reference
+         # for, the model works in SI, and the SI magnitude is the value.
+         units_model = uw.get_default_model().has_units()
+-        lone = False                # a single value, not one per component
+         components_given = components is not None   # the deprecated components= form
+         from_quantity = set()       # entries given as quantities: not plain numbers
+         n_values = len(conds) if isinstance(conds, (tuple, list)) else 1
+@@ -5620,20 +5619,16 @@ class SolverBaseClass(uw_object):
+             conds = processed_conds
+         elif isinstance(conds, float):
+             conds = (conds,)
+-            lone = True
+         elif isinstance(conds, int):
+             conds = (conds,)
+-            lone = True
+         elif is_quantity(conds):
+             conds = (quantity_value(conds, 0),)
+-            lone = True
+         elif isinstance(conds, uw.function.quantities.UWQuantity):
+             conds = (conds.value,)
+         elif isinstance(conds, sympy.Basic) and not isinstance(conds, sympy.MatrixBase):
+             # a lone value given as an expression (a uw.expression, or sin(x)):
+             # one entry, as a lone number is (UNFILED 33c)
+             conds = (conds,)
+-            lone = True
+         elif hasattr(conds, 'magnitude') and hasattr(conds, 'units'):
+             raise ValueError(f"Unknown quantity type: {type(conds)}")
+         elif isinstance(conds, sympy.Matrix):
+@@ -5715,46 +5710,59 @@ class SolverBaseClass(uw_object):
+         field = (self.Unknowns.u if f_id == 0
+                  else getattr(self.Unknowns, "p", None) if f_id == 1 else None)
+         field_units = getattr(field, "units", None)
+-        if (lone and c_type == 'dirichlet' and units_model and field_units is not None
+-                and isinstance(conds[0], sympy.Basic) and not conds[0].is_number
+-                and not _fus._internal_resampling_depth):
+-            # a lone expression is a value of the field: its dimension must be
+-            # the field's, as a quantity's must
+-            given = uw.get_units(conds[0])
+-            if given is not None and (1 * uw.units(str(given))).dimensionality != \
+-                    uw.units(str(field_units)).dimensionality:
+-                raise ValueError(
+-                    f"essential (Dirichlet) condition on '{label}': the value {conds[0]} "
+-                    f"is in {given}, and the field '{getattr(field, 'name', field)}' is "
+-                    f"in {field_units}. Give the value in the field's units.")
+         n_field = getattr(field, "num_components", 1) or 1
+-        if lone and not components_given and n_field > 1 and not _fus._internal_resampling_depth:
+-            # one value for a field of several components set only the first
++        kind = "essential (Dirichlet)" if c_type == 'dirichlet' else "natural (Neumann)"
++        if (not components_given and n_field > 1 and len(conds) < n_field
++                and not _fus._internal_resampling_depth):
++            # Fewer values than the field has components set only the first ones,
++            # silently (a lone 0.0, or (0.0,), on a velocity fixed x only). This
++            # holds in every model, with or without units.
+             raise ValueError(
+-                f"{'essential (Dirichlet)' if c_type == 'dirichlet' else 'natural (Neumann)'} "
+-                f"condition on '{label}': one value for the field "
++                f"{kind} condition on '{label}': {len(conds)} value(s) for the field "
+                 f"'{getattr(field, 'name', field)}', which has {n_field} components. "
+                 f"Give one entry per component, None for a free one, e.g. "
+                 f"({', '.join(['value'] + ['None'] * (n_field - 1))}).")
+-        try:
+-            1 * uw.units(str(field_units)) if field_units is not None else None
+-            offset_unit = False
+-        except Exception:
+-            offset_unit = True      # degC, degF: zero is not the same in every unit
++        # A plain zero means the same in any units, except as a value of a field
++        # in an offset unit (degC, degF), where 0 is not 0 K; a zero flux is zero
++        # in any units.
++        offset_unit = False
++        if c_type == 'dirichlet' and field_units is not None:
++            try:
++                1 * uw.units(str(field_units))
++            except Exception:
++                offset_unit = True      # degC, degF
+         if (units_model and field_units is not None
+                 and not _fus._internal_resampling_depth
+                 and bool(dict(uw.units(str(field_units)).dimensionality))):
++            field_dim = uw.units(str(field_units)).dimensionality
+             entries = list(conds)
+             for index, val in enumerate(entries):
+                 if index in from_quantity or val in (sympy.oo, -sympy.oo):
+                     continue
++                where = f" component {index}" if len(entries) > 1 else ""
++                if isinstance(val, np.ndarray) and val.ndim == 0:
++                    val = val.item()        # a 0-d array is its number
++                if isinstance(val, sympy.Basic) and val.is_number and not val.is_extended_real:
++                    raise ValueError(f"{kind} condition on '{label}'{where}: the value "
++                                     f"{val} is not a real number.")
++                # A symbolic value (a field, a coordinate, an expression) is checked
++                # for dimension when it has one, in a lone value and in a tuple alike:
++                # an essential value of another dimension than the field's is refused
++                # (1 - y on a K field). One with no units, or dimensionless, is taken.
++                if (c_type == 'dirichlet' and isinstance(val, sympy.Basic)
++                        and not val.is_number):
++                    given = uw.get_units(val)
++                    if given is not None and bool(dict(uw.units(str(given)).dimensionality)) \
++                            and uw.units(str(given)).dimensionality != field_dim:
++                        raise ValueError(
++                            f"{kind} condition on '{label}'{where}: the value {val} is in "
++                            f"{given}, and the field '{getattr(field, 'name', field)}' is in "
++                            f"{field_units}. Give the value in the field's units.")
++                    continue
+                 # any constant: a number, or pi, sqrt(2), 2*E (is_number, not is_Number)
+                 plain = isinstance(val, (int, float, np.integer, np.floating)) or (
+                     isinstance(val, sympy.Basic) and val.is_number)
+                 if plain and (float(val) != 0.0 or offset_unit):
+-                    where = f" component {index}" if len(entries) > 1 else ""
+-                    kind = ("essential (Dirichlet)" if c_type == 'dirichlet'
+-                            else "natural (Neumann)")
+                     shown = (f"uw.quantity({float(val):g}, \"{field_units}\")"
+                              if c_type == 'dirichlet'
+                              else f"uw.quantity({float(val):g}, <the flux's units>)")
+@@ -5763,8 +5771,8 @@ class SolverBaseClass(uw_object):
+                         f"{float(val):g} on the field '{getattr(field, 'name', field)}', "
+                         f"which is in {field_units}, in a model with reference quantities, "
+                         f"is ambiguous: {float(val):g} of what? Give it units, e.g. "
+-                        f"{shown}. Zero needs none, except on an offset unit such as "
+-                        "degC, where 0 is not 0 K.")
++                        f"{shown}. Zero needs none, except as a value of a field in an "
++                        "offset unit such as degC, where 0 is not 0 K.")
+ 
+         sympy_fn = sympy.Matrix(conds).as_immutable()
+ 
+diff --git a/src/underworld3/level_set.py b/src/underworld3/level_set.py
+index 929ce635..e7dae391 100644
+--- a/src/underworld3/level_set.py
++++ b/src/underworld3/level_set.py
+@@ -382,7 +382,10 @@ class LevelSetSolver:
+                 # a quantity passes as given (a length on a field with units);
+                 # a plain number is the user's, and meets the plain-number rule
+                 value = far_field if hasattr(far_field, "units") else float(far_field)
+-                self._adv_solver.add_dirichlet_bc(value, boundary.name)
++                try:
++                    self._adv_solver.add_dirichlet_bc(value, boundary.name)
++                except ValueError as refused:
++                    raise ValueError(f"LevelSet(far_field={far_field!r}): {refused}") from refused
+         self._adv_solver_bc = adv_solver_bc
+         for key, value in (adv_solver_opts or {}).items():
+             self._adv_solver.petsc_options[key] = value
+diff --git a/src/underworld3/systems/solvers.py b/src/underworld3/systems/solvers.py
+index 8fd4247a..73717807 100644
+--- a/src/underworld3/systems/solvers.py
++++ b/src/underworld3/systems/solvers.py
+@@ -2029,10 +2029,28 @@ class SNES_Stokes(_StressHistoryMixin, _ConstitutiveModelStateMixin, SNES_Stokes
+         import pint
+         from underworld3.function import functions_unit_system as _fus
+         entries = list(conds) if isinstance(conds, (list, tuple)) else [conds]
++        def is_quantity(c):
++            return isinstance(c, (uw.function.quantities.UWQuantity, pint.Quantity))
+         def given_with_units(c):
+-            return (c is None or isinstance(c, (uw.function.quantities.UWQuantity, pint.Quantity))
++            return (c is None or is_quantity(c)
+                     or (isinstance(c, sympy.Basic) and not c.is_number)
+                     or (not isinstance(c, sympy.Basic) and c == 0))
++        if uw.get_default_model().has_units():
++            stress = (1 * uw.units("Pa")).dimensionality
++            for index, c in enumerate(entries):
++                if is_quantity(c):
++                    q = uw.function.quantities.from_raw_pint(c) if hasattr(
++                        uw.function.quantities, "from_raw_pint") else c
++                    dim = (q._pint_qty if hasattr(q, "_pint_qty") else q).dimensionality
++                    if dim != stress:
++                        raise ValueError(
++                            f"add_basal_traction on '{boundary}' component {index}: {c} "
++                            f"is not a traction (a stress, Pa).")
++                elif not given_with_units(c):
++                    raise ValueError(
++                        f"add_basal_traction on '{boundary}' component {index}: the plain "
++                        f"number {c} in a model with reference quantities is ambiguous. "
++                        f"Give it units, e.g. uw.quantity({c}, \"MPa\").")
+         if all(given_with_units(c) for c in entries):
+             with _fus._internal_resampling():
+                 self.add_natural_bc(-row, boundary)
+diff --git a/tests/test_0774_boundary_condition_quantities_in_a_units_model.py b/tests/test_0774_boundary_condition_quantities_in_a_units_model.py
+index 9a354236..734865c8 100644
+--- a/tests/test_0774_boundary_condition_quantities_in_a_units_model.py
++++ b/tests/test_0774_boundary_condition_quantities_in_a_units_model.py
+@@ -219,8 +219,10 @@ def test_zero_on_an_offset_unit_is_refused(units_model):
+ 
+ def test_a_lone_value_on_a_vector_field_is_refused(units_model):
+     st = _stokes()
+-    with pytest.raises(ValueError, match="one value for the field"):
++    with pytest.raises(ValueError, match=r"1 value\(s\) for the field"):
+         st.add_essential_bc(0.0, "Left")
++    with pytest.raises(ValueError, match=r"1 value\(s\) for the field"):
++        st.add_essential_bc((0.0,), "Left")      # a one-entry tuple sets x only, too
+ 
+ 
+ def test_a_lone_expression_of_the_wrong_dimension_is_refused(units_model):
+@@ -238,3 +240,61 @@ def test_a_basal_traction_given_with_units_is_taken(units_model):
+     st.add_basal_traction([uw.quantity(1, "MPa"), 0], "Bottom")
+     with pytest.raises(ValueError, match="plain number"):
+         st.add_basal_traction([3.0, 0], "Bottom")
++
++
++
++# --- The parallel review of #1312 at bd3a4091 -----------------------------
++
++
++def _celsius(units_model, units="degC"):
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.25)
++    T = uw.discretisation.MeshVariable(f"T_{units}", mesh, 1, degree=1, units=units)
++    return mesh, T, uw.systems.Poisson(mesh, u_Field=T)
++
++
++@pytest.mark.parametrize("units", ["degC", "degF"])
++def test_a_zero_flux_on_an_offset_unit_is_accepted(units_model, units):
++    """The insulating wall: a zero flux is zero in any units."""
++    _mesh, _T, poisson = _celsius(units_model, units)
++    poisson.add_natural_bc(0.0, "Top")
++
++
++def test_a_lone_celsius_expression_on_a_celsius_field_is_accepted(units_model):
++    mesh, T, poisson = _celsius(units_model)
++    other = uw.discretisation.MeshVariable("T_other", mesh, 1, degree=1, units="degC")
++    poisson.add_dirichlet_bc(other.sym[0, 0], "Left")
++    poisson.add_dirichlet_bc(0.5 * other.sym[0, 0], "Right")
++
++
++def test_a_lone_value_and_its_one_tuple_are_checked_alike(units_model):
++    """Dimensionless: taken in both forms. A length on a K field: refused in both."""
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.25)
++    _x, y = mesh.X
++    T = uw.discretisation.MeshVariable("T_t", mesh, 1, degree=1, units="K")
++    poisson = uw.systems.Poisson(mesh, u_Field=T)
++    poisson.add_dirichlet_bc(sympy.sin(sympy.pi * y / uw.expression("W_t", uw.quantity(10, "km"), "w")), "Left")
++    poisson.add_dirichlet_bc((sympy.sin(sympy.pi * y / uw.expression("W_u", uw.quantity(10, "km"), "w")),), "Left")
++    for value in (y, (y,), 1 - y, (1 - y,)):
++        with pytest.raises(ValueError, match="field's units"):
++            poisson.add_dirichlet_bc(value, "Left")
++
++
++def test_a_basal_traction_checks_each_entry(units_model):
++    st = _stokes()
++    with pytest.raises(ValueError, match="not a traction"):
++        st.add_basal_traction([uw.quantity(5, "km"), 0], "Bottom")
++    with pytest.raises(ValueError, match="component 1: the plain number 3.0"):
++        st.add_basal_traction([uw.quantity(1, "MPa"), 3.0], "Bottom")
++
++
++def test_a_complex_value_is_refused_and_a_0d_array_is_a_plain_number(units_model):
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.25)
++    T = uw.discretisation.MeshVariable("T_c0", mesh, 1, degree=1, units="K")
++    poisson = uw.systems.Poisson(mesh, u_Field=T)
++    with pytest.raises(ValueError, match="not a real number"):
++        poisson.add_dirichlet_bc((sympy.I,), "Left")
++    with pytest.raises(ValueError, match="plain number 0.5"):
++        poisson.add_dirichlet_bc((np.array(0.5),), "Left")
+-- 
+2.39.5 (Apple Git-154)
+

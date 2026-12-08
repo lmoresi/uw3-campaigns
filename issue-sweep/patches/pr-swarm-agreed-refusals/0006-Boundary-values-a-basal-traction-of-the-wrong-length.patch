@@ -1,0 +1,126 @@
+From 69a773672d181b73790dd9c5a22df5d979df5a9f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 26 Nov 2026 17:13:07 +1100
+Subject: [PATCH 06/17] Boundary values: a basal traction of the wrong length
+ and a float nan are refused with a message
+
+add_basal_traction refuses a count other than the mesh's dimension before
+sympy's reshape does. A float nan is refused as not real, as sympy's nan is.
+The refusal of a quantity on a dimensionless field names the field's units
+once. The Matrix tests assert the recorded values; tests for values that are
+not real and for coordinate profiles on a dimensionless field.
+
+Underworld development team with AI support from Claude Code
+---
+ .../cython/petsc_generic_snes_solvers.pyx     | 12 ++++--
+ src/underworld3/systems/solvers.py            |  7 ++++
+ ...y_condition_quantities_in_a_units_model.py | 38 ++++++++++++++++++-
+ 3 files changed, 53 insertions(+), 4 deletions(-)
+
+diff --git a/src/underworld3/cython/petsc_generic_snes_solvers.pyx b/src/underworld3/cython/petsc_generic_snes_solvers.pyx
+index e61b2d97..7619c7de 100644
+--- a/src/underworld3/cython/petsc_generic_snes_solvers.pyx
++++ b/src/underworld3/cython/petsc_generic_snes_solvers.pyx
+@@ -5577,11 +5577,15 @@ class SolverBaseClass(uw_object):
+                     field_dim = uw.units(str(field_units)).dimensionality
+                     if si.dimensionality != field_dim:
+                         where = (f" component {index}" if n_values > 1 else "")
++                        # the field's dimension after its units, unless they read
++                        # alike ("dimensionless, dimensionless")
++                        field_is = (f"{field_units}" if str(field_dim) == str(field_units)
++                                    else f"{field_units}, {field_dim}")
+                         raise ValueError(
+                             f"essential (Dirichlet) condition on '{label}'{where}: the "
+                             f"value {q} has the dimension {si.dimensionality}, and the "
+-                            f"field '{getattr(field, 'name', field)}' is in {field_units}, "
+-                            f"{field_dim}. Give the value in the field's units.")
++                            f"field '{getattr(field, 'name', field)}' is in {field_is}. "
++                            f"Give the value in the field's units.")
+             if not units_model or not uw.is_nondimensional_scaling_active():
+                 # without reference quantities, or with the model's scaling
+                 # switched off (uw.use_nondimensional_scaling(False)), fields run
+@@ -5753,7 +5757,9 @@ class SolverBaseClass(uw_object):
+                 where = f" component {index}" if len(entries) > 1 else ""
+                 if isinstance(val, np.ndarray) and val.ndim == 0:
+                     val = val.item()        # a 0-d array is its number
+-                if isinstance(val, sympy.Basic) and val.is_number and not val.is_extended_real:
++                if ((isinstance(val, sympy.Basic) and val.is_number and not val.is_extended_real)
++                        or (isinstance(val, (float, np.floating)) and val != val)):
++                    # a complex value, zoo, or nan (sympy's or a float's)
+                     raise ValueError(f"{kind} condition on '{label}'{where}: the value "
+                                      f"{val} is not a real number.")
+                 # A symbolic value (a field, a coordinate, an expression) is checked
+diff --git a/src/underworld3/systems/solvers.py b/src/underworld3/systems/solvers.py
+index 6ae96414..c3c989b3 100644
+--- a/src/underworld3/systems/solvers.py
++++ b/src/underworld3/systems/solvers.py
+@@ -2067,6 +2067,13 @@ class SNES_Stokes(_StressHistoryMixin, _ConstitutiveModelStateMixin, SNES_Stokes
+                         f"add_basal_traction on '{boundary}' component {index}: the plain "
+                         f"number {c} in a model with reference quantities is ambiguous. "
+                         f"Give it units, e.g. uw.quantity({c}, \"MPa\").")
++        if len(entries) != dim:
++            # sympy's reshape would refuse it with an error that names neither
++            # the call nor the count
++            raise ValueError(
++                f"add_basal_traction on '{boundary}': {len(entries)} entr"
++                f"{'y' if len(entries) == 1 else 'ies'} for a traction on a {dim}-D "
++                f"mesh. Give one entry per component, {dim} in all.")
+         row = _nondimensional_row(entries, dim)
+         if all(given_with_units(c) for c in entries):
+             with _fus._internal_resampling():
+diff --git a/tests/test_0774_boundary_condition_quantities_in_a_units_model.py b/tests/test_0774_boundary_condition_quantities_in_a_units_model.py
+index 6349f899..ecd24380 100644
+--- a/tests/test_0774_boundary_condition_quantities_in_a_units_model.py
++++ b/tests/test_0774_boundary_condition_quantities_in_a_units_model.py
+@@ -314,7 +314,20 @@ def test_a_basal_traction_takes_a_matrix_and_sympy_zeros(units_model, make):
+     st = _stokes()
+     x, _y = st.mesh.X
+     tau = uw.expression(r"\tau_b", uw.quantity(1, "MPa"), "a traction")
+-    st.add_basal_traction(make(x, tau), "Bottom")
++    given = make(x, tau)
++    st.add_basal_traction(given, "Bottom")
++    recorded = list(st.natural_bcs[-1].fn_f)
++    assert len(recorded) == 2
++    for value, entry in zip(recorded, list(given)):
++        # the natural condition records minus the traction
++        assert sympy.simplify(value + sympy.sympify(entry)) == 0
++
++
++def test_a_basal_traction_of_the_wrong_length_is_refused_with_a_message(units_model):
++    st = _stokes()
++    for wrong in ([uw.quantity(1, "MPa")], sympy.Matrix([0, 0, 0])):
++        with pytest.raises(ValueError, match="one entry per component"):
++            st.add_basal_traction(wrong, "Bottom")
+ 
+ 
+ def test_a_basal_traction_checks_each_entry_of_a_matrix(units_model):
+@@ -348,3 +361,26 @@ def test_more_values_than_components_are_refused(units_model, units_on):
+     st = _stokes(fields_without_units=not units_on)
+     with pytest.raises(ValueError, match="3 values .* 2 components"):
+         st.add_dirichlet_bc((0.0, 0.0, 0.0), "Left")
++
++
++@pytest.mark.parametrize("value", [sympy.I, sympy.zoo, sympy.nan, float("nan")],
++                         ids=["I", "zoo", "sympy-nan", "float-nan"])
++def test_a_value_that_is_not_real_is_refused_on_a_dimensionless_field(units_model, value):
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.25)
++    phi = uw.discretisation.MeshVariable("phi_nr", mesh, 1, degree=1, units="dimensionless")
++    poisson = uw.systems.Poisson(mesh, u_Field=phi)
++    poisson.add_dirichlet_bc(0.5, "Left")
++    with pytest.raises(ValueError, match="not a real number"):
++        poisson.add_dirichlet_bc(value, "Left")
++
++
++def test_a_coordinate_profile_is_refused_on_a_dimensionless_field(units_model):
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.25)
++    x, y = mesh.X
++    phi = uw.discretisation.MeshVariable("phi_cp", mesh, 1, degree=1, units="dimensionless")
++    poisson = uw.systems.Poisson(mesh, u_Field=phi)
++    for value in (x, 1 - y):
++        with pytest.raises(ValueError, match="field's units"):
++            poisson.add_dirichlet_bc(value, "Left")
+-- 
+2.39.5 (Apple Git-154)
+

@@ -1,0 +1,425 @@
+From ba8d25deb1c2d69928c58bef841f0e59991bcb60 Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 09:49:46 -0800
+Subject: [PATCH 14/17] Swarm and checkpoint refusals are agreed across ranks
+ before a collective
+
+Several checks raised on the one rank that saw the condition, just before a
+collective step, so the other ranks went on and hung. Each is now agreed with
+uw.mpi.collective_raise, which raises the first failing rank's error on every
+rank:
+
+- SwarmVariable.__init__, Swarm.populate, Swarm.add_variable: the swarm holds
+  particles (local_size > 0) on some ranks only.
+- Swarm.write_timestep: the output directory is missing or not writable on
+  some ranks (a file system that is not shared).
+- SwarmVariable.read_timestep: a saved file is missing on some ranks.
+- disk_snapshot.read_snapshot: the bulk directory is missing on some ranks.
+- Swarm.apply_snapshot_payload: the coordinate-field check, and the variable
+  checks (extras, absent, shape), all made before any variable is written.
+- Swarm._flush_pending_petsc_sync: a cached-row mismatch, agreed when called
+  from migrate, repopulate or a deferring migration_control exit; a
+  disable=True exit, which need not be entered on every rank, still raises
+  on its own rank.
+
+collective_raise moves from fault_contact._collective_raise to
+underworld3.mpi, beside collective_operation, as a public helper;
+fault_contact keeps the private name as an import for its callers.
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/checkpoint/disk_snapshot.py |   6 +-
+ src/underworld3/mpi.py                      |  41 +++++++
+ src/underworld3/swarm.py                    | 122 ++++++++++++--------
+ src/underworld3/utilities/fault_contact.py  |  42 +------
+ 4 files changed, 127 insertions(+), 84 deletions(-)
+
+diff --git a/src/underworld3/checkpoint/disk_snapshot.py b/src/underworld3/checkpoint/disk_snapshot.py
+index 4f6bdd3b..a4808ed4 100644
+--- a/src/underworld3/checkpoint/disk_snapshot.py
++++ b/src/underworld3/checkpoint/disk_snapshot.py
+@@ -502,11 +502,15 @@ def read_snapshot(model, path: str) -> None:
+         )
+ 
+     bulk_dir = _bulk_dir_for(path)
++    # agreed over the ranks: a file system that is not shared can differ from
++    # rank to rank, and the restore below is collective
++    problem = None
+     if not os.path.isdir(bulk_dir):
+-        raise FileNotFoundError(
++        problem = (
+             f"snapshot bulk directory missing: {bulk_dir} (expected next "
+             f"to wrapper {path})"
+         )
++    uw.mpi.collective_raise(problem, error=FileNotFoundError)
+ 
+     # Build {original_name -> registered Mesh} for lookup
+     meshes = model._live_meshes()
+diff --git a/src/underworld3/mpi.py b/src/underworld3/mpi.py
+index 96988271..574ba1f0 100644
+--- a/src/underworld3/mpi.py
++++ b/src/underworld3/mpi.py
+@@ -121,6 +121,47 @@ def first_verdict(message, *, site, error=RuntimeError, kwargs=None):
+     return first
+ 
+ 
++def collective_raise(problem, error=RuntimeError, **error_kwargs):
++    """One synchronisation point for rank-local failures in collective paths.
++
++    ``problem`` is ``None`` or an error message string. The verdicts are
++    allgathered and, if any rank failed, the SAME error is raised on EVERY
++    rank — the same contract as fault_split's refusals. Without this, a
++    rank-local raise (a rotation build, an interface assembler, a swarm or
++    checkpoint check that depends on the rank's particles or file system)
++    leaves the other ranks blocked in the next collective instead of
++    aborting: a deadlock where an error was meant. COLLECTIVE — every rank
++    must reach it.
++
++    ``error`` (with ``error_kwargs``) is the class raised: a hierarchy build
++    passes ``custom_mg.CollectiveBuildError`` so the ranks retry or degrade
++    together, as its other checks do.
++
++    Every rank raises the class of the FIRST failing rank's call, with that
++    rank's message: two calls that pair can pass different classes (an
++    ``agreed_build`` exit and a guard inside the build), and the ranks must
++    still raise one class, or a caller that catches one of them parts the
++    ranks (#874, W1's review of #1218).
++
++    The exchange is a one-integer flag first, and the messages are gathered
++    only when some rank failed, so a healthy path costs one small allreduce.
++    World-collective: the verdict communicator is a duplicate of the world.
++    """
++    # on the verdict communicator (first_verdict): a rank still inside a
++    # collective of the path cannot be paired with this exchange
++    first = first_verdict(problem, site="mpi.collective_raise",
++                          error=error, kwargs=error_kwargs)
++    if first is None:
++        return
++    problem, error, error_kwargs = first.message, first.error, first.kwargs
++    if problem is not None:
++        exc = error(problem, **error_kwargs)
++        # every rank raises this one together: an agreed_build context passes
++        # it through rather than agreeing a second time (#874)
++        exc.agreed = True
++        raise exc
++
++
+ # State tracking for selective execution
+ _in_selective_ranks = False
+ _selective_executing_ranks = None
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index 665ab20b..b2c98637 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -538,8 +538,10 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         if _register:
+             # Check if swarm is already populated - PETSc doesn't allow registering
+             # new fields after DMSwarmFinalizeFieldRegister() has been called
++            # agreed over the ranks: the count is rank-local and the next step collective
++            problem = None
+             if self.swarm.local_size > 0:
+-                raise RuntimeError(
++                problem = (
+                     f"Cannot add variable '{name}' to swarm: swarm is already populated "
+                     f"with {self.swarm.local_size} particles. Variables must be created "
+                     f"before calling swarm.populate() or any other operation that adds particles.\n"
+@@ -548,6 +550,7 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+                     f"  variable = swarm.add_variable('{name}', {size})  # Create variables first\n"
+                     f"  swarm.populate(fill_param=3)  # Then populate with particles"
+                 )
++            uw.mpi.collective_raise(problem)
+ 
+             self.swarm.dm.registerField(self.clean_name, self.num_components, dtype=petsc_type)
+ 
+@@ -2600,19 +2603,16 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         swarmFilename = output_base_name + f".{swarmID}.{index:05}.h5"
+         filename = output_base_name + f".{swarmID}.{data_name}.{index:05}.h5"
+ 
+-        # check if swarmFilename exists
+-        if os.path.isfile(os.path.abspath(swarmFilename)):  # easier to debug abs path
+-            print(f"Reading swarm information from {swarmFilename}", flush=True)
+-            pass
+-        else:
+-            raise RuntimeError(f"{os.path.abspath(swarmFilename)} does not exist")
+-
+-        if os.path.isfile(os.path.abspath(filename)):
+-            print(f"Reading variable information from {filename}", flush=True)
+-
+-            pass
+-        else:
+-            raise RuntimeError(f"{os.path.abspath(filename)} does not exist")
++        # both files must exist; agreed over the ranks, since a file system
++        # that is not shared can differ from rank to rank
++        problem = None
++        for path in (swarmFilename, filename):
++            if not os.path.isfile(os.path.abspath(path)):  # easier to debug abs path
++                problem = f"{os.path.abspath(path)} does not exist"
++                break
++        uw.mpi.collective_raise(problem)
++        print(f"Reading swarm information from {swarmFilename}", flush=True)
++        print(f"Reading variable information from {filename}", flush=True)
+ 
+         # Memory-bounded parallel read. Rank 0 reads the saved file in one
+         # shot (this is not chunked — the file is the smallest copy of the
+@@ -3638,7 +3638,7 @@ class Swarm(Stateful, uw_object):
+         self._kdtree = None
+         self._owning_cells_cache = None
+ 
+-    def _flush_pending_petsc_sync(self):
++    def _flush_pending_petsc_sync(self, agree=True):
+         """Pack canonical arrays written while migration was suppressed.
+ 
+         Writes made inside ``migration_control()`` / ``migration_disabled()``
+@@ -3646,9 +3646,17 @@ class Swarm(Stateful, uw_object):
+         deferred (see the sync callbacks). This flushes them into the DMSwarm
+         fields. Called on migration-context exit and defensively at
+         :meth:`migrate` entry; a no-op when nothing is pending (SWARM-04).
++
++        COLLECTIVE when ``agree`` (from :meth:`migrate`, :meth:`repopulate`
++        and a deferring ``migration_control`` exit): a layout mismatch on one
++        rank is raised on every rank. A ``disable=True`` exit passes
++        ``agree=False`` and raises on its own rank, since that context need
++        not be entered on every rank.
+         """
+         pending, self._pending_petsc_sync = self._pending_petsc_sync, set()
+-        for name in pending:
++        flush = []
++        problem = None
++        for name in sorted(pending):
+             var = self._vars.get(name, None)
+             if var is None:
+                 continue
+@@ -3658,13 +3666,21 @@ class Swarm(Stateful, uw_object):
+                 # the authoritative data — nothing left to flush.
+                 continue
+             arr = np.asarray(canonical).reshape(-1, var.num_components)
+-            if arr.shape[0] != max(self.dm.getLocalSize(), 0):
+-                raise RuntimeError(
++            if arr.shape[0] != max(self.dm.getLocalSize(), 0) and problem is None:
++                problem = (
+                     f"Cannot flush deferred writes for swarm variable "
+                     f"'{name}': cached array has {arr.shape[0]} rows but the "
+                     f"DMSwarm holds {self.local_size} particles. The "
+                     "particle layout changed while migration was disabled."
+                 )
++            flush.append((var, arr))
++        # the pending writes are rank-local, the callers collective (a context
++        # exit, migrate, repopulate): a mismatch on one rank is raised on all
++        if agree:
++            uw.mpi.collective_raise(problem)
++        elif problem is not None:
++            raise RuntimeError(problem)
++        for var, arr in flush:
+             var.pack_raw_data_to_petsc(arr)
+             if self._coord_var is var:
+                 self._needs_migration = True
+@@ -4362,7 +4378,7 @@ class Swarm(Stateful, uw_object):
+                 # when an enclosing context still holds the flag (it flushes
+                 # on its own exit).
+                 if not self.swarm._migration_disabled:
+-                    self.swarm._flush_pending_petsc_sync()
++                    self.swarm._flush_pending_petsc_sync(agree=not self.disable)
+ 
+                 # Perform deferred migration if not disabled and not still blocked
+                 if not self.disable and not self.swarm._migration_disabled:
+@@ -4401,11 +4417,14 @@ class Swarm(Stateful, uw_object):
+             If the swarm has already been initialized with particles.
+         """
+ 
++        # agreed over the ranks: the count is rank-local and the next step collective
++        problem = None
+         if self.local_size > 0:
+-            raise RuntimeError(
++            problem = (
+                 f"Cannot populate swarm that already has {self.local_size} particles. "
+                 "populate() is only for swarm initialization."
+             )
++        uw.mpi.collective_raise(problem)
+ 
+         self.fill_param = fill_param
+ 
+@@ -5171,8 +5190,10 @@ class Swarm(Stateful, uw_object):
+         >>> material = swarm.add_variable("material", 1)  # ERROR!
+         """
+         # Check early to provide a clear error message
++        # agreed over the ranks: the count is rank-local and the next step collective
++        problem = None
+         if self.local_size > 0:
+-            raise RuntimeError(
++            problem = (
+                 f"Cannot add variable '{name}' to swarm: swarm is already populated "
+                 f"with {self.local_size} particles. Variables must be created "
+                 f"before calling swarm.populate() or any other operation that adds particles.\n"
+@@ -5181,6 +5202,7 @@ class Swarm(Stateful, uw_object):
+                 f"  variable = swarm.add_variable('{name}', {size})  # Create variables first\n"
+                 f"  swarm.populate(fill_param=3)  # Then populate with particles"
+             )
++        uw.mpi.collective_raise(problem)
+ 
+         return SwarmVariable(
+             name,
+@@ -5280,17 +5302,14 @@ class Swarm(Stateful, uw_object):
+         # check the directory where we will write checkpoint
+         dir_path = os.path.dirname(output_base_name)  # get directory
+ 
+-        # check if path exists
+-        if os.path.exists(os.path.abspath(dir_path)):  # easier to debug abs
+-            pass
+-        else:
+-            raise RuntimeError(f"{os.path.abspath(dir_path)} does not exist")
+-
+-        # check if we have write access
+-        if os.access(os.path.abspath(dir_path), os.W_OK):
+-            pass
+-        else:
+-            raise RuntimeError(f"No write access to {os.path.abspath(dir_path)}")
++        # the directory must exist and be writable; agreed over the ranks,
++        # since a file system that is not shared can differ from rank to rank
++        problem = None
++        if not os.path.exists(os.path.abspath(dir_path)):  # easier to debug abs
++            problem = f"{os.path.abspath(dir_path)} does not exist"
++        elif not os.access(os.path.abspath(dir_path), os.W_OK):
++            problem = f"No write access to {os.path.abspath(dir_path)}"
++        uw.mpi.collective_raise(problem)
+ 
+         # could also try to coerce this to be a list and raise if it fails (tuple, singleton ... )
+         # also ... why the typechecking if this can still happen
+@@ -5487,6 +5506,9 @@ class Swarm(Stateful, uw_object):
+             self.dm.removePoint()
+ 
+         # Step 2: re-add. add raw points, write coords + ranks directly.
++        # A failure here is rank-local and agreed below, before the
++        # collective steps that follow.
++        problem = None
+         n_saved = int(saved_coords.shape[0])
+         if n_saved > 0:
+             self.dm.finalizeFieldRegister()
+@@ -5496,18 +5518,20 @@ class Swarm(Stateful, uw_object):
+                 (-1, self.dim)
+             )
+             if coord_field.shape != saved_coords.shape:
+-                self.dm.restoreField("DMSwarmPIC_coor")
+-                raise SnapshotInvalidatedError(
++                problem = (
+                     f"swarm {self._snapshot_stable_name()!r}: after "
+                     f"addNPoints({n_saved}) the coord field has shape "
+                     f"{coord_field.shape}, expected {saved_coords.shape}"
+                 )
+-            coord_field[...] = saved_coords
++            else:
++                coord_field[...] = saved_coords
+             self.dm.restoreField("DMSwarmPIC_coor")
+ 
+-            rank_field = self.dm.getField("DMSwarm_rank")
+-            rank_field[...] = uw.mpi.rank
+-            self.dm.restoreField("DMSwarm_rank")
++            if problem is None:
++                rank_field = self.dm.getField("DMSwarm_rank")
++                rank_field[...] = uw.mpi.rank
++                self.dm.restoreField("DMSwarm_rank")
++        uw.mpi.collective_raise(problem, error=SnapshotInvalidatedError)
+ 
+         # a rank that restored no particle into a fresh swarm is still never
+         # populated while the others are not: it becomes an empty rank, so
+@@ -5543,8 +5567,12 @@ class Swarm(Stateful, uw_object):
+         captured_names = set(payload["vars"].keys())
+         live_names = set(current_user_vars.keys())
+         extras = live_names - captured_names
++        # Every variable is checked before any is written, and the verdict
++        # agreed over the ranks: the shapes are per rank, and the writes
++        # below refresh proxies collectively.
++        problem = None
+         if extras:
+-            raise SnapshotInvalidatedError(
++            problem = (
+                 f"swarm {self._snapshot_stable_name()!r}: variables "
+                 f"{sorted(extras)!r} exist on the live swarm but were "
+                 f"not in the snapshot. Restore would leave them with "
+@@ -5552,21 +5580,25 @@ class Swarm(Stateful, uw_object):
+                 f"them before the snapshot was taken, or remove them "
+                 f"before restoring."
+             )
+-
+         for var_clean_name, saved in payload["vars"].items():
++            if problem is not None:
++                break
+             var = current_user_vars.get(var_clean_name)
+             if var is None:
+-                raise SnapshotInvalidatedError(
++                problem = (
+                     f"swarm {self._snapshot_stable_name()!r}: variable "
+                     f"{var_clean_name!r} from snapshot is not present"
+                 )
+-            current = np.asarray(var.data)
+-            if current.shape != saved.shape:
+-                raise SnapshotInvalidatedError(
++            elif np.asarray(var.data).shape != saved.shape:
++                problem = (
+                     f"swarm {self._snapshot_stable_name()!r}: variable "
+                     f"{var_clean_name!r} data shape mismatch — current "
+-                    f"{current.shape} vs snapshot {saved.shape}"
++                    f"{np.asarray(var.data).shape} vs snapshot {saved.shape}"
+                 )
++        uw.mpi.collective_raise(problem, error=SnapshotInvalidatedError)
++
++        for var_clean_name, saved in payload["vars"].items():
++            var = current_user_vars[var_clean_name]
+             # Write THROUGH the canonical array (not the detached
+             # np.asarray view above) so the PETSc pack callback fires.
+             # Writing into the view mutated only the cached copy: the
+diff --git a/src/underworld3/utilities/fault_contact.py b/src/underworld3/utilities/fault_contact.py
+index c98f9ad2..fdd44af1 100644
+--- a/src/underworld3/utilities/fault_contact.py
++++ b/src/underworld3/utilities/fault_contact.py
+@@ -58,44 +58,10 @@ from underworld3.utilities.facet_normals import facet_measure_and_normal
+ _VELOCITY_FIELD = 0
+ 
+ 
+-def _collective_raise(problem, error=RuntimeError, **error_kwargs):
+-    """One synchronisation point for rank-local failures in collective paths.
+-
+-    ``problem`` is ``None`` or an error message string. The verdicts are
+-    allgathered and, if any rank failed, the SAME error is raised on EVERY
+-    rank — the same contract as fault_split's refusals. Without this, a
+-    rank-local raise inside the rotation build or the interface assembler
+-    leaves the other ranks blocked in the next collective (Q assembly, the
+-    trace-mass exchange, the Newton loop) instead of aborting: a deadlock
+-    where an error was meant. COLLECTIVE — every rank must reach it.
+-
+-    ``error`` (with ``error_kwargs``) is the class raised: a hierarchy build
+-    passes ``custom_mg.CollectiveBuildError`` so the ranks retry or degrade
+-    together, as its other checks do.
+-
+-    Every rank raises the class of the FIRST failing rank's call, with that
+-    rank's message: two calls that pair can pass different classes (an
+-    ``agreed_build`` exit and a guard inside the build), and the ranks must
+-    still raise one class, or a caller that catches one of them parts the
+-    ranks (#874, W1's review of #1218).
+-
+-    The exchange is a one-integer flag first, and the messages are gathered
+-    only when some rank failed, so a healthy path costs one small allreduce.
+-    World-collective: the verdict communicator is a duplicate of the world.
+-    """
+-    # on the verdict communicator (mpi.first_verdict): a rank still inside a
+-    # collective of the path cannot be paired with this exchange
+-    first = mpi.first_verdict(problem, site="fault_contact._collective_raise",
+-                              error=error, kwargs=error_kwargs)
+-    if first is None:
+-        return
+-    problem, error, error_kwargs = first.message, first.error, first.kwargs
+-    if problem is not None:
+-        exc = error(problem, **error_kwargs)
+-        # every rank raises this one together: an agreed_build context passes
+-        # it through rather than agreeing a second time (#874)
+-        exc.agreed = True
+-        raise exc
++# One synchronisation point for rank-local failures in collective paths; it
++# lives in underworld3.mpi (it is not specific to faults). The private name is
++# kept for the callers that import it from here.
++from underworld3.mpi import collective_raise as _collective_raise  # noqa: E402
+ 
+ 
+ def _constrains_a_component(bc):
+-- 
+2.39.5 (Apple Git-154)
+
