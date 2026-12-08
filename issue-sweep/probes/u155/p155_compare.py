@@ -16,12 +16,27 @@ from scipy.spatial import cKDTree
 
 out, a, b = sys.argv[1], sys.argv[2], sys.argv[3]
 first = None
-for fa in sorted(glob.glob(os.path.join(out, a, "[0-9]*.npz"))):
-    name = os.path.basename(fa)
-    fb = os.path.join(out, b, name)
-    if not os.path.exists(fb):
-        print(f"{name}: missing in {b}")
+
+
+def _by_stage(tag):
+    # stage files are numbered in call order, and np > 1 runs stages np 1 does
+    # not (partition_addon), so pair the k-th occurrence of each stage name
+    seen, out_map = {}, {}
+    for f in sorted(glob.glob(os.path.join(out, tag, "[0-9]*.npz"))):
+        stage = os.path.basename(f).split("_", 1)[1][:-4]
+        seen[stage] = seen.get(stage, 0) + 1
+        out_map[f"{stage}#{seen[stage]}"] = f
+    return out_map
+
+
+stages_a, stages_b = _by_stage(a), _by_stage(b)
+for key in sorted(set(stages_a) | set(stages_b), key=lambda k: os.path.basename(
+        stages_a.get(k) or stages_b.get(k))):
+    name = key
+    if key not in stages_a or key not in stages_b:
+        print(f"{key}: only in {a if key in stages_a else b}")
         continue
+    fa, fb = stages_a[key], stages_b[key]
     A, B = np.load(fa), np.load(fb)
     parts = sorted({k.rsplit("_", 1)[0] for k in A.files})
     for part in parts:
