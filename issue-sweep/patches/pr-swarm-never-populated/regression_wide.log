@@ -1,0 +1,308 @@
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 46%]
+........x............................................................... [ 61%]
+........................................................................ [ 77%]
+.ss..s.s.....s..s.s.......xx..sxx....................................... [ 92%]
+...................................                                      [100%]
+=============================== warnings summary ===============================
+test_0003_save_load.py::test_dg0_read_timestep_across_units_sessions
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/meshing/cartesian.py:1666: DeprecationWarning: The 'units' mesh-constructor parameter is deprecated and ignored. Mesh coordinates use the model's units ('kilometer', set via model.set_reference_quantities). Remove the argument.
+    new_mesh = Mesh(
+
+test_0010_snapshot_disk_format.py::test_ddt_symbolic_state_round_trips_primary_fields
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/checkpoint/disk_snapshot.py:1074: RuntimeWarning: Snapshot skipped state field /python_state/Symbolic_1055/psi_star: unserialisable list (len=2, first-type=MutableDenseMatrix). Disk restart may not reproduce continuation.
+    _serialise_field(group, f.name, getattr(state, f.name))
+
+test_0010_snapshot_disk_format.py::test_read_snapshot_rejects_missing_state_bearer
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/checkpoint/disk_snapshot.py:1074: RuntimeWarning: Snapshot skipped state field /python_state/Symbolic_1070/psi_star: unserialisable list (len=2, first-type=MutableDenseMatrix). Disk restart may not reproduce continuation.
+    _serialise_field(group, f.name, getattr(state, f.name))
+
+test_0006_memory_leak.py::test_stokes_advdiff_memory_leak
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0006_memory_leak.py:66: DeprecationWarning: mesh.data is deprecated, use mesh.X.coords instead
+    T.data[:, 0] = 1.0 - mesh.data[:, 1]
+
+test_0006_memory_leak.py::test_stokes_advdiff_memory_leak
+test_0006_memory_leak.py::test_stokes_advdiff_memory_leak
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0006_memory_leak.py:71: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0017_describe_and_render.py::test_the_transcript_part_record_is_still_a_part
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0017_describe_and_render.py:123: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0070_ve_stress_history_on_particles.py::test_particle_stress_history_tracks_maxwell_order1
+test_0070_ve_stress_history_on_particles.py::test_particle_and_nodal_histories_agree
+test_0070_ve_stress_history_on_particles.py::test_particle_and_nodal_histories_agree
+test_0070_ve_stress_history_on_particles.py::test_particle_stress_history_order2
+test_0070_ve_stress_history_on_particles.py::test_particle_stress_history_order2
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0070_ve_stress_history_on_particles.py:64: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(timestep=dt, zero_init_guess=False, evalf=False)
+
+test_0067_integration_point_proxy.py::test_layered_couette_interface_on_edges_is_exact_at_integration_points
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0067_integration_point_proxy.py:146: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0069_swarm_midtime_velocity.py: 40 warnings
+test_0071_index_swarm_proxy_location.py: 40 warnings
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/discretisation/discretisation_mesh.py:4582: DeprecationWarning: mesh.data is deprecated, use mesh.X.coords instead
+    coords = numpy.ascontiguousarray(self.data)
+
+test_0071_index_swarm_proxy_location.py::test_layered_couette_is_exact_at_the_integration_points
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0071_index_swarm_proxy_location.py:74: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0071_index_swarm_proxy_location.py::test_the_symbol_participates_in_expressions[nodes]
+test_0071_index_swarm_proxy_location.py::test_the_symbol_participates_in_expressions[integration_points]
+test_0071_index_swarm_proxy_location.py::test_the_symbol_participates_in_expressions[cells]
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0071_index_swarm_proxy_location.py:224: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0071_index_swarm_proxy_location.py::test_a_property_on_particles_is_not_a_material
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0071_index_swarm_proxy_location.py:294: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0073_material_regions.py::test_regions_need_no_particles
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0073_material_regions.py:37: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0072_material_swarm.py::test_a_model_names_materials_and_never_writes_a_mask
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0072_material_swarm.py:46: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0200_solver_smoke.py::TestSolverSmoke::test_stokes_solver_runs
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0200_solver_smoke.py:61: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0200_solver_smoke.py::TestSwarmSmoke::test_swarm_creation_and_advection
+test_0200_solver_smoke.py::TestSwarmSmoke::test_swarm_creation_and_advection
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/swarm.py:4020: DeprecationWarning: swarm.points is deprecated, use swarm.coords instead
+    return self.points
+
+test_0510_enhanced_swarm_array.py::TestEnhancedSwarmArray::test_direct_pack_unpack_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0510_enhanced_swarm_array.py:86: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    scalar_var.pack_uw_data_to_petsc(test_data, sync=False)  # Disable sync for test
+
+test_0510_enhanced_swarm_array.py::TestEnhancedSwarmArray::test_direct_pack_unpack_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0510_enhanced_swarm_array.py:93: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    result = scalar_var.unpack_uw_data_from_petsc(
+
+test_0530_array_migration.py::test_both_interfaces_use_direct_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0530_array_migration.py:84: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    scalar_var.pack_uw_data_to_petsc(direct_test_values, sync=True)
+
+test_0530_array_migration.py::test_both_interfaces_use_direct_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0530_array_migration.py:85: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    direct_result = scalar_var.unpack_uw_data_from_petsc(squeeze=False, sync=True)
+
+test_0530_array_migration.py::test_both_interfaces_use_direct_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0530_array_migration.py:90: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    legacy_interface_result = scalar_var.unpack_uw_data_from_petsc(squeeze=False, sync=True)
+
+test_0530_array_migration.py::test_both_interfaces_use_direct_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0530_array_migration.py:95: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    enhanced_interface_result = scalar_var.unpack_uw_data_from_petsc(squeeze=False, sync=True)
+
+test_0550_direct_pack_unpack.py::test_swarm_variable_direct_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0550_direct_pack_unpack.py:87: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    scalar_var.pack_uw_data_to_petsc(direct_test_values, sync=False)
+
+test_0550_direct_pack_unpack.py::test_swarm_variable_direct_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0550_direct_pack_unpack.py:88: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    direct_result = scalar_var.unpack_uw_data_from_petsc(squeeze=False, sync=False)
+
+test_0550_direct_pack_unpack.py::test_swarm_variable_direct_methods
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0550_direct_pack_unpack.py:92: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    array_result = scalar_var.unpack_uw_data_from_petsc(squeeze=False, sync=False)
+
+test_0550_direct_pack_unpack.py: 10 warnings
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0550_direct_pack_unpack.py:111: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    scalar_var.pack_uw_data_to_petsc(test_data, sync=False)
+
+test_0550_direct_pack_unpack.py: 10 warnings
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_0550_direct_pack_unpack.py:112: DeprecationWarning: the 'sync' argument never had an effect and is deprecated; remove it
+    _ = scalar_var.unpack_uw_data_from_petsc(squeeze=False, sync=False)
+
+test_0700_units_system.py::TestEnhancedMeshVariable::test_enhanced_mesh_variable_creation
+test_0700_units_system.py::TestEnhancedMeshVariable::test_mathematical_operations_with_units
+test_0700_units_system.py::TestEnhancedMeshVariable::test_representation_with_units
+test_0700_units_system.py::TestIntegrationWithExistingCode::test_sympy_integration
+test_0700_units_system.py::TestIntegrationWithExistingCode::test_array_access_with_units
+test_0700_units_system.py::TestIntegrationWithExistingCode::test_non_dimensional_value_access
+test_0805_unit_metadata_serialization.py::test_mesh_variable_unit_serialization
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'velocity' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v1' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v2' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'p' has units 'Pa' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFactoryFunctions::test_create_enhanced_mesh_variable
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'density' has units 'kg/m^3' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'velocity' has units 'm/year' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'pressure' has units 'Pa' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'temperature' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0730_variable_units_integration.py::TestVariableUnitsIntegration::test_mesh_variable_units_storage_and_retrieval
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'p' with units 'GPa' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['mass']. Target needs: ['mass']
+    Available reference quantities: ['characteristic_length', 'plate_velocity', 'mantle_temperature']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'p' is 2.51e-36 kg / m / s ** 2; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0730_variable_units_integration.py::TestVariableUnitsIntegration::test_swarm_variable_units_storage_and_retrieval
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'proxy_density' with units 'kilogram / meter ** 3' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['mass']. Target needs: ['mass']
+    Available reference quantities: ['characteristic_length', 'plate_velocity', 'mantle_temperature']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'proxy_density' is 1e-18 kg / m ** 3; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0726_bare_variable_composition_137.py::test_bare_variable_composition_under_sympy_function[A_sym_both-<lambda>]
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/swarm.py:2173: UserWarning: SwarmVariable 'C_137': the parent swarm no longer exists; the proxy mesh variable retains its last projection and cannot be refreshed.
+    self._update_proxy_if_stale()
+
+test_0800_optional_modules.py::TestCoreWithoutOptionalDeps::test_units_without_optional_deps
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0805_unit_metadata_serialization.py::test_swarm_unit_serialization
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/swarm.py:485: UserWarning: 
+  Swarm variable 'material' has units 'kg/m^3' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Variable will use scaling_coefficient=1.0, which may lead to poor numerical conditioning.
+  Consider enabling strict mode: uw.use_strict_units(True)
+    warnings.warn(
+
+test_0805_unit_metadata_serialization.py::test_swarm_unit_serialization
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'proxy_material' has units 'kilogram / meter ** 3' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0852_swarm_integration_statistics.py::TestSwarmIntegrationVsArithmetic::test_weighted_vs_unweighted_statistics
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/.pixi/envs/runtime/lib/python3.12/site-packages/underworld3/swarm.py:1666: UserWarning: rbf_interpolator_local(order=1): 289 of 289 stencils could not support an affine fit (collinear/coplanar neighbours) even after widening, and fell back to inverse-distance weighting.
+    operator = self.swarm._proxy_interpolation_operator(
+
+test_1054_multimaterial_viscoelastic.py: 18 warnings
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1054_multimaterial_viscoelastic.py:119: RuntimeWarning: SNES_Stokes: the pressure sub-solve stopped at its iteration cap (200) without converging, so the solve's convergence does not mean that block solved. Counts in solve_report.sub['pressure'].capped. A higher fieldsplit_pressure_ksp_max_it helps only a block that converges slowly; one that stagnates needs a better preconditioner (#585, #625).
+    stokes.solve(timestep=DT)
+
+test_1054_multimaterial_viscoelastic.py: 21 warnings
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1054_multimaterial_viscoelastic.py:119: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(timestep=DT)
+
+test_1054_multimaterial_viscoelastic.py::test_identical_constituents_are_the_single_material[bdf]
+test_1054_multimaterial_viscoelastic.py::test_identical_constituents_are_the_single_material[etd]
+test_1054_multimaterial_viscoelastic.py::test_a_constituent_change_reaches_the_solver[bdf]
+test_1054_multimaterial_viscoelastic.py::test_a_constituent_change_reaches_the_solver[etd]
+test_1054_multimaterial_viscoelastic.py::test_transversely_isotropic_parameters_before_the_solver[True-bdf]
+test_1054_multimaterial_viscoelastic.py::test_transversely_isotropic_parameters_before_the_solver[True-etd]
+test_1054_multimaterial_viscoelastic.py::test_transversely_isotropic_parameters_before_the_solver[False-bdf]
+test_1054_multimaterial_viscoelastic.py::test_transversely_isotropic_parameters_before_the_solver[False-etd]
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1054_multimaterial_viscoelastic.py:119: RuntimeWarning: SNES_Stokes: the solve diverged (DIVERGED_LINE_SEARCH) and its fields hold the last iterate. solver.solve_report records the solve (#1059).
+    stokes.solve(timestep=DT)
+
+test_1054_multimaterial_viscoelastic.py::test_dimensional_constituents_take_the_scaled_maxwell_time
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1054_multimaterial_viscoelastic.py:84: UnitStrippedWarning: The unit of the quantity is stripped when downcasting to ndarray.
+    material.array[:, 0, 0] = (np.asarray(swarm.coords)[:, 0] > 0.5).astype(int)
+
+test_1060_variable_timestep_extrapolation.py::test_the_navier_stokes_advecting_velocity_is_the_linear_extrapolation
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1060_variable_timestep_extrapolation.py:81: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    ns.solve(timestep=dt, zero_init_guess=False)
+
+test_1060_variable_timestep_extrapolation.py::test_the_navier_stokes_advecting_velocity_is_the_linear_extrapolation
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1060_variable_timestep_extrapolation.py:86: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    ns.solve(timestep=0.01, zero_init_guess=False)
+
+test_1154_a_deleted_solver_is_freed.py::test_a_dropped_solver_is_collected_with_its_options
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1154_a_deleted_solver_is_freed.py:59: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_1154_a_deleted_solver_is_freed.py::test_a_dropped_solver_leaves_no_ksp_behind
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1154_a_deleted_solver_is_freed.py:82: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_1154_a_deleted_solver_is_freed.py::test_materials_do_not_keep_a_dropped_solver
+  /Users/lmoresi/+Underworld/underworld3-pixi/.claude/worktrees/swarm-empty-migrate/tests/test_1154_a_deleted_solver_is_freed.py:98: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_0800_optional_modules.py:183: Geographic features require cartopy and pyproj. Install with: pixi run install-geo
+SKIPPED [1] tests/test_0800_optional_modules.py:199: Requires cartopy. Install with: pixi run install-geo
+SKIPPED [1] tests/test_0800_optional_modules.py:250: Requires pyvista and a display server (DISPLAY or PYVISTA_OFF_SCREEN)
+SKIPPED [1] tests/test_0800_optional_modules.py:275: Requires AMR-enabled PETSc. Install with: pixi install -e amr && pixi run -e amr petsc-local-build
+SKIPPED [1] tests/test_0810_amr_swarm_migration_regression.py:46: Requires AMR-enabled PETSc. Install with: pixi install -e amr && pixi run -e amr petsc-local-build
+SKIPPED [1] tests/test_0814_unit_conversion_regression.py:161: get_closest_point_on_local_boundary_faces doesn't exist
+SKIPPED [1] tests/test_0814_unit_conversion_regression.py:216: swarm.points is deprecated; use swarm.coords instead
+SKIPPED [1] tests/test_0850_comprehensive_reduction_operations.py:265: BUG: SwarmVariable reduction interface inconsistency. Also has swarm populate() ordering issue. Fix both, then remove skip.
+XFAIL tests/test_0501_integrals.py::test_integrate_swarmvar_deriv_00
+XFAIL tests/test_0850_comprehensive_reduction_operations.py::TestGlobalMeshVariableReductions::test_scalar_variable_global_reductions - std() method not yet implemented on MeshVariable - needs PETSc-based global reduction
+XFAIL tests/test_0850_comprehensive_reduction_operations.py::TestGlobalMeshVariableReductions::test_vector_variable_global_reductions - std() method not yet implemented on MeshVariable - needs PETSc-based global reduction
+XFAIL tests/test_0850_comprehensive_reduction_operations.py::TestReductionOperationConsistency::test_all_reduction_methods_exist - std() method not yet implemented on MeshVariable
+XFAIL tests/test_0850_comprehensive_reduction_operations.py::TestStdMethodNewImplementations::test_mesh_variable_std_new_method - std() method not yet implemented on MeshVariable
+454 passed, 8 skipped, 5 deselected, 5 xfailed, 207 warnings in 725.89s (0:12:05)
+underworld3: transcript -> /private/var/folders/bt/jsh174p911lcyp7hslpkzktc0000gn/T/pytest-of-lmoresi/pytest-17/test_a_solver_that_solved_in_a0/transcripts/2026-12-08T08-17-52-__main__
