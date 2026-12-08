@@ -3176,3 +3176,5 @@ refuses deletions from here, so this needs a laptop or Louis.
   Task A: `bugfix/fac-live-block-solver` from C 799ef021, step 1's scope result to the
   hub before the fix. Task B: `feature/mesh-multigrid-levels` from development. No
   PRs until Louis asks; D lands stacked on #890.
+
+- 2026-12-08 (C1): #1348 MERGED (17862f47; UNFILED 158 add-on replay resample; H1 parallel 5 files np 2/3; 166 closed as a test fixture gap, its test PR follows). #1349 (165 never-populated swarm) next on its green CI. UNFILED 167: K1 traced the Q10c hangs to a rank-guarded add_particles_with_coordinates in the driver (fixed b56495c); docstring PR to W1. Louis has a free week: plan put to him (stale PRs first, 159 now, issues sweep, collaborator PRs, v3.3.0 after); awaiting answers on 159, H4 reactivation, collaborator merge policy.
