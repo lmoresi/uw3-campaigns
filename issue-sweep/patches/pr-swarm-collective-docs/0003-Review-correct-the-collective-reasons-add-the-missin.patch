@@ -1,0 +1,314 @@
+From a26b97c9de6cae5958654873cd683b3b6492bad6 Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 09:21:43 -0800
+Subject: [PATCH 3/3] Review: correct the collective reasons, add the missing
+ methods, keep signatures
+
+From the adversarial review:
+
+- populate and repopulate do not end in a migration; their notes say what
+  makes them collective instead. migration_control is collective with
+  disable=False only, and says so. add_particles_with_global_coordinates is
+  collective only with its default migrate=True: it says so and is not
+  marked (with migrate=False the insertion is rank-local). The reasons given
+  for save (parallel HDF5, or barriers without it) and petsc_save_checkpoint
+  (it writes through write_timestep) are corrected. migrate's old duplicate
+  note is dropped.
+- Collective public entries that were missing: add_variable and
+  apply_snapshot_payload (marked), NodalPointSwarm.advection (marked), the
+  mesh setter and MaterialSwarm.populate (documented).
+- uw.collective_operation copied only __name__ and __doc__, so help() and
+  inspect showed (*args, **kwargs) for a marked method. It now uses
+  functools.update_wrapper (qualified name, __wrapped__, signature).
+
+test_0119 checks the marked methods and the documented entries by the word
+"collective" itself, and the kept signature (which failed before the change).
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/mpi.py                        |  6 +-
+ src/underworld3/swarm.py                      | 52 ++++++++++------
+ src/underworld3/swarm_materials.py            |  3 +
+ ...119_swarm_collective_methods_are_marked.py | 61 +++++++++++++------
+ 4 files changed, 86 insertions(+), 36 deletions(-)
+
+diff --git a/src/underworld3/mpi.py b/src/underworld3/mpi.py
+index 3d1778a7..96988271 100644
+--- a/src/underworld3/mpi.py
++++ b/src/underworld3/mpi.py
+@@ -23,6 +23,7 @@ size :: int
+ 
+ from mpi4py import MPI as _MPI
+ import atexit as _atexit
++import functools as _functools
+ import faulthandler as _faulthandler
+ import os as _os
+ import secrets as _secrets
+@@ -374,8 +375,9 @@ def collective_operation(func):
+ 
+         return func(*args, **kwargs)
+ 
+-    wrapper.__name__ = func.__name__
+-    wrapper.__doc__ = func.__doc__
++    # name, docstring, qualified name and signature (through __wrapped__):
++    # help() and inspect show the method's own arguments
++    _functools.update_wrapper(wrapper, func)
+     wrapper._is_collective = True
+     return wrapper
+ 
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index 09a75bf5..ffe1bc1b 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -3888,6 +3888,9 @@ class Swarm(Stateful, uw_object):
+         """
+         Assign swarm to a new mesh with dimensional validation and proxy updates.
+ 
++        Collective: every rank sets it, together, because the proxy mesh
++        variables are made again on the new mesh.
++
+         Parameters
+         ----------
+         new_mesh : uw.discretisation.Mesh
+@@ -4303,9 +4306,10 @@ class Swarm(Stateful, uw_object):
+         """
+         Context manager to control particle migration behavior.
+ 
+-        Collective: every rank enters and leaves it together, because the exit
+-        decides over the ranks whether to migrate, then migrates on every rank
+-        or on none.
++        Collective with ``disable=False`` (the default): every rank enters and
++        leaves it together, because the exit decides over the ranks whether to
++        migrate, then migrates on every rank or on none. With ``disable=True``
++        the exit only packs the writes made inside it, on each rank.
+ 
+         Parameters
+         ----------
+@@ -4382,8 +4386,8 @@ class Swarm(Stateful, uw_object):
+         """
+         Populate the swarm with particles throughout the domain.
+ 
+-        Collective: every rank calls it, together, because it ends in a
+-        particle migration.
++        Collective: every rank calls it, together, including a rank whose part
++        of the mesh holds no cells.
+ 
+         Parameters
+         ----------
+@@ -4466,8 +4470,6 @@ class Swarm(Stateful, uw_object):
+         Implementation note:
+             We retained (above) the name `DMSwarmPIC_coor` for the particle field to allow this routine to be inherited by a PIC swarm
+             which has this field pre-defined. (We'd need to add a cellid field as well, and re-compute it upon landing)
+-
+-        Note: This is a COLLECTIVE operation - all MPI ranks must call it.
+         """
+ 
+         if self._migration_disabled:
+@@ -4766,7 +4768,6 @@ class Swarm(Stateful, uw_object):
+         return npoints
+ 
+     @timing.routine_timer_decorator
+-    @uw.collective_operation
+     def add_particles_with_global_coordinates(
+         self,
+         globalCoordinatesArray,
+@@ -4775,10 +4776,12 @@ class Swarm(Stateful, uw_object):
+     ) -> int:
+         """Insert the full coordinate array on every rank (low-level primitive).
+ 
+-        Collective: every rank calls it, together, because it ends in a
+-        particle migration. A rank with nothing to add passes an empty ``(0,
+-        dim)`` array; a call on some ranks only (for example under
+-        ``if len(points):``) hangs.
++        Collective with ``migrate=True`` (the default): every rank calls it,
++        together, because it ends in a particle migration. A rank with nothing
++        to add passes an empty ``(0, dim)`` array; a call on some ranks only
++        (for example under ``if len(points):``) hangs. With ``migrate=False``
++        the insertion is rank-local, and the migration that must follow it is
++        collective.
+ 
+         Every rank inserts **all** supplied points into its local swarm.
+         There is no locality filtering and no deduplication: migration is a
+@@ -4882,7 +4885,8 @@ class Swarm(Stateful, uw_object):
+         Save the swarm coordinates to a h5 file.
+ 
+         Collective: every rank calls it, together, because the file is written
+-        with parallel HDF5. A rank that holds no particles still calls it.
++        with parallel HDF5, or rank by rank between barriers without it. A
++        rank that holds no particles still calls it.
+ 
+         Parameters
+         ----------
+@@ -5108,6 +5112,7 @@ class Swarm(Stateful, uw_object):
+         return
+ 
+     @timing.routine_timer_decorator
++    @uw.collective_operation
+     def add_variable(
+         self,
+         name,
+@@ -5119,6 +5124,10 @@ class Swarm(Stateful, uw_object):
+         """
+         Add a variable to the swarm.
+ 
++        Collective: every rank calls it, together, because the variable is
++        registered on every rank's swarm and its proxy mesh variable
++        (``proxy_degree > 0``) is created on the mesh.
++
+         Variables must be created before the swarm is populated with particles.
+         Once swarm.populate() or similar methods are called, PETSc finalizes
+         field registration and no new variables can be added.
+@@ -5193,8 +5202,8 @@ class Swarm(Stateful, uw_object):
+         Save the swarm and its variables to h5 files with an XDMF file,
+         ``{outputPath}{swarmName}_{index:05d}.xmf``, that points at them.
+ 
+-        Collective: every rank calls it, together, because PETSc writes the
+-        file from every rank.
++        Collective: every rank calls it, together, because it writes through
++        :meth:`write_timestep`.
+ 
+         The data is written by :meth:`write_timestep`, with ``swarmName`` as
+         both its file name and swarm name, so
+@@ -5438,9 +5447,14 @@ class Swarm(Stateful, uw_object):
+             "characteristics": trace._step_state() if trace is not None else None,
+         }
+ 
++    @uw.collective_operation
+     def apply_snapshot_payload(self, payload: dict) -> None:
+         """Rebuild this swarm's local particle population from a payload.
+ 
++        Collective: every rank calls it, together, because a rank that
++        restores no particle into a fresh swarm is agreed into an empty rank,
++        and the variable writes refresh their proxies.
++
+         Algorithm:
+ 
+         1. Drop every current local particle (``dm.removePoint`` from
+@@ -5660,8 +5674,8 @@ class Swarm(Stateful, uw_object):
+         """Add particles to cells that hold too few, remove from cells that hold
+         too many, so every cell can support a well-posed fit of its particles.
+ 
+-        Collective: every rank calls it, together, because it ends in a
+-        particle migration.
++        Collective: every rank calls it, together, because the new particles
++        are located over the ranks.
+ 
+         The trigger is the per-cell census (owning cells from the strict
+         locator). A starved cell is filled from its own lattice, the points
+@@ -6392,6 +6406,7 @@ class NodalPointSwarm(Swarm):
+         return
+ 
+     @timing.routine_timer_decorator
++    @uw.collective_operation
+     def advection(
+         self,
+         V_fn,
+@@ -6404,6 +6419,9 @@ class NodalPointSwarm(Swarm):
+     ):
+         """Advect the nodal-point swarm one timestep (semi-Lagrangian sweep).
+ 
++        Collective: every rank calls it, together, including ranks holding no
++        points.
++
+         Records each particle's launch point (its home mesh node) and
+         origin rank, then delegates to :meth:`Swarm.advection`. The
+         recorded launch data is what lets semi-Lagrangian schemes return
+diff --git a/src/underworld3/swarm_materials.py b/src/underworld3/swarm_materials.py
+index 0538c4f5..39600f07 100644
+--- a/src/underworld3/swarm_materials.py
++++ b/src/underworld3/swarm_materials.py
+@@ -150,6 +150,9 @@ class MaterialSwarm(MaterialDistribution, Swarm):
+     def populate(self, fill_param=None):
+         """Create the particles and the level sets, and apply any painting.
+ 
++        Collective: every rank calls it, together, including on the first read
++        of the materials that calls it for you.
++
+         Called automatically the first time anything reads the materials; call
+         it explicitly to fix the moment, or to override ``fill_param``.
+         """
+diff --git a/tests/test_0119_swarm_collective_methods_are_marked.py b/tests/test_0119_swarm_collective_methods_are_marked.py
+index b77149ba..dcfe22dd 100644
+--- a/tests/test_0119_swarm_collective_methods_are_marked.py
++++ b/tests/test_0119_swarm_collective_methods_are_marked.py
+@@ -2,33 +2,60 @@
+ 
+ A driver called ``Swarm.add_particles_with_coordinates`` on some ranks only
+ (``if len(points):``) and hung: the add ends in a particle migration, and its
+-docstring said only that the same array may be passed to every rank. Every
+-public method that ends in a collective now carries ``uw.collective_operation``
+-(which refuses a call inside ``uw.selective_ranks`` that leaves a rank out) and
+-says "Collective" in its docstring. The two context managers that migrate on
+-exit say so too.
++docstring said only that the same array may be passed to every rank. The public
++swarm methods found to end in a collective now say "Collective" in their
++docstrings, and those that are collective whatever their arguments carry
++``uw.collective_operation``, which refuses a call inside ``uw.selective_ranks``
++that leaves a rank out. A plain ``if`` cannot be caught, so the docstrings
++carry the rule.
++
++``add_particles_with_global_coordinates`` is collective only with its default
++``migrate=True``, so it says so and is not marked. The context managers that
++migrate on exit, the ``mesh`` setter and ``MaterialSwarm.populate`` say so.
+ 
+ Run: pixi run python -m pytest tests/test_0119_swarm_collective_methods_are_marked.py -v
+ """
++import inspect
++import re
++
+ import pytest
+ 
+ import underworld3 as uw
+ 
+ pytestmark = [pytest.mark.level_1, pytest.mark.tier_b]
+ 
+-COLLECTIVE = ["populate", "repopulate", "migrate",
+-              "add_particles_with_coordinates", "add_particles_with_global_coordinates",
+-              "advection", "estimate_dt",
+-              "save", "write_timestep", "read_timestep", "petsc_save_checkpoint"]
++Swarm = uw.swarm.Swarm
++
++MARKED = [(Swarm, name) for name in
++          ["populate", "repopulate", "migrate", "add_particles_with_coordinates",
++           "advection", "estimate_dt", "save", "write_timestep", "read_timestep",
++           "petsc_save_checkpoint", "add_variable", "apply_snapshot_payload"]]
++MARKED.append((uw.swarm.NodalPointSwarm, "advection"))
++
++DOCUMENTED = [Swarm.add_particles_with_global_coordinates, Swarm.migration_control,
++              Swarm.dont_clip_to_mesh, Swarm.mesh.fset, uw.swarm.MaterialSwarm.populate]
++
++
++def _says_collective(doc):
++    # the word itself ("MPI-collective" counts; "collectively" does not)
++    return re.search(r"\bcollective\b", doc or "", re.IGNORECASE) is not None
++
++
++@pytest.mark.parametrize("owner,name", MARKED, ids=[f"{o.__name__}.{n}" for o, n in MARKED])
++def test_a_collective_swarm_method_is_marked_and_says_so(owner, name):
++    method = getattr(owner, name)
++    assert getattr(method, "_is_collective", False), f"{owner.__name__}.{name} is not marked"
++    assert _says_collective(method.__doc__), f"{owner.__name__}.{name} does not say collective"
+ 
+ 
+-@pytest.mark.parametrize("name", COLLECTIVE)
+-def test_a_collective_swarm_method_is_marked_and_says_so(name):
+-    method = getattr(uw.swarm.Swarm, name)
+-    assert getattr(method, "_is_collective", False), f"Swarm.{name} is not marked collective"
+-    assert "ollective" in (method.__doc__ or ""), f"Swarm.{name}'s docstring does not say collective"
++@pytest.mark.parametrize("function", DOCUMENTED, ids=lambda f: f.__qualname__)
++def test_a_collective_entry_says_so(function):
++    assert _says_collective(function.__doc__), function.__qualname__
+ 
+ 
+-@pytest.mark.parametrize("name", ["migration_control", "dont_clip_to_mesh"])
+-def test_a_context_manager_that_migrates_on_exit_says_so(name):
+-    assert "Collective" in (getattr(uw.swarm.Swarm, name).__doc__ or "")
++def test_a_marked_method_keeps_its_signature():
++    # the mark wraps the method; help() and inspect must still show its own
++    # arguments, not (*args, **kwargs)
++    params = inspect.signature(Swarm.add_particles_with_coordinates).parameters
++    assert list(params) == ["self", "coordinatesArray"], list(params)
++    assert Swarm.migrate.__qualname__ == "Swarm.migrate"
+-- 
+2.39.5 (Apple Git-154)
+

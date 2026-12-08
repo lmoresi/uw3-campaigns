@@ -1,0 +1,61 @@
+From 8822a2e95e5e6be2a3040915ef3d208492ed4d9e Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 08:57:42 -0800
+Subject: [PATCH 1/3] Tests: the public swarm methods that end in a collective
+ are marked and say so
+
+test_0119: populate, repopulate, migrate, both add_particles methods,
+advection, estimate_dt, save, write_timestep, read_timestep and
+petsc_save_checkpoint carry uw.collective_operation and say "collective" in
+their docstrings; migration_control and dont_clip_to_mesh, which migrate on
+exit, say so. On the branch base 12 of the 13 fail.
+
+Underworld development team with AI support from Claude Code
+---
+ ...119_swarm_collective_methods_are_marked.py | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 tests/test_0119_swarm_collective_methods_are_marked.py
+
+diff --git a/tests/test_0119_swarm_collective_methods_are_marked.py b/tests/test_0119_swarm_collective_methods_are_marked.py
+new file mode 100644
+index 00000000..b77149ba
+--- /dev/null
++++ b/tests/test_0119_swarm_collective_methods_are_marked.py
+@@ -0,0 +1,34 @@
++"""The public swarm methods that end in a collective say so, and are marked.
++
++A driver called ``Swarm.add_particles_with_coordinates`` on some ranks only
++(``if len(points):``) and hung: the add ends in a particle migration, and its
++docstring said only that the same array may be passed to every rank. Every
++public method that ends in a collective now carries ``uw.collective_operation``
++(which refuses a call inside ``uw.selective_ranks`` that leaves a rank out) and
++says "Collective" in its docstring. The two context managers that migrate on
++exit say so too.
++
++Run: pixi run python -m pytest tests/test_0119_swarm_collective_methods_are_marked.py -v
++"""
++import pytest
++
++import underworld3 as uw
++
++pytestmark = [pytest.mark.level_1, pytest.mark.tier_b]
++
++COLLECTIVE = ["populate", "repopulate", "migrate",
++              "add_particles_with_coordinates", "add_particles_with_global_coordinates",
++              "advection", "estimate_dt",
++              "save", "write_timestep", "read_timestep", "petsc_save_checkpoint"]
++
++
++@pytest.mark.parametrize("name", COLLECTIVE)
++def test_a_collective_swarm_method_is_marked_and_says_so(name):
++    method = getattr(uw.swarm.Swarm, name)
++    assert getattr(method, "_is_collective", False), f"Swarm.{name} is not marked collective"
++    assert "ollective" in (method.__doc__ or ""), f"Swarm.{name}'s docstring does not say collective"
++
++
++@pytest.mark.parametrize("name", ["migration_control", "dont_clip_to_mesh"])
++def test_a_context_manager_that_migrates_on_exit_says_so(name):
++    assert "Collective" in (getattr(uw.swarm.Swarm, name).__doc__ or "")
+-- 
+2.39.5 (Apple Git-154)
+
