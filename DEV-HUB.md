@@ -3178,3 +3178,4 @@ refuses deletions from here, so this needs a laptop or Louis.
   PRs until Louis asks; D lands stacked on #890.
 
 - 2026-12-08 (C1): #1348 MERGED (17862f47; UNFILED 158 add-on replay resample; H1 parallel 5 files np 2/3; 166 closed as a test fixture gap, its test PR follows). #1349 (165 never-populated swarm) next on its green CI. UNFILED 167: K1 traced the Q10c hangs to a rank-guarded add_particles_with_coordinates in the driver (fixed b56495c); docstring PR to W1. Louis has a free week: plan put to him (stale PRs first, 159 now, issues sweep, collaborator PRs, v3.3.0 after); awaiting answers on 159, H4 reactivation, collaborator merge policy.
+- 2026-12-08 (C1): #1349 MERGED (94295ae6; UNFILED 165 never-populated swarm; H1 np 2/3). 159 filed as #1352. #1351 (166 tests) on CI. 167 PR next from W1. 168 (rank-local raises before collectives) unassigned.
