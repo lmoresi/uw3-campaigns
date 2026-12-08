@@ -253,6 +253,21 @@ params = uw.Params(
     uw_damage_degree=2,         # the damage field's (plastic strain's) degree, continuous: 2 (to 2026-12-07) or 1 (Louis,
                                 #   2026-12-07: "P1 feels better for damage"; the P2 field rang at the band's edges and the
                                 #   clip to >= 0 kept the undershoots as cell-sized holes)
+    uw_damage_swarm=0,          # 1 (Louis, 2026-12-08: "seed the particle swarm from integration points where damage is
+                                #   generated, and remove them ... once they move outside the region where damage is active"):
+                                #   the damage carried on a sparse swarm, not advected on the mesh (SUPG undershoots 5-7 % of
+                                #   the band's peak at its trailing edge, 2026-12-07). Particles are born at the base's P2
+                                #   nodes where the damage source exceeds uw_damage_birth of its maximum, at most one within
+                                #   uw_damage_spacing_km of another; they move with the split mesh's velocity (each side its
+                                #   own); each accumulates source x dt less healing on its path; one healed below
+                                #   uw_damage_eps where no damage is made is removed. The base field the rheology reads is the
+                                #   particles' Gaussian-weighted mean within uw_damage_kernel_km, divided by at least the
+                                #   weight a full cloud would give (so it fades to 0 where particles thin out): non-negative,
+                                #   bounded by the particles' values. 0: the mesh field advected by AdvDiffusion
+    uw_damage_spacing_km=0.0,   #   the particles' spacing (0: 0.4 rung)
+    uw_damage_birth=1.0e-3,     #   the birth threshold, as a fraction of the source's maximum
+    uw_damage_eps=1.0e-3,       #   the damage below which a particle where no damage is made is removed
+    uw_damage_kernel_km=0.0,    #   the transfer kernel's radius (0: one rung)
     uw_damage_kappa=1.0e-6,     # the damage field's diffusivity, as a factor of the thermal one (model units; to 2026-12-07
                                 #   always 1e-6). Under SUPG with almost none, the transported damage band undershoots by
                                 #   5-7 % of its peak once the plates speed up (steps 35-60 of Q17yhMd/Ms, diagnostic
@@ -873,6 +888,111 @@ else:
 
 def onto(points):
     return clamp_radii(np.asarray(points, dtype=float), r_o, r_i, inset=1.0e-10)
+
+
+DMG_SWARM = bool(int(params.uw_damage_swarm))
+if DMG_SWARM:
+    dmg_swarm = uw.swarm.Swarm(base)
+    dmg_var = uw.swarm.SwarmVariable("damage", dmg_swarm, 1, proxy_location="cells", proxy_degree=1)
+_DMG_PAD = np.array([[0.5 * (r_o + r_i), 0.0]])       # one interior point every rank evaluates (no empty evaluations)
+
+
+def _eval_at(expr, xy):
+    """``expr`` at the points ``xy`` (global_evaluate, collective; a rank with none still takes part)"""
+    pts = onto(np.vstack([np.asarray(xy, dtype=float).reshape(-1, 2), _DMG_PAD]))
+    return np.asarray(uw.function.global_evaluate(expr, pts)).reshape(len(pts), -1)[:-1]
+
+
+def dmg_xy():
+    return np.asarray(dmg_swarm._particle_coordinates.data, dtype=float).reshape(-1, 2)
+
+
+def _dmg_scales():
+    sp = (float(params.uw_damage_spacing_km) / MODEL_UNIT["km"] if float(params.uw_damage_spacing_km) > 0 else 0.4 * S)
+    rk = (float(params.uw_damage_kernel_km) / MODEL_UNIT["km"] if float(params.uw_damage_kernel_km) > 0 else S)
+    return sp, rk
+
+
+def damage_to_base():
+    """The base damage field from the particles: a Gaussian-weighted mean (sigma = kernel / 2, cut at the kernel)
+    divided by max(sum of weights, the sum a full cloud at the particles' spacing gives), so it fades where the
+    particles thin out. The particles are few: every rank takes all of them (allgather). Collective."""
+    from scipy.spatial import cKDTree
+    sp, rk = _dmg_scales()
+    sig = rk / 2.0
+    w_full = 2.0 * np.pi * sig ** 2 / sp ** 2
+    parts = uw.mpi.comm.allgather(np.c_[dmg_xy(), np.asarray(dmg_var.array[:, 0, 0], dtype=float)])
+    allp = np.vstack([q for q in parts if len(q)]) if any(len(q) for q in parts) else np.zeros((0, 3))
+    nodes = np.asarray(model_xy(gamma_b), dtype=float).reshape(-1, 2)
+    out_v = np.zeros(len(nodes))
+    if len(allp):
+        tree = cKDTree(allp[:, :2])
+        for i, near in enumerate(tree.query_ball_point(nodes, rk)):
+            if near:
+                d2 = np.sum((allp[near, :2] - nodes[i]) ** 2, axis=1)
+                w = np.exp(-0.5 * d2 / sig ** 2)
+                out_v[i] = float(w @ allp[near, 2]) / max(float(w.sum()), w_full)
+    gamma_b.array[:, 0, 0] = out_v
+
+
+def damage_swarm_step(faulted_mesh, dt):
+    """One step of the damage swarm: move (RK2, the split mesh's velocity, as advect_split), accumulate source x dt
+    less healing at the new positions, give birth where damage is made and no particle is near, remove the healed
+    particles where none is made, and set the base field (damage_to_base). Collective. Returns (particles, born,
+    removed) over all ranks."""
+    from scipy.spatial import cKDTree
+    sp, _ = _dmg_scales()
+    x0 = dmg_xy()
+    if True:                                           # every rank evaluates, with or without particles
+        v1 = _eval_at(faulted_mesh.v.sym, x0)
+        v2 = _eval_at(faulted_mesh.v.sym, onto(x0 + 0.5 * dt * v1) if len(x0) else x0)
+        if len(x0):
+            dmg_swarm._particle_coordinates.data[...] = onto(x0 + dt * v2)
+    dmg_swarm.migrate(delete_lost_points=True)
+    # the source on the solver mesh (each side its own; the band's peak), slip's on the base
+    src_expr = sympy.Max(faulted_mesh.edot_p.sym[0], 0)
+    x = dmg_xy()
+    src = _eval_at(src_expr, x).ravel()
+    if SLIP_DAMAGE:
+        src = src + np.maximum(_eval_at(slip_src_b.sym[0], x).ravel(), 0.0)
+    if isinstance(heal_rate, sympy.Basic) and heal_rate.free_symbols:
+        heal = _eval_at(heal_rate, x).ravel()
+    else:
+        heal = np.full(len(x), float(heal_rate))
+    if len(x):
+        d = np.asarray(dmg_var.array[:, 0, 0], dtype=float)
+        dmg_var.array[:, 0, 0] = np.maximum(d + dt * (src - heal * d), 0.0)
+    # birth: the base's P2 nodes (local) where the source exceeds the threshold, thinned to the spacing
+    cand = np.asarray(model_xy(gamma_b), dtype=float).reshape(-1, 2)
+    csrc = _eval_at(src_expr, cand).ravel()
+    if SLIP_DAMAGE:
+        csrc = csrc + np.maximum(_eval_at(slip_src_b.sym[0], cand).ravel(), 0.0)
+    smax = uw.mpi.comm.allreduce(float(csrc.max()) if len(csrc) else 0.0, op=__import__("mpi4py").MPI.MAX)
+    thr = float(params.uw_damage_birth) * smax
+    cand = cand[csrc > thr] if smax > 0 else cand[:0]
+    x = dmg_xy()
+    if len(cand) and len(x):
+        cand = cand[cKDTree(x).query(cand)[0] > sp]
+    if len(cand):                                      # thin the candidates among themselves (one per spacing cell)
+        _, keep = np.unique(np.floor(cand / sp).astype(np.int64), axis=0, return_index=True)
+        cand = cand[np.sort(keep)]
+    born = dmg_swarm.add_particles_with_coordinates(np.ascontiguousarray(cand)) if len(cand) else 0
+    # a newborn continues the field so far (add keeps only the points this rank owns, so read it at the particles)
+    d_new = _eval_at(gamma_b.sym[0], dmg_xy()[-born:] if born else np.zeros((0, 2))).ravel()
+    if born:
+        dmg_var.array[-born:, 0, 0] = np.maximum(d_new, 0.0)
+    # death: healed below eps where no damage is made
+    x = dmg_xy()
+    src_now = _eval_at(src_expr, x).ravel()
+    gone = (np.asarray(dmg_var.array[:, 0, 0]) < float(params.uw_damage_eps)) & (src_now <= thr)
+    if gone.any():
+        xy = dmg_xy()
+        xy[gone] = 0.0                                 # the annulus's centre: outside the mesh, dropped by migrate
+        dmg_swarm._particle_coordinates.data[...] = xy
+    dmg_swarm.migrate(delete_lost_points=True)
+    damage_to_base()
+    n = uw.mpi.comm.allreduce(len(dmg_xy()))
+    return n, uw.mpi.comm.allreduce(int(born)), uw.mpi.comm.allreduce(int(gone.sum()))
 
 
 def model_xy(var):
@@ -2578,6 +2698,8 @@ def checkpoint(step, t, records, faulted, faults, next_id, decisions):
     if swarm_on:
         crust_swarm.write_timestep("annulus", "crust_swarm", index=step,
                                    swarmVars=[m[0] for m in markers.values()], outputPath=out)
+    if DMG_SWARM:
+        dmg_swarm.write_timestep("annulus", "damage_swarm", index=step, swarmVars=[dmg_var], outputPath=out)
     # a moving base writes its mesh at every checkpoint (annulus.mesh.<step>.h5); a fixed one once (00000)
     base.write_timestep("annulus", index=step, outputPath=out, meshVars=mesh_vars, meshUpdates=MOVING)
     solver_files = write_solver_fields(faulted, step)
@@ -2587,6 +2709,8 @@ def checkpoint(step, t, records, faulted, faults, next_id, decisions):
     needed = [f"annulus.mesh.{v.clean_name}.{step:05d}.h5" for v in (T_b, V_b, gamma_b)] + list(solver_files.values())
     if nodes:
         needed.append(nodes)
+    if DMG_SWARM:
+        needed += [f"annulus.damage_swarm.{step:05d}.h5", f"annulus.damage_swarm.damage.{step:05d}.h5"]
     if swarm_on:
         needed += [f"annulus.crust_swarm.{step:05d}.h5"] + [f"annulus.crust_swarm.{name}.{step:05d}.h5"
                                                           for name in markers]
@@ -3180,6 +3304,20 @@ else:
     if int(params.uw_reset_strain):
         gamma_b.array[:, 0, 0] = 0.0                # a reset strength profile (uw_reset_strain)
         uw.pprint("restart: plastic strain set to zero (uw_reset_strain)")
+    if DMG_SWARM:
+        if os.path.exists(os.path.join(out, f"annulus.damage_swarm.{params.uw_restart:05d}.h5")):
+            dmg_swarm.read_timestep("annulus", "damage_swarm", params.uw_restart, outputPath=out)
+            dmg_var.read_timestep("annulus", "damage_swarm", "damage", params.uw_restart, outputPath=out)
+            uw.pprint("restart: the damage swarm read back")
+        else:                                       # a checkpoint of the mesh field: particles where it is damaged
+            nodes = np.asarray(model_xy(gamma_b), dtype=float).reshape(-1, 2)
+            dv = np.asarray(gamma_b.array[:, 0, 0], dtype=float)
+            sel = dv > float(params.uw_damage_eps)
+            n0 = dmg_swarm.add_particles_with_coordinates(np.ascontiguousarray(nodes[sel])) if sel.any() else 0
+            v0 = _eval_at(gamma_b.sym[0], dmg_xy()[-n0:] if n0 else np.zeros((0, 2))).ravel()   # every rank
+            if n0:
+                dmg_var.array[-n0:, 0, 0] = v0
+            uw.pprint("restart: the damage swarm seeded from the checkpoint's damage field")
     if MOVING and not restored:
         # a checkpoint without its vertex positions (H2's driver), or a base built differently from its: adapt the
         # base to the checkpoint's T as at the start (uw_mmpde_init moves, at least one), reading the fields again
@@ -3520,8 +3658,12 @@ for k in range(k0, k0 + params.uw_steps):
     dt_crossing = adv.dt_adv
     dt = min(dt_accuracy, params.uw_courant * dt_crossing, model.dt_max)
     adv.solve(timestep=dt)
-    strain_adv.solve(timestep=dt)
-    gamma_b.array[:, 0, 0] = np.maximum(gamma_b.array[:, 0, 0], 0.0)
+    if DMG_SWARM:
+        _dn, _db, _dg = damage_swarm_step(faulted, dt)
+        uw.pprint(f"DAMAGE SWARM step {step}: {_dn} particles, {_db} born, {_dg} removed")
+    else:
+        strain_adv.solve(timestep=dt)
+        gamma_b.array[:, 0, 0] = np.maximum(gamma_b.array[:, 0, 0], 0.0)
     t_energy_strain = time.perf_counter() - t_phase
     t_phase = time.perf_counter()
     if swarm_on:
