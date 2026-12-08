@@ -34,6 +34,9 @@ Guarded in this change:
 - `SwarmVariable.pack_uw_data_to_petsc` and `pack_raw_data_to_petsc`
 - `checkpoint/disk_snapshot._write_swarm_to_sidecar`
 - `visualisation.swarm_to_pv_cloud` (sized by `local_size`, reads `Swarm.data`)
+- `Swarm.migration_control`'s exit: it migrated where the rank's count was unchanged, a rank-local test before a collective. With `local_size` now 0, an add on rank 0 only would have left the other ranks at 0 == 0, and they would have migrated alone (a hang). It now reads PETSc's own count and agrees the decision over the ranks: migrate only if no rank's count changed. That also removes the same asymmetry for a populated swarm whose count changed on some ranks only.
+- `Swarm.apply_snapshot_payload` and `disk_snapshot._apply_swarm_sidecar`: a restore into a fresh swarm leaves a rank that saved nothing never populated while the others are populated. Both now agree the state after the re-add, so the variable writes that follow (and a proxied variable's collective update) run on every rank.
+- The flush error message in `_flush_pending_petsc_sync` printed PETSc's -1; it reads `local_size`.
 
 Already safe, unchanged:
 
@@ -43,7 +46,7 @@ Already safe, unchanged:
   - in `discretisation_mesh_variables.py`: four sites.
 - The starvation checks `local_size <= 1` / `< 1` (proxy variables and level sets), `swarm_materials` (`<= 0`), the registration and populate guards (`local_size > 0`), and the migration-context size comparison (it compares one size to another, -1 with -1 before, 0 with 0 now).
 - `add_particles_with_coordinates` and the second add path read the raw -1 on purpose, to size the first add (the PETSc < 3.24 off-by-one).
-- `Swarm.apply_snapshot_payload` and `disk_snapshot._apply_swarm_sidecar` clear with `while getLocalSize() > 0` and read fields only after an add. An empty restore writes zero rows.
+- The restore paths clear with `while getLocalSize() > 0` and read fields only after an add.
 
 Not reachable in the never-populated state:
 
@@ -54,9 +57,18 @@ Not reachable in the never-populated state:
 ## Tests
 
 - `tests/test_0118_swarm_migrate_with_no_particles.py` (level 1, tier B): `migrate()` in all three forms on a never-populated swarm, then populate and write a variable; `local_size` and a scalar and a vector variable's `.array` on such a swarm. On `development` all four fail: three with "negative dimensions are not allowed", one with `local_size == -1`.
-- `tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py` (np 2 and more, tier B): rank 0 alone adds an empty array. Then `migrate`, `_route_by_nearest_centroid` and `advection` run on every rank. A swarm no rank has populated raises on every rank when advected. It runs in `scripts/test.sh`'s parallel batch.
+- `tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py` (np 2 and more, tier B):
+  - rank 0 alone adds an empty array, then `migrate`, `_route_by_nearest_centroid` and `advection` run on every rank;
+  - a swarm no rank has populated raises on every rank when advected;
+  - two public routes to a mixed state: an add on rank 0 only inside `migration_control`, and a snapshot restore into a fresh swarm with a proxied variable where only rank 0 saved particles.
+  
+  It runs in `scripts/test.sh`'s enumerated parallel phase.
 - `tests/test_0116_swarm_never_populated.py` (tier A): its `local_size < 0` assertion pinned the -1 sentinel, not the intended behaviour. It now asserts `local_size == 0` and `_never_populated`; the #702 advection-error assertion is unchanged. This is a correction, not a weakening.
 
-Runs: the swarm files (`test_0111`-`test_0118`) and the snapshot files give 159 passed. The other 54 test files that build a swarm (advection, checkpoints, materials, integrals, reductions; level 3 deselected) give 454 passed, 8 skipped, 5 xfailed, all pre-existing. `scripts/check_test_coverage.py` passes. Tolerances: none. Coordinate matches: none.
+Runs: the swarm files (`test_0111`-`test_0118`) and the snapshot files give 159 passed. The other 54 test files that build a swarm (advection, checkpoints, materials, integrals, reductions; level 3 deselected) give 454 passed, 8 skipped, 5 xfailed, all pre-existing. `scripts/check_test_coverage.py` passes. After the review fixes (third commit) the same serial sets give the same counts. The parallel results below are for the second commit; the rerun of the parallel file with the two new cases at np 2 and 3 is pending and will be posted here.
+
+In parallel, at np 2 and 3 on every rank with no hang: the new parallel test passes 4 of 4, and test_0116 (1 of 1) and test_0118 (4 of 4) pass under `mpirun`. A reproducer covering six configurations, each with `migrate()` called with no argument and with `delete_lost_points=True` and `False`, behaves the same as before in five: one rank empty, every rank empty, emptied by migration with the particles reaching the last rank, an empty add everywhere, and the populated control. The sixth, a never-populated swarm, raised on `development` and now migrates as empty, with a local and global count of 0 on every rank.
+
+Tolerances: none. Coordinate matches: none.
 
 Underworld development team with AI support from Claude Code

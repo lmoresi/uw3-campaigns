@@ -1,0 +1,191 @@
+From f722cdd967c3f2059261e8cefe629da37ab537ac Mon Sep 17 00:00:00 2001
+From: lmoresi <louis.moresi@anu.edu.au>
+Date: Tue, 8 Dec 2026 08:35:17 -0800
+Subject: [PATCH 3/3] Review: agree migration_control's exit and the restore of
+ an empty rank
+
+From the adversarial review of the branch:
+
+- migration_control's exit migrated where the rank's count was unchanged,
+  a rank-local test before a collective. With local_size now 0 for a
+  never-populated swarm, an add on rank 0 only left the other ranks equal
+  (0 == 0) and they migrated alone: a hang. The test now reads PETSc's own
+  count and is agreed over the ranks (migrate only if no rank's changed).
+- A snapshot restore (in memory or from disk) into a fresh swarm leaves a
+  rank that saved nothing never populated while the others are populated.
+  Its variable writes then skipped the proxy update the other ranks ran.
+  Both restore paths now agree the state after the re-add.
+- The flush error message printed PETSc's -1; it reads local_size.
+- The serial batch line for the parallel test ran nothing (the file needs
+  --with-mpi); the parallel phase already enumerates it.
+
+New parallel cases cover both public routes. The serial test says why its
+three migrate forms are kept although migrate returns before reading the
+argument.
+
+Underworld development team with AI support from Claude Code
+---
+ scripts/test.sh                               |  2 -
+ src/underworld3/checkpoint/disk_snapshot.py   |  5 +++
+ src/underworld3/swarm.py                      | 18 ++++++--
+ ..._swarm_populated_on_some_ranks_parallel.py | 44 +++++++++++++++++++
+ ...st_0118_swarm_migrate_with_no_particles.py |  2 +
+ 5 files changed, 65 insertions(+), 6 deletions(-)
+
+diff --git a/scripts/test.sh b/scripts/test.sh
+index c06ac2f8..8acf52da 100755
+--- a/scripts/test.sh
++++ b/scripts/test.sh
+@@ -448,8 +448,6 @@ if [ $PARALLEL_ONLY -eq 0 ]; then
+   batch 3 tests/parallel/test_1183_contained_points_owned_parallel.py
+   # So is the line cut on a mesh wound clockwise throughout (#874).
+   batch 3 tests/parallel/test_0874_mirrored_mesh_cut_parallel.py
+-  # So is a swarm populated on some ranks only: every rank takes the same branch (#702).
+-  batch 3 tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py
+   # So is a ribbon beside a wall: placed gathered, refused seam-conforming, alike on every rank.
+   batch 3 tests/parallel/test_0904_place_ribbon_beside_the_wall_parallel.py
+   # So is the outcrop sliver warning: the same angle on every rank, printed once.
+diff --git a/src/underworld3/checkpoint/disk_snapshot.py b/src/underworld3/checkpoint/disk_snapshot.py
+index 1b278c21..4f6bdd3b 100644
+--- a/src/underworld3/checkpoint/disk_snapshot.py
++++ b/src/underworld3/checkpoint/disk_snapshot.py
+@@ -842,6 +842,11 @@ def _apply_swarm_sidecar(swarm, payload) -> None:
+         rank_field[...] = uw.mpi.rank
+         swarm.dm.restoreField("DMSwarm_rank")
+ 
++    # a rank that restored no particle into a fresh swarm is still never
++    # populated while the others are not: it becomes an empty rank, so the
++    # variable writes below (and their proxy updates) run alike
++    swarm._agree_never_populated()
++
+     # Invalidate canonical-data caches so subsequent var.data reads
+     # re-resolve to the rebuilt PETSc fields.
+     swarm._invalidate_canonical_data()
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index ca175b25..70100dfb 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -3662,7 +3662,7 @@ class Swarm(Stateful, uw_object):
+                 raise RuntimeError(
+                     f"Cannot flush deferred writes for swarm variable "
+                     f"'{name}': cached array has {arr.shape[0]} rows but the "
+-                    f"DMSwarm holds {self.dm.getLocalSize()} particles. The "
++                    f"DMSwarm holds {self.local_size} particles. The "
+                     "particle layout changed while migration was disabled."
+                 )
+             var.pack_raw_data_to_petsc(arr)
+@@ -4338,7 +4338,9 @@ class Swarm(Stateful, uw_object):
+                 self.original_value = self.swarm._migration_disabled
+                 self.swarm._migration_disabled = True
+                 if not self.disable:
+-                    self.initial_size = self.swarm.local_size
++                    # PETSc's own count (-1 while never populated): a first
++                    # add of no particles changes it, as any add does
++                    self.initial_size = self.swarm.dm.getLocalSize()
+                 return self
+ 
+             def __exit__(self, exc_type, exc_val, exc_tb):
+@@ -4353,8 +4355,11 @@ class Swarm(Stateful, uw_object):
+ 
+                 # Perform deferred migration if not disabled and not still blocked
+                 if not self.disable and not self.swarm._migration_disabled:
+-                    # Check if particle positions might have changed
+-                    if self.swarm.local_size == self.initial_size:
++                    # Check if particle positions might have changed. The
++                    # count is rank-local, the migration collective: migrate
++                    # only if no rank's count changed, on every rank alike
++                    unchanged = int(self.swarm.dm.getLocalSize() == self.initial_size)
++                    if uw.mpi.comm.allreduce(unchanged, op=uw.MPI.MIN):
+                         self.swarm.migrate()
+                         for var in self.swarm._vars.values():
+                             var._update()
+@@ -5448,6 +5453,11 @@ class Swarm(Stateful, uw_object):
+             rank_field[...] = uw.mpi.rank
+             self.dm.restoreField("DMSwarm_rank")
+ 
++        # a rank that restored no particle into a fresh swarm is still never
++        # populated while the others are not: it becomes an empty rank, so
++        # the variable writes below (and their proxy updates) run alike
++        self._agree_never_populated()
++
+         # Invalidate canonical-data caches — the underlying arrays
+         # have been reallocated by the addNPoints path.
+         self._invalidate_canonical_data()
+diff --git a/tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py b/tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py
+index 99ac6a69..a5166daf 100644
+--- a/tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py
++++ b/tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py
+@@ -6,6 +6,9 @@ only, the other ranks stay in it while rank 0 does not. ``migrate``,
+ ``_route_by_nearest_centroid`` and ``advection`` agree the state over the
+ ranks (``Swarm._agree_never_populated``), so none of them branches on it rank
+ by rank: a rank still unpopulated is sized 0 and takes part as an empty rank.
++The public routes to that state are covered too: an add inside
++``migration_control`` on rank 0 only, and a snapshot restore into a fresh
++swarm where a rank saved nothing.
+ 
+ Run: mpirun -n 2 python -m pytest --with-mpi tests/parallel/test_0118_swarm_populated_on_some_ranks_parallel.py
+ """
+@@ -62,6 +65,47 @@ def test_advection_with_only_rank_0_added_does_not_raise():
+     assert int(uw.mpi.comm.allreduce(swarm.local_size)) == 0
+ 
+ 
++def _rank_0_points(mesh):
++    # a few of rank 0's own cell centroids: owned there, so only rank 0 adds
++    # (computed on every rank, in case the computation is collective)
++    centroids = np.asarray(mesh._get_cell_radii()[1], dtype=float)[:, :2]
++    if uw.mpi.rank != 0:
++        return np.zeros((0, 2))
++    return centroids[:5]
++
++
++def test_migration_control_with_only_rank_0_adding_completes():
++    # every rank's count changes on the add (rank 0's to 5, the others' from
++    # -1 to 0), so no rank migrates at the exit; the decision is agreed
++    mesh, swarm, _s = _swarm()
++    with swarm.migration_control():
++        swarm.add_particles_with_coordinates(_rank_0_points(mesh))
++    assert int(uw.mpi.comm.allreduce(swarm.local_size)) == 5
++
++
++def test_restoring_an_empty_rank_into_a_fresh_swarm():
++    # the restore leaves a rank with nothing saved never populated while the
++    # others are populated; it is made an empty rank, so the writes of the
++    # proxied variable (its proxy update is collective) run on every rank
++    mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0),
++                                             cellSize=0.25)
++    src = uw.swarm.Swarm(mesh)
++    s0 = uw.swarm.SwarmVariable("s", src, 1, proxy_degree=1)
++    src.add_particles_with_coordinates(_rank_0_points(mesh))
++    s0.data[:, 0] = 3.0
++    payload = src.snapshot_payload()
++
++    dst = uw.swarm.Swarm(mesh)
++    s1 = uw.swarm.SwarmVariable("s", dst, 1, proxy_degree=1)
++    payload["name"] = dst._snapshot_stable_name()
++    dst.apply_snapshot_payload(payload)
++    assert not dst._never_populated
++    assert int(uw.mpi.comm.allreduce(dst.local_size)) == 5
++    assert np.all(s1.data[:, 0] == 3.0)
++    dst.migrate()
++    assert int(uw.mpi.comm.allreduce(dst.local_size)) == 5
++
++
+ def test_advecting_a_swarm_no_rank_populated_raises_on_every_rank():
+     mesh, swarm, _s = _swarm()
+     x, y = mesh.X
+diff --git a/tests/test_0118_swarm_migrate_with_no_particles.py b/tests/test_0118_swarm_migrate_with_no_particles.py
+index 1c802176..0d655657 100644
+--- a/tests/test_0118_swarm_migrate_with_no_particles.py
++++ b/tests/test_0118_swarm_migrate_with_no_particles.py
+@@ -31,6 +31,8 @@ def _never_populated():
+                                     {"delete_lost_points": False}],
+                          ids=["default", "delete", "keep"])
+ def test_migrating_a_never_populated_swarm_does_nothing(kwargs):
++    # migrate returns before it reads delete_lost_points; the three forms are
++    # kept so that a reordering of migrate cannot bring one of them back
+     swarm, s, _v = _never_populated()
+     swarm.migrate(**kwargs)
+     assert swarm.local_size == 0
+-- 
+2.39.5 (Apple Git-154)
+
