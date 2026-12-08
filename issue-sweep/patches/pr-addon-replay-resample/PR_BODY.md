@@ -60,6 +60,8 @@ rank before the replay's own error handling. 3-D sheets are unchanged.
   - a two-point trace, and a trace at two cells, are handed on unchanged.
 
 Serial on macOS, on this branch, 31 fault, conforming-surface, line-cut and fault-split files with
-the add-on and multigrid-transfer files: 506 passed. `scripts/check_test_coverage.py` passes.
+the add-on and multigrid-transfer files: 506 passed. Rebased onto `development` at df079a50, which
+holds the cut refusals this builds on (#1345): test_0913, test_0559, test_0897, test_1087, test_1120,
+test_1173 and test_1174 give 68 passed. `scripts/check_test_coverage.py` passes.
 
 Underworld development team with AI support from Claude Code
