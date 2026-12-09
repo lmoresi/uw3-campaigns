@@ -3193,3 +3193,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-09 (C1): #1375 MERGED (6c0e173d; docs: held-slice writes reach ghosts at the next solve/evaluate). 47 since the pause. Queue: #1378 (#1371 normals), #1380 (label sweep + gate) on green.- 2026-12-09: merged #1378 (#1371 normals, 78a8af1a). 48 since the pause. Queue: #1380 (label sweep + gate) on green.
 - 2026-12-09: merged #1380 (label sweep + internal-label gate, squash c91a9dff; commits carried labels). 49 since the pause. Development CI watch on c91a9dff. H3/H5 told to rebase.
 - 2026-12-09: development CI green on c91a9dff (all 6 shards + test).
+- 2026-12-09: merged #1381 (machine descriptions replace host names, squash 7d126163). 50 since the pause. Queue empty pending #1372 (H7 review) and H5 coords PR.
