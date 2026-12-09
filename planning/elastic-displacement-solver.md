@@ -13,7 +13,15 @@ A displacement-based solid-mechanics solver in underworld3. It needs:
   internal state variables;
 - then faults with prescribed slip and spontaneous slip under friction.
 
-Inertia (dynamic rupture) is a later, explicit decision, not assumed.
+Both regimes are in scope (Louis, 2026-12-09):
+- quasi-static first;
+- then dynamic rupture. This is not a seismic forward-modelling code, but energy propagation by seismic waves has to be captured (dynamic triggering, stress transfer). Design the quasi-static stage so that adding inertia is an extension, not a rewrite:
+  - displacement and velocity as fields from the start;
+  - a mass operator, which can be lumped for explicit stepping;
+  - a time integrator interface that can take a central-difference/Newmark step;
+  - a CFL limit from the P-wave speed;
+  - absorbing boundaries, so that radiated energy leaves the domain.
+  The energy budget (radiated against dissipated on the fault) is a diagnostic to build in.
 
 ## What already exists and must be reused, not duplicated
 
@@ -29,16 +37,17 @@ Inertia (dynamic rupture) is a later, explicit decision, not assumed.
   history (`_StressHistoryMixin`), and the yield / plasticity machinery (see the
   `plasticity-solvers` and `nonlinear-solver` skills). Aim for one constitutive
   library that serves both the velocity (Stokes / VE_Stokes) and displacement
-  formulations, not a parallel copy.
+  formulations, not a parallel copy, provided that can be done elegantly
+  without contorting the internals. If it can't, bring the trade-off to the hub
+  before forking the models.
 - **Faults.** These are split-node faults
   (`docs/developer/design/SPLIT_NODE_FAULT_METHOD_2026-08.md`,
   `FAULT_CONTACT_DEPLOYMENT_2026-08.md`, `utilities/fault_contact.py`): the mesh
   is duplicated across the fault, the pairs go to mean and jump in a rotated
   frame, there is no Lagrange multiplier, and rate-and-state with ageing
   already exists. In displacement form the jump is slip rather than slip rate.
-  This is the underworld alternative to PyLith's cohesive cells with Lagrange
-  multipliers, and it should be the starting point. Departing from it needs a
-  written reason.
+  Use it. PyLith's cohesive-cell / Lagrange-multiplier implementation is not to
+  be reproduced (Louis, 2026-12-09).
 - **History at quadrature points.** The swarm proxy
   `proxy_location="integration_points"` path was fixed this week (#1363 /
   #1369). Prefer it to inventing new storage.
@@ -47,8 +56,9 @@ Inertia (dynamic rupture) is a later, explicit decision, not assumed.
 
 ## Decisions to make early, and write down
 
-1. Quasi-static only, or a path to inertia (rupture dynamics versus the
-   earthquake cycle)? This drives the time integrator and the fault law.
+1. Settled: quasi-static first, then inertia for dynamic rupture with wave
+   propagation. Still open: the time integrator and how the fault law changes
+   between the two regimes.
 2. Scaling: an elastic scale (shear modulus, a reference length) alongside the
    viscous one. How it fits the units system's reference quantities.
 3. Small strain only, or with an incremental update for large deformation.
@@ -67,8 +77,10 @@ Every stage ships its benchmark and tests, written first.
 
 ## Working rules
 
-- PyLith is MIT-licensed. Follow its design and formulations freely, but don't
-  copy code without attribution.
+- Borrow NO code from PyLith (Louis, 2026-12-09). PyLith is a guide to what the
+  community expects to see (capabilities, benchmarks, outputs), not a coding
+  pattern. Both use DMPlex, and Knepley is a co-author of both; that is the
+  overlap.
 - Read `docs/developer/UW3_STYLE_CHARTER.md` and CLAUDE.md before writing code.
 - Use a worktree on a feature branch. Design notes go in
   `docs/developer/design/`.
