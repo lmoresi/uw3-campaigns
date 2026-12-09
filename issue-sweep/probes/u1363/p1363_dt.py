@@ -37,7 +37,9 @@ for boundary in ("Left", "Right", "Top", "Bottom"):
 X = mesh.X.coords
 T0 = exact.at(0.0)
 adv = sympy.lambdify((x, y), velocity[0] * sympy.diff(T0, x) + velocity[1] * sympy.diff(T0, y))
-exact_rate = float(np.abs(adv(X[:, 0], X[:, 1])).max())
+from mpi4py import MPI
+local_exact = float(np.abs(adv(X[:, 0], X[:, 1])).max()) if X.shape[0] else 0.0
+exact_rate = uw.mpi.comm.allreduce(local_exact, op=MPI.MAX)   # every rank's vertices
 
 rate = float(adv_diff._advective_rate())
 period = float(exact.period)
