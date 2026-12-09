@@ -3195,3 +3195,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-09: development CI green on c91a9dff (all 6 shards + test).
 - 2026-12-09: merged #1381 (machine descriptions replace host names, squash 7d126163). 50 since the pause. Queue empty pending #1372 (H7 review) and H5 coords PR.
 - 2026-12-09 (C1): elastic workstream status: brief complete with Louis's rulings (both regimes, quasi-static first, inertia-ready design; existing faults; one constitutive library if elegant; no PyLith code). NOT yet handed to a session; owner awaiting Louis (H4 vs fresh session).
+- 2026-12-09 (C1): elastic workstream HANDED OFF to a fresh session, 'Elastic displacement solver (quasi-static to dynamic rupture)', session_01HxWvn8JzVECtympedKBymo, on development. First deliverable: design note docs/developer/design/ELASTIC_DISPLACEMENT_SOLVER_2026-12.md, sent to the hub for Louis's review; no solver code before approval.
