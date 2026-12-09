@@ -3189,3 +3189,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-09 (C1): #1370 MERGED (db8e0c0f; #1362 SurfaceVariable proxy, labelled). 44 since the pause. Watching development CI on db8e0c0f (after #1350, #1367, #1366, #1369 and #1370 in sequence). Development CI on db8e0c0f GREEN.
 - 2026-12-09 (C1): #1373 MERGED (#1368 Surface.distance filled at agreed geometry changes; 2-D deform distance; labelled). 45 since the pause. Next: #1374 (reductions, squash), #1372 (119, awaiting H7, squash), #1371 PR from W1.
 - 2026-12-09 (C1): #1374 MERGED (squash d1c5fa6d; parallel reductions 161/163/164). 46 since the pause. This unblocks W1's label sweep and the CI gate (row 177).
+- 2026-12-09 (C1): the container restarted again; the CI watches for #1375 and #1378 were re-created. Missed W1's sweep message once (replied 'No response requested'); answered: machine names in their own branch after the sweep, hpc-cluster-setup.md kept as is, test_1086 to H1 (row 182).
