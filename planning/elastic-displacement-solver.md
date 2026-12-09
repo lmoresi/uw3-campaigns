@@ -27,8 +27,8 @@ Both regimes are in scope (Louis, 2026-12-09):
 
 - **Pointwise kernels.** PyLith 3+ and underworld3 both assemble through PETSc
   DS pointwise functions (f0/f1, g0-g3). Underworld generates those from sympy.
-  PyLith's kernels are the reference for the residuals and Jacobians; the
-  underworld route is a constitutive model expressed symbolically.
+  The residuals and Jacobians come from the underworld route (a constitutive
+  model expressed symbolically), not from PyLith's kernels.
 - **SNES_Vector** (`cython/petsc_generic_snes_solvers.pyx`) is the base. Build
   the new solver as a new class in `systems/`, not as edits to the generic SNES
   classes. CLAUDE.md: solver stability is paramount, and nothing in
@@ -70,8 +70,8 @@ Both regimes are in scope (Louis, 2026-12-09):
 PyLith's published benchmarks and analytic cases are the yardstick:
 - a 2-D strike-slip dislocation (Savage-Prescott, infinite-fault viscoelastic);
 - Okada-type static slip;
-- the SCEC/USGS spontaneous-rupture code-verification problems (TPV series), if
-  and when dynamics is in scope.
+- the SCEC/USGS spontaneous-rupture code-verification problems (TPV series)
+  for the dynamic stage. These are what the community will compare against.
 
 Every stage ships its benchmark and tests, written first.
 
