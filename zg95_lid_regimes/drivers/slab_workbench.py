@@ -268,6 +268,11 @@ params = uw.Params(
     uw_damage_birth=1.0e-3,     #   the birth threshold, as a fraction of the source's maximum
     uw_damage_eps=1.0e-3,       #   the damage below which a particle where no damage is made is removed
     uw_damage_kernel_km=0.0,    #   the transfer kernel's radius (0: one rung)
+    uw_damage_fill=1.0,         #   the transfer's floor, as a fraction of a full cloud's weight sum: a node reads the
+                                #   particles' own weighted mean wherever their weight sum reaches this, and fades below
+                                #   it. 1 (the old transfer) under-reads: particles are born only at base nodes, so the
+                                #   cloud reaches ~0.5-0.6 of "full" and the field read ~0.45-0.9 of the particles' damage
+                                #   (11 Dec, damage_transfer_fill.py); 0.25 reads the particles' mean in the band
     uw_damage_kappa=1.0e-6,     # the damage field's diffusivity, as a factor of the thermal one (model units; to 2026-12-07
                                 #   always 1e-6). Under SUPG with almost none, the transported damage band undershoots by
                                 #   5-7 % of its peak once the plates speed up (steps 35-60 of Q17yhMd/Ms, diagnostic
@@ -923,7 +928,7 @@ def _dmg_scales():
 
 def damage_to_base():
     """The base damage field from the particles: a Gaussian-weighted mean (sigma = kernel / 2, cut at the kernel)
-    divided by max(sum of weights, the sum a full cloud at the particles' spacing gives), so it fades where the
+    divided by max(sum of weights, uw_damage_fill x the sum a full cloud at the particles' spacing gives), so it fades where the
     particles thin out. The particles are few: every rank takes all of them (allgather). Collective."""
     from scipy.spatial import cKDTree
     sp, rk = _dmg_scales()
@@ -941,7 +946,7 @@ def damage_to_base():
             w = np.exp(-0.5 * pairs["v"] ** 2 / sig ** 2)
             wsum = np.bincount(pairs["i"], weights=w, minlength=len(nodes))
             wd = np.bincount(pairs["i"], weights=w * allp[pairs["j"], 2], minlength=len(nodes))
-            out_v = wd / np.maximum(wsum, w_full)
+            out_v = wd / np.maximum(wsum, float(params.uw_damage_fill) * w_full)
     gamma_b.array[:, 0, 0] = out_v
 
 
