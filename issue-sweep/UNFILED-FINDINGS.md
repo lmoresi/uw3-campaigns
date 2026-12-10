@@ -194,5 +194,8 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 188 | Three x = dt/tau = 2 cases of a 5-step divergence-free VE flow do not converge (identically on development and #1382). | W1, #1382 review | Not investigated; to H7 after 185-187. |
 | 189 | #1383 Low regression: coordinates that outlive their mesh (dead weakref), or a mask of the wrong length, are counted with ghosts at np>1 where development refused; variables have had the same since #1374. | H7, #1383 review (2026-12-10) | Low; to H5 as a follow-up (refuse when the mask is unavailable or mismatched). |
 | 190 | Nitsche free slip with a viscoelastic model gives the wrong velocity on development: relative error 0.29 (iso ETD-1), 0.38 (ETD-2), 0.80 (iso BDF-1), 1.36 (TI BDF-1) after one step vs rotated free slip; viscous control 4.4e-4. | W1, #1390 review (2026-12-10) | FILED #1391; owner W1 (diagnose, test first; stop before generic SNES changes). |
+| 191 | ThinSheet Nitsche uses the raw constitutive flux tau instead of the sheet's L(tau+tr(tau)P): 3.5% off even in the viscous case (wrong value). | W1, #1391 fix (2026-12-10) | Wrong value; owner W1 after #1391 lands (Refs #1391; TI residual cause unsettled, h^1.8 vs h^3). |
+| 192 | Nitsche traction omits the grad-div penalty and DEVSS terms, so the weak BC is inconsistent when either is on. Pre-existing; docs narrowed in the #1391 branch. | W1, #1391 fix (2026-12-10) | Medium; open: file as issue once #1391 merges. |
+| 193 | _weak_datum cache key includes id(bc), so it misses after every Nitsche refresh. Cost only. | W1, #1391 fix (2026-12-10) | Low; batch with 192. |
 
 Underworld development team with AI support from Claude Code
