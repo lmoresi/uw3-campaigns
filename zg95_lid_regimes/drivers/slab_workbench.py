@@ -919,11 +919,13 @@ def dmg_swarm_on(mesh, tag):
     sw = uw.swarm.Swarm(mesh)
     if DMG_MODE == 2:
         try:
+            # proxy_order 0, bounded Shepard weights: the linear-exact default overshot across the fault's step in
+            # damage (Q17yhMw2p: up to 2.4 x the neighbours' largest value, and a 0 beside particles carrying 9-34)
             var = uw.swarm.SwarmVariable(f"damage{tag}", sw, 1, proxy_location="nodes", proxy_degree=1,
-                                         proxy_empty=0.0, proxy_empty_radius=float(S))
+                                         proxy_empty=0.0, proxy_empty_radius=float(S), proxy_order=0)
         except TypeError as err:
-            raise RuntimeError("-uw_damage_swarm 2 needs underworld3 with SwarmVariable(proxy_empty=, proxy_empty_radius=) "
-                               f"(library patches f3af3198, ef86312c): {err}")
+            raise RuntimeError("-uw_damage_swarm 2 needs underworld3 with SwarmVariable(proxy_empty=, proxy_empty_radius=, "
+                               f"proxy_order=) (library patches f3af3198, ef86312c, f14b7e5f, 79eb92b9): {err}")
     else:
         var = uw.swarm.SwarmVariable(f"damage{tag}", sw, 1, proxy_location="cells", proxy_degree=1)
     return sw, var
