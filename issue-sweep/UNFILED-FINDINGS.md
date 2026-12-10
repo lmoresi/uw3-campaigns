@@ -201,5 +201,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 195 | ETD-2's first step has E* = 0, so it takes half the elastic increment; in the elastic limit the deficit is permanent (3.5 vs 4.0 after 4 steps at x = 1e-4, TI and isotropic). effective_order exists but ETD coefficients read self._order. | H7, rows 186/187 (2026-12-11) | Wrong value; H7 after #1392. |
 | 196 | test_1114_mg_coarse_gamg_parallel[rotated] fails its pressure iteration cap at np 3 (10 > 9) on a 96-thread workstation, also on base 7ef109ba (3/3); CI's np 2 does not see it. | H1, #1389 parallel review (2026-12-10) | Low (test cap); loosen or make per rank count. |
 | 197 | Symmetric Nitsche uses mu = K, not the VE tangent, in the symmetry term, so it is not adjoint-consistent for VE; and the Nitsche penalty is 1/x stiffer than the step in the elastic limit. Neither measurable in #1395's tests. | H7, #1395 review (2026-12-11) | Low; input to the #1391 penalty decision (with 192). |
+| 198 | Swarm.mesh setter re-registers and rebuilds proxies but never moves the DMSwarm's cell DM: location and migration silently keep using the old mesh. Confirmed on development (no setCellDM in src/). | K1 via C2, 2026-12-11 | FILED #1396 (related #867); owner H5 after proxy_empty publish and item-2 PR. |
 
 Underworld development team with AI support from Claude Code
