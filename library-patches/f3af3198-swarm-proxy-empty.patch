@@ -1,0 +1,99 @@
+From f3af3198e440b10f77a7a4085c6ff11e02b960f5 Mon Sep 17 00:00:00 2001
+From: Louis Moresi <louis.moresi@anu.edu.au>
+Date: Fri, 11 Dec 2026 06:55:52 +1100
+Subject: [PATCH] SwarmVariable proxy_empty: the value of a cell with no
+ particles
+
+A "cells" proxy keeps an empty cell's previous fit (and on the first fit
+gives it a linear fit to the nearest particles anywhere), and a rank
+holding no particles leaves its cells unchanged. That is right for a
+swarm that fills the mesh. A sparse swarm, seeded only where a field is
+non-zero (damage made along a fault), needs absence to mean the field's
+background value: proxy_empty=0.0 sets every particle-free cell, and
+every cell of a particle-free rank, to it. Cells with particles fit as
+before. CellPolynomialProjector.fit takes the same value as empty=.
+
+Checked on a 16x16 box with particles only in a diagonal band carrying
+a linear field, 4 ranks: the band's cells fit to 4e-9; every cell clear
+of the band reads 0, also after the band moves and leaves one rank with
+no particles. Without it the same cells read up to 3.97 (stale or
+patch-fitted values).
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/swarm.py                      | 28 +++++++++++++++++--
+ .../utilities/cell_polynomial_projection.py   |  9 ++++--
+ 2 files changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index d521e54e..03490fcb 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -338,2 +338,10 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         unavailable combination raises rather than being quietly ignored.
++    proxy_empty : float, optional
++        ``proxy_location="cells"`` only. The value of a cell that holds no
++        particles (and of every cell on a rank that holds none). By default an
++        empty cell keeps its previous fit, which is right for a swarm that fills
++        the mesh and is momentarily thin. A SPARSE swarm, seeded only where a
++        field is non-zero (damage made along a fault, say), states the value
++        that absence means: ``proxy_empty=0.0``. A cell with particles but too
++        few for its own fit still takes the patch fit to its nearest particles.
+     varsymbol : str, optional
+@@ -384,2 +392,3 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         proxy_sampling="reconstruct",
++        proxy_empty=None,
+         _register=True,
+@@ -576,2 +585,8 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         self._proxy_sampling = _validate_proxy_sampling(proxy_location, proxy_sampling)
++        if proxy_empty is not None and proxy_location != "cells":
++            raise ValueError(
++                "proxy_empty is only available for proxy_location='cells' "
++                f"(not {proxy_location!r}): it is the value of a cell that holds no particles"
++            )
++        self._proxy_empty = proxy_empty
+         self._create_proxy_variable()
+@@ -1509,4 +1524,10 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         current_values = np.array(meshVar.data[...], copy=True)
+-
+-        if self.swarm.local_size <= 1:
++        empty = getattr(self, "_proxy_empty", None)
++
++        if empty is not None and self.swarm.local_size <= 0:
++            # A sparse swarm (particles only where the field is defined): a rank
++            # holding none has no information, and every cell it holds takes the
++            # stated value rather than keeping a stale fit.
++            Values = np.full_like(current_values, float(empty))
++        elif self.swarm.local_size <= 1 and empty is None:
+             if self.swarm._population_generation > 0:
+@@ -1533,3 +1554,4 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+             Values = projector.fit(
+-                self.swarm._particle_coordinates.data, raw_data, old=current_values
++                self.swarm._particle_coordinates.data, raw_data, old=current_values,
++                empty=empty,
+             )
+diff --git a/src/underworld3/utilities/cell_polynomial_projection.py b/src/underworld3/utilities/cell_polynomial_projection.py
+index 7e272fd2..ed345f2e 100644
+--- a/src/underworld3/utilities/cell_polynomial_projection.py
++++ b/src/underworld3/utilities/cell_polynomial_projection.py
+@@ -120,3 +120,3 @@ class CellPolynomialProjector:
+ 
+-    def fit(self, coords, values, nmin=None, patch_nnn=None, old=None, cond_max=1.0e6):
++    def fit(self, coords, values, nmin=None, patch_nnn=None, old=None, cond_max=1.0e6, empty=None):
+         """Fit every cell; returns nodal values shaped like ``meshVar.data``.
+@@ -133,2 +133,4 @@ class CellPolynomialProjector:
+             or without ``old``, it takes the linear patch fit).
++        empty : the value of a cell with no particles (overrides ``old``): for a
++            sparse swarm, where no particles means the field's background value.
+         cond_max : a cell whose Gram matrix has a condition number above this
+@@ -172,3 +174,6 @@ class CellPolynomialProjector:
+         held = np.zeros(self.ncells, dtype=bool)
+-        if old is not None and getattr(self, "_has_fit", False):
++        if empty is not None:
++            held = npc == 0
++            U[held] = float(empty)
++        elif old is not None and getattr(self, "_has_fit", False):
+             held = npc == 0
+-- 
+2.43.7
+
