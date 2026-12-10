@@ -1,0 +1,61 @@
+From 79eb92b9cdda6965f063385fc3508dcee99fcc6e Mon Sep 17 00:00:00 2001
+From: Louis Moresi <louis.moresi@anu.edu.au>
+Date: Fri, 11 Dec 2026 10:53:30 +1100
+Subject: [PATCH] SwarmVariable proxy_order: bounded nodal reconstruction for
+ history fields
+
+The nodal proxy's reconstruction is linear-exact (order 1); its affine
+tail extrapolates past the neighbouring values where a field steps
+sharply (damage jumps about ten times across a fault). The k-d tree's
+monotone option limits only the non-affine part, so it does not bound
+that. proxy_order=0 refreshes the proxy with bounded Shepard weights,
+as Swarm.repopulate already does for new particles: every node stays
+within its neighbours' range. Default 1, unchanged.
+
+Checked on the 16x16 box, particles in a diagonal band carrying 10 on
+one side of its centre line and 1 on the other, sparse nodal proxy
+(proxy_empty 0, radius 0.08), 4 ranks: order 1 ranges -0.73..12.27 with
+12 nodes outside [1, 10]; order 0 ranges 1..10 with none.
+
+In a slab model (12 steps, the damage swarm on a faulted mesh), order 1
+gave nodes up to 2.4 x the neighbouring particles' largest value on the
+low side of the fault, and a node reading 0 beside particles carrying
+9-34 on the high side.
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/swarm.py | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index 378dceb0..f1bd25d0 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -350,2 +350,9 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         few for its own fit still takes the patch fit to its nearest particles.
++    proxy_order : {0, 1}, default=1
++        ``proxy_location="nodes"``: the reconstruction's order. ``1`` (the
++        default) reproduces linear fields exactly, and its affine tail can
++        extrapolate past the neighbouring values where the field steps
++        sharply. ``0``, bounded Shepard weights, keeps every node within its
++        neighbours' range: what a history field (damage, accumulated strain)
++        wants, as ``Swarm.repopulate`` uses for new particles.
+     proxy_empty_radius : float, optional
+@@ -405,2 +412,3 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         proxy_empty_radius=None,
++        proxy_order=1,
+         _register=True,
+@@ -611,2 +619,5 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         self._proxy_empty_radius = proxy_empty_radius
++        if proxy_order not in (0, 1):
++            raise ValueError(f"proxy_order must be 0 or 1, not {proxy_order!r}")
++        self._proxy_order = proxy_order
+         self._create_proxy_variable()
+@@ -1517,3 +1528,3 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+             else:
+-                self._rbf_to_meshVar(self._meshVar)
++                self._rbf_to_meshVar(self._meshVar, order=getattr(self, "_proxy_order", 1))
+             self._proxy_stale = False  # Mark as fresh
+-- 
+2.43.7
+
