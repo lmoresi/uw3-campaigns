@@ -1,0 +1,58 @@
+From 8a7fb200f0084ac0731dbefe9cf40328a563f0d4 Mon Sep 17 00:00:00 2001
+From: Louis Moresi <louis.moresi@anu.edu.au>
+Date: Fri, 11 Dec 2026 12:15:26 +1100
+Subject: [PATCH] proxy_sampling="project": P1 only; proxy_empty is a default
+ value
+
+Review points on 63401310 (C2 hub, 11 Dec) and Louis ("Empty should
+read as a default value which does not need to be zero"):
+- the lumped projection's ratio sum(N d) / sum(N) is a bounded weighted
+  mean only while the basis weights are non-negative, i.e. P1; a
+  higher-degree or discontinuous proxy is now refused;
+- the docstring states that the proxy carries no constrained dofs (the
+  assembly through the global vector would drop them; a proxy variable
+  has no boundary conditions);
+- proxy_empty is documented as the default value where there are no
+  particles: any value, zero being right for an absent damage.
+The particle location the projection calls inside its particle guard,
+Mesh._robust_owning_cells, is rank-local by design (its own comment: "nothing
+here may be collective"), as are the helpers it builds on.
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/swarm.py | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index 8a205a62..97184c1e 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -328,3 +328,6 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+           split along a fault, a particle reaches only its own cell's nodes,
+-          so each side keeps its own value at the split.
++          so each side keeps its own value at the split. Continuous P1 only
++          (the weights must be non-negative), and the proxy carries no
++          constrained dofs (a proxy variable has no boundary conditions; the
++          assembly through the global vector would drop them).
+         - ``"share"``: the mean over the particles this point speaks for —
+@@ -348,4 +351,6 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+     proxy_empty : float, optional
+-        ``proxy_location="cells"`` or ``"nodes"``. For cells: the value of a
+-        cell that holds no particles (and of every cell on a rank that holds
++        ``proxy_location="cells"`` or ``"nodes"``: the default value the
++        proxy takes where there are no particles (any value: zero for a
++        damage that is absent there, a background value otherwise). For
++        cells: the value of a cell that holds no particles (and of every cell on a rank that holds
+         none). For nodes (with ``proxy_empty_radius``): the value of a node
+@@ -639,2 +644,8 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+             raise ValueError("proxy_min_weight goes with proxy_sampling='project'")
++        if proxy_sampling == "project" and (proxy_degree != 1 or not proxy_continuous):
++            # the ratio sum(N d) / sum(N) is a bounded weighted mean only while every basis weight is non-negative:
++            # P1. Higher-degree bases go negative inside the cell, sum(N) can vanish or change sign, and the ratio is
++            # unbounded
++            raise ValueError("proxy_sampling='project' needs a continuous P1 proxy (proxy_degree=1, "
++                             "proxy_continuous=True): its weights must be non-negative")
+         self._proxy_min_weight = 0.0 if proxy_min_weight is None else float(proxy_min_weight)
+-- 
+2.43.7
+
