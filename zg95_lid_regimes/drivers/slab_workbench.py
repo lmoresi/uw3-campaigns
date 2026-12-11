@@ -269,14 +269,16 @@ params = uw.Params(
                                 #   everything from the library but respect the mesh information we have"): the same sparse
                                 #   swarm, living on the faulted mesh (a new swarm on each build, the particles carried over),
                                 #   moved by the library's Swarm.advection, born at the cells' integration points, and read
-                                #   by the rheology through the library's nodal proxy (continuous P1, proxy_empty 0 beyond
-                                #   one rung of any particle: no particles, no damage), on the solver's mesh, so nothing is
-                                #   interpolated twice; the base field is only the picture (checkpoints, renders). Needs
-                                #   underworld3 with SwarmVariable(proxy_empty=, proxy_empty_radius=)
+                                #   by the rheology through the library's nodal proxy as the lumped projection (continuous
+                                #   P1: each node the weighted mean of the particles in its cells; no particles, no damage),
+                                #   on the solver's mesh, so nothing is interpolated twice; the base field is only the
+                                #   picture (checkpoints, renders). Needs underworld3 with proxy_sampling="project"
     uw_damage_spacing_km=0.0,   #   the particles' spacing (0: 0.4 rung)
     uw_damage_birth=1.0e-3,     #   the birth threshold, as a fraction of the source's maximum
     uw_damage_eps=1.0e-3,       #   the damage below which a particle where no damage is made is removed
     uw_damage_kernel_km=0.0,    #   the transfer kernel's radius (0: one rung)
+    uw_damage_min_weight=0.1,   #   mode 2: a node whose particles' summed P1 basis weight is at or below this has no
+                                #   damage (a lone particle in the far part of a cell does not set a node by itself)
     uw_damage_fill=1.0,         #   the transfer's floor, as a fraction of a full cloud's weight sum: a node reads the
                                 #   particles' own weighted mean wherever their weight sum reaches this, and fades below
                                 #   it. 1 (the old transfer) under-reads: particles are born only at base nodes, so the
@@ -919,13 +921,16 @@ def dmg_swarm_on(mesh, tag):
     sw = uw.swarm.Swarm(mesh)
     if DMG_MODE == 2:
         try:
-            # proxy_order 0, bounded Shepard weights: the linear-exact default overshot across the fault's step in
-            # damage (Q17yhMw2p: up to 2.4 x the neighbours' largest value, and a 0 beside particles carrying 9-34)
+            # the lumped projection (Louis, 11 Dec: "I think I am just describing the proxy variable projection"):
+            # each node the weighted mean of the particles in the cells around it, assembled through the mesh;
+            # bounded, partition-independent, each side its own at the split. (The nodal reconstruction, linear
+            # or bounded, needed a radius and shadow particles; at order 1 it overshot across the fault's step)
             var = uw.swarm.SwarmVariable(f"damage{tag}", sw, 1, proxy_location="nodes", proxy_degree=1,
-                                         proxy_empty=0.0, proxy_empty_radius=float(S), proxy_order=0)
+                                         proxy_sampling="project", proxy_empty=0.0,
+                                         proxy_min_weight=float(params.uw_damage_min_weight))
         except TypeError as err:
-            raise RuntimeError("-uw_damage_swarm 2 needs underworld3 with SwarmVariable(proxy_empty=, proxy_empty_radius=, "
-                               f"proxy_order=) (library patches f3af3198, ef86312c, f14b7e5f, 79eb92b9): {err}")
+            raise RuntimeError("-uw_damage_swarm 2 needs underworld3 with SwarmVariable(proxy_sampling='project', "
+                               f"proxy_min_weight=) (#1397 + library patch 63401310): {err}")
     else:
         var = uw.swarm.SwarmVariable(f"damage{tag}", sw, 1, proxy_location="cells", proxy_degree=1)
     return sw, var
@@ -2747,8 +2752,11 @@ def write_solver_diagnostics(faulted, step):
     (Louis, 2026-11-18: "add plastic strain rate to the solver-mesh checkpoint"): the base mesh's copies are one
     17 km cell across near the surface, as wide as a 17 km yield zone. Read by the analysis scripts only; a restart
     does not need them. Returns the file names."""
-    return {name: write_solver_var(faulted, var, name, step)
-            for name, var in (("edot_plastic", faulted.edot_p), ("yield_ratio", faulted.yield_ratio))}
+    pairs = [("edot_plastic", faulted.edot_p), ("yield_ratio", faulted.yield_ratio)]
+    if DMG_MODE == 2:      # the damage the rheology reads, each side its own (the hub, 11 Dec: measure it here)
+        faulted.dmg_var._update_proxy_if_stale()
+        pairs.append(("damage", faulted.dmg_var._meshVar))
+    return {name: write_solver_var(faulted, var, name, step) for name, var in pairs}
 
 
 def read_solver_fields(faulted, files):
