@@ -3797,13 +3797,14 @@ for k in range(k0, k0 + params.uw_steps):
     dt_crossing = adv.dt_adv
     dt = min(dt_accuracy, params.uw_courant * dt_crossing, model.dt_max)
     adv.solve(timestep=dt)
+    # the largest resident set over the ranks, MB, every step and mode (the hub, 11 Dec: it creeps ~5 MB a step in
+    # damage modes 1 and 2 alike; does it without damage particles?)
+    with open("/proc/self/statm") as _f:
+        _rss = int(_f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2 ** 20
+    _rss = uw.mpi.comm.allreduce(_rss, op=__import__("mpi4py").MPI.MAX)
+    uw.pprint(f"RSS step {step}: max over ranks {_rss:.0f} MB")
     if DMG_SWARM:
         _dn, _db, _dg = damage_swarm_step(faulted, dt)
-        # the largest resident set over the ranks, MB (the hub, 11 Dec: mode 2 makes a swarm per faulted mesh; are the
-        # old ones freed?)
-        with open("/proc/self/statm") as _f:
-            _rss = int(_f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2 ** 20
-        _rss = uw.mpi.comm.allreduce(_rss, op=__import__("mpi4py").MPI.MAX)
         uw.pprint(f"DAMAGE SWARM step {step}: {_dn} particles, {_db} born, {_dg} removed; transfer "
                   f"{DMG_LOG.get('t_transfer', 0):.2f} s; max heal x dt {DMG_LOG.get('heal_dt_max', 0):.3g}; base damage "
                   f"{gamma_b.min():.4g}..{gamma_b.max():.4g}; particle damage max "
