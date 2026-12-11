@@ -1,0 +1,171 @@
+From 63401310ba9d518d49545580c1a049802b7d5c7a Mon Sep 17 00:00:00 2001
+From: Louis Moresi <louis.moresi@anu.edu.au>
+Date: Fri, 11 Dec 2026 12:09:34 +1100
+Subject: [PATCH] SwarmVariable proxy_sampling="project": the lumped projection
+ nodal proxy
+
+Louis, 11 Dec: "Why do we need to exchange particles when we can compute
+the nodal values and they automatically contribute"; "I think I am just
+describing the proxy variable projection". A follow-up to #1397.
+
+proxy_sampling="project" (proxy_location="nodes") builds the proxy as the
+lumped projection: each rank adds every particle's value times its
+cell's basis functions, and the basis functions alone, into two nodal
+fields (setVecClosure, ADD), the mesh's local-to-global ADD sums them
+across ranks, and each node is the ratio. That is a weighted mean of the
+particles in the cells around the node: bounded by their values, exact
+for a constant, independent of the partition up to round-off, and with
+no particle exchange, neighbour search or radius. A node whose summed
+weight is at or below proxy_min_weight (default 0) takes proxy_empty, or
+keeps its value. On a mesh split along a fault a particle reaches only
+its own cell's nodes, so each side keeps its own value at the split.
+
+Checked on the 16x16 box, particles only in a diagonal band, proxy_empty
+0: a constant 3 is exact at every supported node (9e-16); a step of
+10 | 1 stays within [1, 10]; sin(6x) cos(5y) on 4 ranks equals 1 rank to
+1e-16 at every node. Against the shadow-particle reconstruction
+(f14b7e5f, order 1) on that field: median difference 0.024, max 0.24,
+over a support of 114 nodes against 132 (the projection reaches the
+particles' cells, the reconstruction a radius).
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/swarm.py | 101 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 94 insertions(+), 7 deletions(-)
+
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index f1bd25d0..8a205a62 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -159,3 +159,3 @@ from underworld3.utilities.dimensionality_mixin import DimensionalityMixin
+ _PROXY_SAMPLING_BY_LOCATION = {
+-    "nodes": ("reconstruct",),
++    "nodes": ("reconstruct", "project"),
+     "integration_points": ("reconstruct", "share"),
+@@ -212,5 +212,5 @@ def _validate_proxy_sampling(proxy_location, proxy_sampling):
+         return proxy_sampling
+-    if proxy_sampling not in ("reconstruct", "nearest", "share"):
++    if proxy_sampling not in ("reconstruct", "nearest", "share", "project"):
+         raise ValueError(
+-            "proxy_sampling must be 'reconstruct', 'nearest' or 'share', "
++            "proxy_sampling must be 'reconstruct', 'project', 'nearest' or 'share', "
+             f"not {proxy_sampling!r}"
+@@ -320,2 +320,11 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+           particles, exact for linear fields. What a smooth field wants.
++        - ``"project"``: ``proxy_location="nodes"`` only. The lumped
++          projection: every particle adds its value times its cell's basis
++          functions, and its basis functions alone, into two nodal fields;
++          the mesh's own assembly sums them across ranks (no particle
++          exchange, no neighbour search); each node is the ratio, a weighted
++          mean of the particles in the cells around it, bounded by their
++          values and independent of the partition up to round-off. On a mesh
++          split along a fault, a particle reaches only its own cell's nodes,
++          so each side keeps its own value at the split.
+         - ``"share"``: the mean over the particles this point speaks for —
+@@ -350,2 +359,9 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         few for its own fit still takes the patch fit to its nearest particles.
++    proxy_min_weight : float, optional
++        ``proxy_sampling="project"`` only: a node whose summed basis weight
++        (the particles' P1 basis values there, over every cell touching it) is
++        at or below this counts as having no particles and takes
++        ``proxy_empty`` (or keeps its value if none is given). Default 0: any
++        particle in a touching cell counts. A small floor keeps a lone particle
++        in the far corner of a cell from setting a node by itself.
+     proxy_order : {0, 1}, default=1
+@@ -413,2 +429,3 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+         proxy_order=1,
++        proxy_min_weight=None,
+         _register=True,
+@@ -610,3 +627,4 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+             )
+-        if proxy_empty is not None and proxy_location == "nodes" and proxy_empty_radius is None:
++        if (proxy_empty is not None and proxy_location == "nodes" and proxy_empty_radius is None
++                and proxy_sampling != "project"):
+             raise ValueError(
+@@ -615,4 +633,9 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+             )
+-        if proxy_empty_radius is not None and (proxy_empty is None or proxy_location != "nodes"):
+-            raise ValueError("proxy_empty_radius goes with proxy_empty and proxy_location='nodes'")
++        if proxy_empty_radius is not None and (proxy_empty is None or proxy_location != "nodes"
++                                               or proxy_sampling == "project"):
++            raise ValueError("proxy_empty_radius goes with proxy_empty and proxy_location='nodes' "
++                             "(reconstruct); a projection's support is the particles' cells")
++        if proxy_min_weight is not None and proxy_sampling != "project":
++            raise ValueError("proxy_min_weight goes with proxy_sampling='project'")
++        self._proxy_min_weight = 0.0 if proxy_min_weight is None else float(proxy_min_weight)
+         self._proxy_empty = proxy_empty
+@@ -1647,2 +1670,64 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+ 
++    def _project_to_nodes(self, meshVar, current_values):
++        """The lumped projection onto a continuous nodal proxy
++        (``proxy_sampling="project"``): sum(N d) / sum(N) at every node, the
++        sums assembled from each rank's own particles through the mesh's
++        local-to-global ADD. Collective (the assembly)."""
++        from petsc4py import PETSc
++        from underworld3.cython.petsc_quadrature_fe import cell_affine_maps, tabulate
++
++        mesh = meshVar.mesh
++        nc = meshVar.num_components
++        X = np.asarray(self.swarm._particle_coordinates.data, dtype=np.float64).reshape(-1, mesh.cdim)
++        iset, subdm = mesh.dm.createSubDM(meshVar.field_id)
++        section = subdm.getLocalSection()
++        lnum, lw = subdm.createLocalVec(), subdm.createLocalVec()
++        lnum.zeroEntries()
++        lw.zeroEntries()
++        if X.shape[0]:
++            D = np.asarray(self.unpack_raw_data_from_petsc(squeeze=False), dtype=np.float64).reshape(
++                X.shape[0], -1
++            )
++            cells = np.asarray(mesh._robust_owning_cells(X), dtype=np.int64)
++            ok = cells >= 0
++            if ok.any():
++                c = cells[ok]
++                v0, invJ, _ = cell_affine_maps(mesh.dm)
++                xi = np.einsum("cij,cj->ci", invJ[c], X[ok] - v0[c]) - 1.0
++                fe = mesh.dm.getField(meshVar.field_id)[0]
++                B = tabulate(fe, xi)[:, 0::nc, 0]                    # (Np, Nb) scalar basis
++                ucells, inv = np.unique(c, return_inverse=True)
++                Nb = B.shape[1]
++                A = np.zeros((ucells.shape[0], Nb, nc))
++                W = np.zeros((ucells.shape[0], Nb))
++                np.add.at(A, inv, B[:, :, None] * D[ok][:, None, :])
++                np.add.at(W, inv, B)
++                # the closure assembly is a DMPlex call: the field's sub-DM shares the mesh's topology, so
++                # the mesh's plex places the sub-DM's section and vectors
++                for k, cell in enumerate(ucells):
++                    mesh.dm.setVecClosure(section, lnum, int(cell), A[k].ravel(), addv=PETSc.InsertMode.ADD_VALUES)
++                    mesh.dm.setVecClosure(section, lw, int(cell), np.repeat(W[k], nc),
++                                        addv=PETSc.InsertMode.ADD_VALUES)
++        gnum, gw = subdm.createGlobalVec(), subdm.createGlobalVec()
++        gnum.zeroEntries()
++        gw.zeroEntries()
++        subdm.localToGlobal(lnum, gnum, addv=PETSc.InsertMode.ADD_VALUES)
++        subdm.localToGlobal(lw, gw, addv=PETSc.InsertMode.ADD_VALUES)
++        subdm.globalToLocal(gnum, lnum, addv=PETSc.InsertMode.INSERT_VALUES)
++        subdm.globalToLocal(gw, lw, addv=PETSc.InsertMode.INSERT_VALUES)
++        num = np.array(lnum.array).reshape(-1, nc)
++        w = np.array(lw.array).reshape(-1, nc)
++        for v in (lnum, lw, gnum, gw):
++            v.destroy()
++        iset.destroy()
++        subdm.destroy()
++        empty = getattr(self, "_proxy_empty", None)
++        held = w <= self._proxy_min_weight
++        Values = np.where(held, 0.0, num / np.where(held, 1.0, w))
++        if empty is not None:
++            Values[held] = float(empty)
++        else:
++            Values[held] = np.asarray(current_values).reshape(Values.shape)[held]
++        return Values.reshape(np.asarray(current_values).shape)
++
+     def _shadow_particles(self, coords, halo):
+@@ -1725,3 +1810,5 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+ 
+-        if empty is not None:
++        if getattr(self, "_proxy_sampling", "reconstruct") == "project":
++            Values = self._project_to_nodes(meshVar, current_values)
++        elif empty is not None:
+             # A sparse swarm: every node reconstructs from this rank's particles
+-- 
+2.43.7
+
