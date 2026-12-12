@@ -220,5 +220,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 214 | Poisson f or Projection function reading an orphaned stale swarm proxy solves on the stale projection (outside #1400 scope, same at 8b598a50) | | H1 parallel review of #1400; Low; unowned. |
 | 215 | uw.expression named "t" returns mesh.t and silently overwrites the model time | | Filed #1407 (H6 finding). Owner H6, test first. |
 | 216 | evaluate of a named matrix-valued expression drops units (silent unit loss) | | Filed #1408 (H5 finding in #1406 review). Owner H3, after #1406. |
+| 217 | custom_mg._build_multifield scatter runs outside agreed_build: an exception inside it on one rank would not be agreed (possible hang). Ordinary input rank-safe (np 1-4 identical, ranks owning no coarse coupled dofs) | | H6 Low 4 / H1 probe 2026-12-12; Low; robustness follow-up after the shear-band merge. |
 
 Underworld development team with AI support from Claude Code
