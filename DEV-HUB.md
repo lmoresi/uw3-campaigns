@@ -3311,3 +3311,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-12 C1: H1 custom-MG multifield probe (H6 Low 4): np 1-4 identical (47 its, same digits as native), no hang, ranks with no coarse coupled dofs at np 3/4. Not a blocker; row 217 (unagreed exception robustness). Shear-band gate now waits only on K2 refinement 5.
 - 2026-12-12 C1: #1406 update-branch (H3 confirmed no unpushed) -> 5d1841d3, CI watch started.
 - 2026-12-12 C1: Louis (via K1/C2) asked if the UWTN includes the Cosserat work: yes, H4 outline section 6 + rerun (Cosserat refs 1-5, l=1/0.5, matched pair ref 4). Asked H4 to add the three-way comparison (Cosserat / micromorphic / workbench one-way Helmholtz) and quote all W with the same estimator.
+- 2026-12-12 C1: MERGED #1406 (squash 88a4c4db, body squash message; fresh CI after update-branch); #1405 fixed-in-development. H3 may now merge development into the #1408 branch.
