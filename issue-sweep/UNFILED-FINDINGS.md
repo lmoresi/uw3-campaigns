@@ -216,5 +216,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 210 | _compute_flux_linearity reads self.p, which builds a ThinSheet diagnostic pressure on any sheet solve reaching the cold-start probe: extra projection solve and an extra solve event | | Development; unmeasured. W1 to time if cheap; not fixed in the merge. Measured: 0.033 s projection vs 1.35 s solve (~2.4%, serial, 9858 dofs). Low. |
 | 211 | Pressure-dependent yield stress (0.2+0.3p) on a rotated free-slip annulus differs across np by ~1e-6: the yield reads a pressure fixed only up to a constant. Identical on development (pre-existing). Note: gmsh-meshed coulomb case differs ~1e-6 between platforms (mesh generation), not a defect | | Found by H1 in the shear-band parallel review 2026-12-12; Low; unowned. |
 | 212 | Explicit picard=N now means exactly N under consistent_jacobian=True (shear-band merge, by design); converged on all tested cases but not stress-tested on a strongly nonlinear case | | From H6 adversarial review 2026-12-12; Low; unowned. |
+| 213 | constitutive_models.py ~line 2393: non-raw docstring containing "\psi" gives a SyntaxWarning on import (development 3e864c0c too) | | Found by H1 2026-12-12; trivial; fold into the next PR touching constitutive_models.py. |
 
 Underworld development team with AI support from Claude Code
