@@ -3309,3 +3309,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-12 C1: shear-band gate .pyx summary from W1 saved at shear-band-gate/PYX-SUMMARY.md; gate to Louis after H1 np 3/4 scatter probe and K2 refinement 5.
 - 2026-12-12 C1: #1406 parallel READY (H1, np 2/3); both reviews READY. Asked H3 about unpushed commits before update-branch (base predates #1400).
 - 2026-12-12 C1: H1 custom-MG multifield probe (H6 Low 4): np 1-4 identical (47 its, same digits as native), no hang, ranks with no coarse coupled dofs at np 3/4. Not a blocker; row 217 (unagreed exception robustness). Shear-band gate now waits only on K2 refinement 5.
+- 2026-12-12 C1: #1406 update-branch (H3 confirmed no unpushed) -> 5d1841d3, CI watch started.

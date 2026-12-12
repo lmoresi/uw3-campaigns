@@ -16,4 +16,5 @@ _newton_alpha_for_adjoint sets alpha = 1 whenever the blend is compiled (develop
 
 ## Reviews
 Adversarial serial review: READY, five Lows, none High/Medium; 1, 2, 5 fixed. Parallel review: READY; branch counts equal pre-merge branch at np 2/4; development paths identical across np; moving level set correct; coupled-flux tangent gap now tested (passes np 1/2, fails two mutants).
-Open: coarse-level scatter with a rank holding no coupled-field dofs (np 3/4); notch refinement 5 (refinements 1-4 equal REPORT.md).
+Coarse-level scatter: probe with ranks owning no coupled-field dofs on a coarse level found no fault (np 1-4 identical, 47 its, same digits as native; nothing hung). Robustness follow-up recorded, not fixed: an exception inside that scatter is not agreed across ranks.
+Open: notch refinement 5 (refinements 1-4 equal REPORT.md).
