@@ -1,0 +1,86 @@
+From 7b77b7e9fc82f8db6b0ac3e008bed1ec9f67a6d6 Mon Sep 17 00:00:00 2001
+From: Louis Moresi <louis.moresi@anu.edu.au>
+Date: Sun, 13 Dec 2026 02:19:47 +1100
+Subject: [PATCH] Sparse nodal proxy: fit each node only from particles within
+ its radius
+
+#1397's sparse nodal reconstruction (proxy_empty with proxy_empty_radius)
+fitted each node from its nearest particles wherever they were, then
+blanked nodes with no particle within the radius. A node whose stencil
+reached past the radius therefore mixed in particles from outside it,
+and which ones depended on the partition: in serial the nearest far
+particles, on a rank whose shadow halo (twice the radius) did not hold
+them, none.
+
+Each node now reads only particles within the radius. A node whose whole
+stencil lies within the radius takes the fit, as before; one with fewer
+particles within the radius than the stencil takes their bounded
+inverse-distance mean (the order-0 weights, a particle on the node giving
+its own value); one with none takes proxy_empty. The shadow halo holds
+every particle within the radius of a rank's nodes, so the result is
+independent of the partition by construction.
+
+Checked on the 16x16 box (proxy_empty 0, radius 0.08), orders 1 and 0, at
+1, 2 and 4 ranks:
+- a lone particle carrying 7, five particles carrying 1 far beyond its
+  halo: the 7 nodes within the lone particle's radius read 7 exactly at
+  every rank count (before: 4.4e-1 off at order 1, 1.6 at order 0, in
+  serial), and nodes far from every particle read 0;
+- sin(6x) cos(5y) and a 10 | 1 step in a diagonal band: every node value
+  equal across 1, 2 and 4 ranks (max difference 2e-16), the step's range
+  unchanged at both orders.
+
+Underworld development team with AI support from Claude Code
+---
+ src/underworld3/swarm.py | 34 +++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
+diff --git a/src/underworld3/swarm.py b/src/underworld3/swarm.py
+index f1bd25d0..10382107 100644
+--- a/src/underworld3/swarm.py
++++ b/src/underworld3/swarm.py
+@@ -1731,2 +1731,8 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+             # radius takes the stated value. Collective (the shadow exchange).
++            # Every node is fitted only from particles within the radius, so the result
++            # cannot depend on which rank's particles happen to be nearest (the shadow
++            # halo, twice the radius, holds every particle within the radius of a node):
++            # a node whose whole stencil lies within the radius takes the fit; one with
++            # fewer particles within the radius than the stencil takes their bounded
++            # (inverse-distance, order-0) mean; one with none takes the stated value.
+             X, D = self._shadow_particles(np.asarray(new_coords), 2.0 * float(radius))
+@@ -1734,11 +1740,25 @@ class SwarmVariable(DimensionalityMixin, MathematicalMixin, Stateful, uw_object)
+             if X.shape[0] > 0:
++                coords = np.ascontiguousarray(new_coords)
++                r = float(radius)
+                 resolved_nnn, resolved_order = self._resolve_stencil(nnn, order, X.shape[0])
+                 kdt = uw.kdtree.KDTree(np.ascontiguousarray(X))
+-                fitted = np.asarray(kdt.rbf_interpolator_local(
+-                    np.ascontiguousarray(new_coords), np.ascontiguousarray(D), resolved_nnn,
+-                    order=resolved_order, monotone=monotone,
+-                )).reshape(Values.shape)
+-                dist, _ = kdt.query(np.ascontiguousarray(new_coords), k=1, sqr_dists=False)
+-                near = np.asarray(dist).reshape(-1) <= float(radius)
+-                Values[near] = fitted[near]
++                dist, idx = kdt.query(coords, k=resolved_nnn, sqr_dists=False)
++                dist = np.asarray(dist, dtype=np.float64).reshape(coords.shape[0], -1)
++                idx = np.asarray(idx).reshape(coords.shape[0], -1)
++                full = dist[:, -1] <= r
++                partial = (dist[:, 0] <= r) & ~full
++                if full.any():
++                    Values[full] = np.asarray(kdt.rbf_interpolator_local(
++                        coords[full], np.ascontiguousarray(D), resolved_nnn,
++                        order=resolved_order, monotone=monotone,
++                    )).reshape(-1, Values.shape[1])
++                if partial.any():
++                    d = dist[partial]
++                    inside = d <= r
++                    exact = inside & (d <= 1.0e-14 * max(r, 1.0e-300))
++                    w = np.where(inside, 1.0 / np.maximum(d, 1.0e-300), 0.0)
++                    hit = exact.any(axis=1)
++                    w[hit] = exact[hit].astype(np.float64)   # a particle on the node gives its own value
++                    vals = D[idx[partial]]                       # (n, k, ncomp)
++                    Values[partial] = np.einsum("nk,nkc->nc", w, vals) / w.sum(axis=1)[:, None]
+         elif self.swarm.local_size <= 1:
+-- 
+2.43.7
+
