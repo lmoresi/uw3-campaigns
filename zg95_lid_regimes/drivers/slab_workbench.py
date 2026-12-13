@@ -296,6 +296,13 @@ params = uw.Params(
                                 #   quad}.<step>.h5 (the hub, 13 Dec: the L2 projection rings, a third of the nodes zero
                                 #   or negative in the yield zone)
     uw_edot_compare_cell_km=0.0,  #   the smoothing length for that comparison (0: one rung)
+    uw_edot_source="l2",        # the damage source, the plastic strain rate on the solver mesh: "l2" (to 2026-12-14) its
+                                #   consistent L2 projection onto P1, which rings: ~41 % of the nodes in the yield zone at
+                                #   or below 0, down to -20 % of the peak (the hexagons in the renders; Q10yhMjE, 13 Dec);
+                                #   "quad" (Louis, 14 Dec: "Yes the lumped quad source") the lumped projection through a
+                                #   swarm at every cell's integration points (proxy_sampling "project"): each node the
+                                #   weighted mean of the clipped values in the cells around it, non-negative, no added
+                                #   length, each side of the split its own. The swarm is fixed on each faulted mesh
     uw_edot_smoothing_km=0.0,   # > 0: the plastic strain rate's projection (the damage source) smoothed over this length
                                 #   (the library's screened-Poisson smoothing, alpha = L^2): the plain L2 projection of the
                                 #   cell-by-cell yield switch onto P1 oscillates, and the clip to >= 0 left hexagonal holes
@@ -2182,6 +2189,7 @@ class FaultedMesh:
         self.ratio_projection = uw.systems.Projection(mesh, self.yield_ratio)
         self.ratio_projection.uw_function = eta_eff / self.eta_T
         self.edot_projection = uw.systems.Projection(mesh, self.edot_p)
+        self.edot_quad = None                  # uw_edot_source quad: the integration-point swarm, built at first use
         if float(params.uw_edot_smoothing_km) > 0:
             self.edot_projection.smoothing = (float(params.uw_edot_smoothing_km) / MODEL_UNIT["km"]) ** 2
         self.edot_projection.uw_function = self.host_cm._strainrate_inv_II / felt * sympy.Max(
@@ -2436,7 +2444,10 @@ class FaultedMesh:
     def to_base(self):
         V_b.array[:, 0, :] = np.asarray(
             uw.function.global_evaluate(self.v.sym, onto(model_xy(V_b)))).reshape(-1, 2)
-        self.edot_projection.solve()
+        if EDOT_QUAD:
+            self.edot_quad_fill()
+        else:
+            self.edot_projection.solve()
         if int(params.uw_edot_compare) and not EDOT_COMPARE["done"]:
             edot_compare(self)
         edot = np.asarray(uw.function.global_evaluate(
@@ -2464,6 +2475,29 @@ class FaultedMesh:
                     near = d < S
                     src[near] = self.slip_rate[k[near]] * params.uw_strain_crit / float(model.slip_damage)
             slip_src_b.array[:, 0, 0] = src
+
+    def edot_quad_fill(self):
+        """uw_edot_source quad: the plastic strain rate at every cell's integration points, clipped at 0, carried to
+        the P1 nodes by the library's lumped projection (each node the basis-weighted mean of its cells' points), into
+        edot_p in place of the L2 projection. Collective."""
+        if self.edot_quad is None:
+            sw = uw.swarm.Swarm(self.mesh)
+            var = uw.swarm.SwarmVariable(f"edot_quad_{id(self)}", sw, 1, proxy_location="nodes", proxy_degree=1,
+                                         proxy_sampling="project", proxy_empty=0.0)
+            sw.add_particles_with_coordinates(np.ascontiguousarray(dmg_birth_points(self.mesh)))    # every rank
+            self.edot_quad = (sw, var, np.asarray(sw._particle_coordinates.data, dtype=float).reshape(-1, 2).copy())
+        sw, var, xy = self.edot_quad
+        # uw.unwrap: global_evaluate of a bare UW expression fails on this build (underworld3 #1405)
+        vals = _eval_at(uw.unwrap(self.edot_projection.uw_function), xy).ravel()
+        if len(xy):
+            var.array[:, 0, 0] = np.maximum(vals, 0.0)
+        var._update()
+        var._update_proxy_if_stale()
+        src = var._meshVar.array
+        if src.shape != self.edot_p.array.shape:
+            raise RuntimeError(f"uw_edot_source quad: the proxy's layout {src.shape} is not edot_p's "
+                               f"{self.edot_p.array.shape}")
+        self.edot_p.array[...] = src[...]
 
     def render_fields_to_base(self):
         self.eta_projection.solve()
@@ -2758,6 +2792,11 @@ def write_solver_var(faulted, var, name, step):
 
 
 EDOT_COMPARE = {"done": False, "files": {}}
+EDOT_QUAD = str(params.uw_edot_source) == "quad"
+if str(params.uw_edot_source) not in ("l2", "quad"):
+    raise ValueError(f"-uw_edot_source must be l2 or quad, not {params.uw_edot_source}")
+if EDOT_QUAD and float(params.uw_edot_smoothing_km) > 0:
+    raise ValueError("-uw_edot_source quad has no smoothing: -uw_edot_smoothing_km must be 0 with it")
 
 
 def edot_compare(faulted):
