@@ -17,4 +17,5 @@ _newton_alpha_for_adjoint sets alpha = 1 whenever the blend is compiled (develop
 ## Reviews
 Adversarial serial review: READY, five Lows, none High/Medium; 1, 2, 5 fixed. Parallel review: READY; branch counts equal pre-merge branch at np 2/4; development paths identical across np; moving level set correct; coupled-flux tangent gap now tested (passes np 1/2, fails two mutants).
 Coarse-level scatter: probe with ranks owning no coupled-field dofs on a coarse level found no fault (np 1-4 identical, 47 its, same digits as native; nothing hung). Robustness follow-up recorded, not fixed: an exception inside that scatter is not agreed across ranks.
-Open: notch refinement 5 (refinements 1-4 equal REPORT.md).
+Notch on the merged build (a54157c0, np 8, beta 0.1, l 1 km): refs 3/4/5 converged in 6/5/5 Newton, W_int 4.26/4.26/4.26 km = REPORT.md; peak 1.18; estimator 4.617/4.635/4.640. About 48 core-h. Later side-branch commits change only the Micromorphic default refusal, docs, a script and tests.
+No open items.
