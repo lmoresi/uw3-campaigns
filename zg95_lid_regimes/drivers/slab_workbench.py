@@ -299,10 +299,9 @@ params = uw.Params(
     uw_edot_source="l2",        # the damage source, the plastic strain rate on the solver mesh: "l2" (to 2026-12-14) its
                                 #   consistent L2 projection onto P1, which rings: ~41 % of the nodes in the yield zone at
                                 #   or below 0, down to -20 % of the peak (the hexagons in the renders; Q10yhMjE, 13 Dec);
-                                #   "quad" (Louis, 14 Dec: "Yes the lumped quad source") the lumped projection through a
-                                #   swarm at every cell's integration points (proxy_sampling "project"): each node the
-                                #   weighted mean of the clipped values in the cells around it, non-negative, no added
-                                #   length, each side of the split its own. The swarm is fixed on each faulted mesh
+                                #   "quad" (Louis, 14 Dec: "Yes the lumped quad source") the lumped projection, each node
+                                #   int N_i f / int N_i over the projection's quadrature points: non-negative, no added
+                                #   length, each side of the split its own
     uw_edot_smoothing_km=0.0,   # > 0: the plastic strain rate's projection (the damage source) smoothed over this length
                                 #   (the library's screened-Poisson smoothing, alpha = L^2): the plain L2 projection of the
                                 #   cell-by-cell yield switch onto P1 oscillates, and the clip to >= 0 left hexagonal holes
@@ -2189,7 +2188,6 @@ class FaultedMesh:
         self.ratio_projection = uw.systems.Projection(mesh, self.yield_ratio)
         self.ratio_projection.uw_function = eta_eff / self.eta_T
         self.edot_projection = uw.systems.Projection(mesh, self.edot_p)
-        self.edot_quad = None                  # uw_edot_source quad: the integration-point swarm, built at first use
         if float(params.uw_edot_smoothing_km) > 0:
             self.edot_projection.smoothing = (float(params.uw_edot_smoothing_km) / MODEL_UNIT["km"]) ** 2
         self.edot_projection.uw_function = self.host_cm._strainrate_inv_II / felt * sympy.Max(
@@ -2444,9 +2442,7 @@ class FaultedMesh:
     def to_base(self):
         V_b.array[:, 0, :] = np.asarray(
             uw.function.global_evaluate(self.v.sym, onto(model_xy(V_b)))).reshape(-1, 2)
-        # the L2 projection runs in both cases: on the quad source, evaluating the source at the integration points
-        # before it failed in lambdify on the velocity gradient's symbols (job 5283, step 1), as edot_compare after it did not
-        self.edot_projection.solve()
+        self.edot_projection.solve()           # the quad source reads the solved projection's residual
         if EDOT_QUAD:
             self.edot_quad_fill()
         if int(params.uw_edot_compare) and not EDOT_COMPARE["done"]:
@@ -2478,48 +2474,43 @@ class FaultedMesh:
             slip_src_b.array[:, 0, 0] = src
 
     def edot_quad_fill(self):
-        """uw_edot_source quad: the plastic strain rate at every cell's integration points, clipped at 0, carried to
-        the P1 nodes by the library's lumped projection (each node the basis-weighted mean of its cells' points), into
-        edot_p in place of the L2 projection. Collective."""
-        if self.edot_quad is None:
-            sw = uw.swarm.Swarm(self.mesh)
-            var = uw.swarm.SwarmVariable(f"edot_quad_{id(self)}", sw, 1, proxy_location="nodes", proxy_degree=1,
-                                         proxy_sampling="project", proxy_empty=0.0)
-            sw.add_particles_with_coordinates(np.ascontiguousarray(dmg_birth_points(self.mesh)))    # every rank
-            self.edot_quad = (sw, var, np.asarray(sw._particle_coordinates.data, dtype=float).reshape(-1, 2).copy())
-        sw, var, xy = self.edot_quad
-        # uw.unwrap: global_evaluate of a bare UW expression fails on this build (underworld3 #1405)
-        vals = _eval_at(uw.unwrap(self.edot_projection.uw_function), xy).ravel()
-        if len(xy):
-            var.array[:, 0, 0] = np.maximum(vals, 0.0)
-        var._update()
-        var._update_proxy_if_stale()
-        src = var._meshVar.array
-        if src.shape != self.edot_p.array.shape:
-            raise RuntimeError(f"uw_edot_source quad: the proxy's layout {src.shape} is not edot_p's "
-                               f"{self.edot_p.array.shape}")
-        if not EDOT_QUAD_CHECKED:
-            # the copy assumes the proxy and edot_p (both P1 on this mesh) share the local DOF order (the hub, 14 Dec):
-            # both evaluated at up to 20 local cell centroids before the copy (the L2 projection then) and after
-            from underworld3.cython.petsc_quadrature_fe import cell_affine_maps
-            v0, invJ, _ = cell_affine_maps(self.mesh.dm)
-            cen = np.zeros((0, 2))
-            if len(v0):
-                cen = v0 + np.einsum("cij,j->ci", np.linalg.inv(invJ), np.array([2 / 3, 2 / 3]))   # barycentric 1/3
-                cen = cen[:: max(1, len(cen) // 20)][:20]
-            proxy_at = _eval_at(var._meshVar.sym[0], cen).ravel()
-            l2_at = _eval_at(self.edot_p.sym[0], cen).ravel()
-        self.edot_p.array[...] = src[...]
+        """uw_edot_source quad: the lumped projection of the plastic strain rate in place of the consistent one,
+        value_i = int N_i f / int N_i, from two residual evaluations of the solved L2 projection (its residual is
+        int N_i (u - f): at u = 0 it is -int N_i f, at u = 1 less that the lumped mass int N_i). The integrals are the
+        projection's own quadrature with the exact finite-element gradients; f is non-negative pointwise, so the
+        result is too, bounded by the local extremes, with no added length, each side of the split its own. The value
+        is written as the library's solve writes it. Collective."""
+        proj = self.edot_projection
+        dm, snes = proj.dm, proj.snes
+        x = dm.getGlobalVec()
+        f0, f1 = x.duplicate(), x.duplicate()
+        x.set(0.0)
+        snes.computeFunction(x, f0)
+        x.set(1.0)
+        snes.computeFunction(x, f1)
+        mass = f1.array - f0.array
+        x.array[:] = -f0.array / mass
         if not EDOT_QUAD_CHECKED:
             from mpi4py import MPI
-            copy_at = _eval_at(self.edot_p.sym[0], cen).ravel()
-            dmax = uw.mpi.comm.allreduce(float(np.max(np.abs(copy_at - proxy_at))) if len(cen) else 0.0, op=MPI.MAX)
-            pmax = uw.mpi.comm.allreduce(float(np.max(np.abs(proxy_at))) if len(cen) else 0.0, op=MPI.MAX)
-            lmin = uw.mpi.comm.allreduce(float(np.min(l2_at)) if len(cen) else 0.0, op=MPI.MIN)
-            uw.pprint(f"EDOT QUAD CHECK: at {uw.mpi.comm.allreduce(len(cen))} cell centroids, the copied edot_p less the "
-                      f"proxy: max |diff| {dmax:.3e} (proxy max {pmax:.3e}); the L2 projection's min there {lmin:.3e}; "
-                      f"{uw.mpi.comm.allreduce(len(xy))} integration points")
+            l2 = np.asarray(proj.u.array[:, 0, 0])
+            uw.pprint(f"EDOT QUAD CHECK: lumped mass min {uw.mpi.comm.allreduce(float(mass.min()) if len(mass) else 1.0, op=MPI.MIN):.3e}; "
+                      f"lumped source min {uw.mpi.comm.allreduce(float(x.array.min()) if len(mass) else 0.0, op=MPI.MIN):.3e} "
+                      f"max {uw.mpi.comm.allreduce(float(x.array.max()) if len(mass) else 0.0, op=MPI.MAX):.3e}; the L2 "
+                      f"projection min {uw.mpi.comm.allreduce(float(l2.min()) if len(l2) else 0.0, op=MPI.MIN):.3e} "
+                      f"max {uw.mpi.comm.allreduce(float(l2.max()) if len(l2) else 0.0, op=MPI.MAX):.3e}")
             EDOT_QUAD_CHECKED.append(True)
+        lvec = dm.getLocalVec()
+        dm.globalToLocal(x, lvec)
+        proj.u.vec.array[:] = lvec.array[:]
+        proj.mesh._stale_lvec = True
+        target = getattr(proj.u, "_base_var", proj.u)
+        target._sync_lvec_to_gvec()
+        if hasattr(target, "_canonical_data"):
+            target._canonical_data = None
+        dm.restoreLocalVec(lvec)
+        dm.restoreGlobalVec(x)
+        f0.destroy()
+        f1.destroy()
 
     def render_fields_to_base(self):
         self.eta_projection.solve()
@@ -2815,7 +2806,7 @@ def write_solver_var(faulted, var, name, step):
 
 EDOT_COMPARE = {"done": False, "files": {}}
 EDOT_QUAD = str(params.uw_edot_source) == "quad"
-EDOT_QUAD_CHECKED = []                      # the first fill's DOF-order check (the list is truthy once it has run)
+EDOT_QUAD_CHECKED = []                      # the first fill's check is logged once (the list is truthy after it)
 if str(params.uw_edot_source) not in ("l2", "quad"):
     raise ValueError(f"-uw_edot_source must be l2 or quad, not {params.uw_edot_source}")
 if EDOT_QUAD and float(params.uw_edot_smoothing_km) > 0:
