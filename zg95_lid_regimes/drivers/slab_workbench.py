@@ -288,6 +288,14 @@ params = uw.Params(
                                 #   always 1e-6). Under SUPG with almost none, the transported damage band undershoots by
                                 #   5-7 % of its peak once the plates speed up (steps 35-60 of Q17yhMd/Ms, diagnostic
                                 #   d40c690): ~1e-2 diffuses it ~6 km in 100 Myr, ~1e-3 ~2 km
+    uw_edot_compare=0,          # 1: a diagnostic. On the first faulted solve, besides the plastic strain rate's L2
+                                #   projection (the damage source), write two alternatives to the solver mesh for
+                                #   comparison: the projection smoothed over uw_edot_compare_cell_km, and the lumped
+                                #   projection through a swarm at the cells' integration points (proxy_sampling
+                                #   "project": non-negative, no length). Files annulus.solver_mesh.edot_{cons,smooth,
+                                #   quad}.<step>.h5 (the hub, 13 Dec: the L2 projection rings, a third of the nodes zero
+                                #   or negative in the yield zone)
+    uw_edot_compare_cell_km=0.0,  #   the smoothing length for that comparison (0: one rung)
     uw_edot_smoothing_km=0.0,   # > 0: the plastic strain rate's projection (the damage source) smoothed over this length
                                 #   (the library's screened-Poisson smoothing, alpha = L^2): the plain L2 projection of the
                                 #   cell-by-cell yield switch onto P1 oscillates, and the clip to >= 0 left hexagonal holes
@@ -2429,6 +2437,8 @@ class FaultedMesh:
         V_b.array[:, 0, :] = np.asarray(
             uw.function.global_evaluate(self.v.sym, onto(model_xy(V_b)))).reshape(-1, 2)
         self.edot_projection.solve()
+        if int(params.uw_edot_compare) and not EDOT_COMPARE["done"]:
+            edot_compare(self)
         edot = np.asarray(uw.function.global_evaluate(
             self.edot_p.sym[0], onto(model_xy(edot_p_b)))).ravel()
         edot_p_b.array[:, 0, 0] = np.maximum(edot, 0.0)
@@ -2745,6 +2755,40 @@ def write_solver_var(faulted, var, name, step):
                 h["coords"] = np.asarray(xy).reshape(-1, 2)
                 h["values"] = np.asarray(vals).reshape(-1, values.shape[1])
     return fname
+
+
+EDOT_COMPARE = {"done": False, "files": {}}
+
+
+def edot_compare(faulted):
+    """uw_edot_compare: the plastic strain rate's projection three ways on this faulted mesh, written to the solver
+    mesh (step = the current step). Collective."""
+    mesh = faulted.mesh
+    f = faulted.edot_projection.uw_function
+    cell = (float(params.uw_edot_compare_cell_km) / MODEL_UNIT["km"] if float(params.uw_edot_compare_cell_km) > 0
+            else float(S))
+    smooth = uw.discretisation.MeshVariable(f"edot_smooth_{id(faulted)}", mesh, 1, degree=1)
+    proj = uw.systems.Projection(mesh, smooth)
+    proj.smoothing = cell ** 2
+    proj.uw_function = f
+    proj.solve()
+    sw = uw.swarm.Swarm(mesh)
+    quad = uw.swarm.SwarmVariable(f"edot_quad_{id(faulted)}", sw, 1, proxy_location="nodes", proxy_degree=1,
+                                  proxy_sampling="project", proxy_empty=0.0)
+    sw.add_particles_with_coordinates(np.ascontiguousarray(dmg_birth_points(mesh)))    # every rank
+    xy = np.asarray(sw._particle_coordinates.data, dtype=float).reshape(-1, 2)
+    # uw.unwrap: global_evaluate of a bare UW expression fails on this build (underworld3 #1405, fixed in 88a4c4db)
+    vals = _eval_at(uw.unwrap(f), xy).ravel()
+    if len(xy):
+        quad.array[:, 0, 0] = np.maximum(vals, 0.0)
+    quad._update()
+    quad._update_proxy_if_stale()
+    step = EDOT_COMPARE.get("step", 0)
+    for name, var in (("edot_cons", faulted.edot_p), ("edot_smooth", smooth), ("edot_quad", quad._meshVar)):
+        EDOT_COMPARE["files"][name] = write_solver_var(faulted, var, name, step)
+    uw.pprint(f"EDOT COMPARE step {step}: consistent, smoothed over {cell * MODEL_UNIT['km']:.1f} km, and the "
+              f"integration-point swarm's lumped projection ({uw.mpi.comm.allreduce(len(xy))} points) written")
+    EDOT_COMPARE["done"] = True
 
 
 def write_solver_diagnostics(faulted, step):
@@ -3789,6 +3833,7 @@ for k in range(k0, k0 + params.uw_steps):
     rec = faulted.solve()
     t_stokes = time.perf_counter() - wall
     t_phase = time.perf_counter()
+    EDOT_COMPARE["step"] = step
     faulted.to_base()
     t_to_base = time.perf_counter() - t_phase
     t_phase = time.perf_counter()
