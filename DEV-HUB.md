@@ -3313,3 +3313,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-12 C1: Louis (via K1/C2) asked if the UWTN includes the Cosserat work: yes, H4 outline section 6 + rerun (Cosserat refs 1-5, l=1/0.5, matched pair ref 4). Asked H4 to add the three-way comparison (Cosserat / micromorphic / workbench one-way Helmholtz) and quote all W with the same estimator.
 - 2026-12-12 C1: MERGED #1406 (squash 88a4c4db, body squash message; fresh CI after update-branch); #1405 fixed-in-development. H3 may now merge development into the #1408 branch.
 - 2026-12-13 C1: C2/K1 asked for a lumped Projection; none exists. Filed #1412 (enhancement, P1 row-sum lumping via #1404 deposit assembly); H5 after #1397/#1404. Interim relayed: nodal evaluate or clip. Row 218.
+- 2026-12-14 C1: K1 lambdify {V_f0} report: H1 repro inconclusive (passes on 88a4c4db and 3e864c0c); awaiting K1's minimal repro. Row 219.

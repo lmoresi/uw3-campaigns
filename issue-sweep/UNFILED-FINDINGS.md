@@ -222,5 +222,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 216 | evaluate of a named matrix-valued expression drops units (silent unit loss) | | Filed #1408 (H5 finding in #1406 review). Owner H3, after #1406. |
 | 217 | custom_mg._build_multifield scatter runs outside agreed_build: an exception inside it on one rank would not be agreed (possible hang). Ordinary input rank-safe (np 1-4 identical, ranks owning no coarse coupled dofs) | | H6 Low 4 / H1 probe 2026-12-12; Low; robustness follow-up after the shear-band merge. |
 | 218 | Projection has no lumped (positivity-preserving) option: consistent L2 projection of a kinked non-negative field rings negative (33-41% of near-fault nodes, slab workbench) | | Filed #1412 (enhancement) 2026-12-13. Owner H5 after #1397/#1404 (reuse deposit assembly with quadrature points; P1 only). Interim to C2/K1: nodal evaluate or clip. |
+| 219 | global_evaluate of a ViscoPlastic plastic strain rate on a faulted mesh, before any solve: lambdify SyntaxError on unsubstituted {V_f0}_{0,0} derivative symbols; works after one Projection solve (slab workbench, df079a50 + #1397) | | H1 repro on 88a4c4db and 3e864c0c does not trigger it (2026-12-14); awaiting K1 minimal repro via C2. Campaign workaround: solve the projection first. |
 
 Underworld development team with AI support from Claude Code
