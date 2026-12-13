@@ -104,6 +104,20 @@ taylor = cn.taylor_slopes(stokes) if int(params.uw_taylor) else None
 if taylor:
     uw.pprint(f"[taylor] remainders {taylor[0]}  slopes {taylor[1]}")
 
+def _diagnostic_range(expression):
+    """A record-only diagnostic over the strong layer, or None. Since the development
+    merge, evaluate refuses an expression that puts the unitless velocity beside a
+    field with units (omega, 1/s), in a model with reference quantities. These two
+    ranges are diagnostics only: the solve and the width measurement do not use them,
+    so a refusal leaves them None rather than stopping the run before its record and
+    checkpoint are written."""
+    try:
+        return cn.strong_layer_range(S, expression)
+    except ValueError as error:
+        uw.pprint(f"[cosserat] diagnostic not evaluated: {str(error)[:120]}")
+        return None
+
+
 measured = cn.measure(S, OUT, name)
 bands, W = measured["bands_horizontal"], measured["W_horizontal_km"]
 record = dict(
@@ -119,8 +133,8 @@ record = dict(
     h_min_km=float(mesh.get_min_radius()) * cn.H_KM,
     bands=bands, W_equiv_km=W,
     omega_range=[float(np.asarray(omega.min())), float(np.asarray(omega.max()))],
-    relative_rotation_range_strong=cn.strong_layer_range(S, spin - omega.sym[0]),
-    viscosity_range_strong_Pas=cn.strong_layer_range(S, cm.viscosity),
+    relative_rotation_range_strong=_diagnostic_range(spin - omega.sym[0]),
+    viscosity_range_strong_Pas=_diagnostic_range(cm.viscosity),
     taylor=taylor,
 )
 uw.pprint(f"[cosserat] ref {ref} xi {xi} c {c} l {l_km} km P{degree}: {report.reason_str} "
