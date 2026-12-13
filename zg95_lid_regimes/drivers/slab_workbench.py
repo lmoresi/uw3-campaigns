@@ -2444,10 +2444,11 @@ class FaultedMesh:
     def to_base(self):
         V_b.array[:, 0, :] = np.asarray(
             uw.function.global_evaluate(self.v.sym, onto(model_xy(V_b)))).reshape(-1, 2)
+        # the L2 projection runs in both cases: on the quad source, evaluating the source at the integration points
+        # before it failed in lambdify on the velocity gradient's symbols (job 5283, step 1), as edot_compare after it did not
+        self.edot_projection.solve()
         if EDOT_QUAD:
             self.edot_quad_fill()
-        else:
-            self.edot_projection.solve()
         if int(params.uw_edot_compare) and not EDOT_COMPARE["done"]:
             edot_compare(self)
         edot = np.asarray(uw.function.global_evaluate(
@@ -2497,7 +2498,28 @@ class FaultedMesh:
         if src.shape != self.edot_p.array.shape:
             raise RuntimeError(f"uw_edot_source quad: the proxy's layout {src.shape} is not edot_p's "
                                f"{self.edot_p.array.shape}")
+        if not EDOT_QUAD_CHECKED:
+            # the copy assumes the proxy and edot_p (both P1 on this mesh) share the local DOF order (the hub, 14 Dec):
+            # both evaluated at up to 20 local cell centroids before the copy (the L2 projection then) and after
+            from underworld3.cython.petsc_quadrature_fe import cell_affine_maps
+            v0, invJ, _ = cell_affine_maps(self.mesh.dm)
+            cen = np.zeros((0, 2))
+            if len(v0):
+                cen = v0 + np.einsum("cij,j->ci", np.linalg.inv(invJ), np.array([2 / 3, 2 / 3]))   # barycentric 1/3
+                cen = cen[:: max(1, len(cen) // 20)][:20]
+            proxy_at = _eval_at(var._meshVar.sym[0], cen).ravel()
+            l2_at = _eval_at(self.edot_p.sym[0], cen).ravel()
         self.edot_p.array[...] = src[...]
+        if not EDOT_QUAD_CHECKED:
+            from mpi4py import MPI
+            copy_at = _eval_at(self.edot_p.sym[0], cen).ravel()
+            dmax = uw.mpi.comm.allreduce(float(np.max(np.abs(copy_at - proxy_at))) if len(cen) else 0.0, op=MPI.MAX)
+            pmax = uw.mpi.comm.allreduce(float(np.max(np.abs(proxy_at))) if len(cen) else 0.0, op=MPI.MAX)
+            lmin = uw.mpi.comm.allreduce(float(np.min(l2_at)) if len(cen) else 0.0, op=MPI.MIN)
+            uw.pprint(f"EDOT QUAD CHECK: at {uw.mpi.comm.allreduce(len(cen))} cell centroids, the copied edot_p less the "
+                      f"proxy: max |diff| {dmax:.3e} (proxy max {pmax:.3e}); the L2 projection's min there {lmin:.3e}; "
+                      f"{uw.mpi.comm.allreduce(len(xy))} integration points")
+            EDOT_QUAD_CHECKED.append(True)
 
     def render_fields_to_base(self):
         self.eta_projection.solve()
@@ -2793,6 +2815,7 @@ def write_solver_var(faulted, var, name, step):
 
 EDOT_COMPARE = {"done": False, "files": {}}
 EDOT_QUAD = str(params.uw_edot_source) == "quad"
+EDOT_QUAD_CHECKED = []                      # the first fill's DOF-order check (the list is truthy once it has run)
 if str(params.uw_edot_source) not in ("l2", "quad"):
     raise ValueError(f"-uw_edot_source must be l2 or quad, not {params.uw_edot_source}")
 if EDOT_QUAD and float(params.uw_edot_smoothing_km) > 0:
