@@ -3324,3 +3324,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-13 C1: MERGED #1411 (squash; fixes #1408 -> fixed-in-development; includes row 220 docstrings). Next merge: #1397 (awaiting H5 no-unpushed, then update-branch).
 - 2026-12-13 C1: MERGED #1414 (W1, rotated as-built shell wording + gauge warning names its cause; C1 review READY; fresh CI after update-branch).
 - 2026-12-14 C1: Louis (via C2): K1's damage/plasticity notes (campaigns 928af76 uwtn-damage-length/BACKGROUND_NOTES.md) go into the UWTN background; relayed to H4 with two library cross-checks (Clement only in fast mode; no library lumped Projection, #1412). K1 v2 pending.
+- 2026-12-14 C1: K1 background notes v2 (campaigns 1e8f9e9) relayed to H4; strategy item 3 stays marked as a proposal.
