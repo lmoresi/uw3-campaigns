@@ -14,7 +14,7 @@ H4, 2026-12-14, for K2 to run on kaiju (Louis-approved reruns), at the pinned si
 - Output goes to `results/<model>/` beside `drivers/` (ignored by git): run records `*.json` and checkpoints in `results/<model>/checkpoints/`.
 
 ## Before running
-1. **underworld3:** the pinned commit on `merge/shear-band-length-scale-development`. That's a54157c0, or any later head with the same notch path (C1). **Record the exact SHA** with the results, in a `RUNS.md` here or the run JSONs: it becomes the note's `software_version`.
+1. **underworld3:** commit a54157c0, the run commit for every number in the note. It is on `development` through the shear-band merge 4c0ca634, so it stays reachable without the old side branch. **Record the exact SHA** with the results, in a `RUNS.md` here or the run JSONs: it is the note's `software_version`.
 2. **The yield-stress floor must be stated the same way as in your micromorphic refs 3-5 rerun.** These copies state the parameter floor as `yield_stress_min = 0.02 C` (coupled_notch.py line 55, notch_model.py line 519, kaiju's 2026-11-08 fix). W1 reports your patch states `-oo`. Both pass the library's floor rule, and the floor never engages on the notch (its bound is ≥ 24x the minimum). But the note compares micromorphic with Cosserat like for like, so **use the same `coupled_notch.py` and `notch_model.py` for these runs as for the micromorphic ones**, and say which.
 3. **Run from this folder** (`cd uwtn-micromorphic`), so `-uw_init results/...` resolves. Each run grid-sequences from the one before it (`-uw_init` is the ref - 1 checkpoint), so run each series in order.
 4. **Width measurement afterwards:** `python drivers/measure_current.py` on the finished runs (serial, a few minutes).
