@@ -316,6 +316,11 @@ params = uw.Params(
                                 #   0.25 is simple shear's edot_II (the plastic source's own measure). Above the split (the
                                 #   weak plane's part) there is no face to carry it, and the Gaussian of
                                 #   uw_slip_damage_sigma_km stays there
+    uw_fault_flux_above=1,      # with uw_fault_flux_kappa > 0: 1 keeps the Gaussian of uw_slip_damage_sigma_km above the
+                                #   split (to 2026-12-16); 0 drops it, so the slip's damage is the flux alone and reaches
+                                #   above the split only through chi's spread over l (Q17yhMjF step 1: chi carries about
+                                #   l past the split's end, and with the Gaussian too the damage above the split top was
+                                #   1.1-1.65 x the control's, about 0.5 x without it)
     uw_slip_damage_side="both",  # with uw_slip_damage_sigma_km > 0 (Louis, 2026-12-05: "Do we need to damage both the upper
                                 #   and lower plates ?"): "both" (to 2026-12-05), "upper" (only the overriding plate's side of the
                                 #   fault's line) or "lower" (only the subducting plate's side)
@@ -2501,6 +2506,8 @@ class FaultedMesh:
             gxy, grate = self.slip_xy, self.slip_rate
             if FAULT_FLUX > 0:                   # the split's slip is the flux on chi; the Gaussian only above the split
                 above = np.hypot(gxy[:, 0], gxy[:, 1]) > self.split_r_top + 1.0e-9
+                if not int(params.uw_fault_flux_above):     # or nowhere: the flux alone
+                    above[:] = False
                 gxy, grate = gxy[above], grate[above]
             if len(grate):
                 d, k = cKDTree(gxy).query(np.asarray(model_xy(slip_src_b)))
