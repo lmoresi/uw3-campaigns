@@ -2222,7 +2222,8 @@ class FaultedMesh:
                     if f"{name}{side}" not in have:
                         raise RuntimeError(f"-uw_fault_flux_kappa: the faulted mesh has no boundary {name}{side} "
                                            f"(has {sorted(have)})")
-                    self.edot_projection.add_natural_bc(-FAULT_FLUX * self.slip_f.sym[0], f"{name}{side}")
+                    # a list: a bare expression is refused ("Unsupported BC conds", job 5297)
+                    self.edot_projection.add_natural_bc([-FAULT_FLUX * self.slip_f.sym[0]], f"{name}{side}")
         self.diagnostics = AnnulusDiagnostics(T_b, self.v, eta_eff, self.eta_T, heating)
         self.t_build = time.perf_counter() - wall
         level_cells = [int(uw.utilities.gather_data(m.dm.getHeightStratum(0)[1], bcast=True).sum())
@@ -2435,15 +2436,15 @@ class FaultedMesh:
                 pts.append(c)
                 rates.append(v)
             self.slip_xy, self.slip_rate = np.vstack(pts), np.concatenate(rates)
-            if FAULT_FLUX > 0:                   # the flux's slip rate on the split's nodes: each node the nearest pair's
+            if FAULT_FLUX > 0:                   # the flux's slip rate: every node the nearest split pair's. Only the
+                # split faces' own nodes enter the boundary integral, so the value elsewhere is never used; the split's
+                # end nodes are not pairs and take the last pair's slip, not 0 (the hub, 16 Dec)
                 from scipy.spatial import cKDTree
                 pxy, prate = np.vstack(pair_pts), np.concatenate(pair_rates)
                 vals = np.zeros(self.slip_f.array.shape[0])
                 if len(prate):
                     self.split_r_top = float(np.hypot(pxy[:, 0], pxy[:, 1]).max())
-                    d, k = cKDTree(pxy).query(np.asarray(self.slip_f.coords))
-                    near = d < 0.01 * S                  # the split's own nodes (both copies sit on a pair's place)
-                    vals[near] = prate[k[near]]
+                    vals[:] = prate[cKDTree(pxy).query(np.asarray(self.slip_f.coords))[1]]
                 self.slip_f.array[:, 0, 0] = vals
         rec = solver_record(info, attempts, start, caught,
                             {"transfer": t_transfer, "stokes": time.perf_counter() - wall - t_transfer})
