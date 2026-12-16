@@ -306,6 +306,16 @@ params = uw.Params(
                                 #   (the library's screened-Poisson smoothing, alpha = L^2): the plain L2 projection of the
                                 #   cell-by-cell yield switch onto P1 oscillates, and the clip to >= 0 left hexagonal holes
                                 #   one cell across around single vertices (render of 2026-12-07). 0: no smoothing
+    uw_fault_flux_kappa=0.0,    # > 0 (Louis, 2026-12-15: "Can the fault damage become a boundary condition on xi"; the toy
+                                #   chi_fault_flux_toy.py): the slip's damage enters the smoothed damage source chi (the
+                                #   plastic strain rate's projection with uw_edot_smoothing_km = l, which must be > 0) as a
+                                #   flux on each side of every split fault, -l^2 dchi/dn = kappa x slip rate, in place of
+                                #   the Gaussian along the split: chi decays as exp(-s / l) from the fault and its integral
+                                #   across each side is kappa x slip rate, so the slip's damage shares the one length l.
+                                #   0.5 per side matches the Gaussian's total (its unit integral across both sides);
+                                #   0.25 is simple shear's edot_II (the plastic source's own measure). Above the split (the
+                                #   weak plane's part) there is no face to carry it, and the Gaussian of
+                                #   uw_slip_damage_sigma_km stays there
     uw_slip_damage_side="both",  # with uw_slip_damage_sigma_km > 0 (Louis, 2026-12-05: "Do we need to damage both the upper
                                 #   and lower plates ?"): "both" (to 2026-12-05), "upper" (only the overriding plate's side of the
                                 #   fault's line) or "lower" (only the subducting plate's side)
@@ -908,6 +918,14 @@ if model.heal_time > 0:
         heal_rate = heal_rate * (1 + sympy.tanh((T_b.sym[0] - model.heal_T) / 0.02)) / 2
 SLIP_SIGMA = float(model.slip_damage_sigma)
 SLIP_DAMAGE = float(model.slip_damage) > 0 or SLIP_SIGMA > 0
+FAULT_FLUX = float(params.uw_fault_flux_kappa)
+if FAULT_FLUX > 0:
+    if float(params.uw_edot_smoothing_km) <= 0:
+        raise ValueError("-uw_fault_flux_kappa needs -uw_edot_smoothing_km > 0 (the flux spreads over that length)")
+    if str(params.uw_edot_source) != "l2":
+        raise ValueError("-uw_fault_flux_kappa needs -uw_edot_source l2 (the smoothed projection carries the flux)")
+    if str(params.uw_slip_damage_side) != "both":
+        raise ValueError("-uw_fault_flux_kappa puts the flux on both sides: -uw_slip_damage_side must be both")
 if str(params.uw_slip_damage_side) not in ("both", "upper", "lower"):
     raise ValueError(f"-uw_slip_damage_side must be both, upper or lower, not {params.uw_slip_damage_side!r}")
 if SLIP_DAMAGE:                              # and the fault's slip as a source of damage in its ladder
@@ -2181,6 +2199,9 @@ class FaultedMesh:
         self.stokes = s
         self.has_guess = False
         self.slip_xy, self.slip_rate = np.zeros((0, 2)), np.zeros(0)   # uw_slip_damage_km: the last solve's slip
+        self.split_r_top = np.inf              # uw_fault_flux_kappa: the radius of the shallowest split pair
+        if FAULT_FLUX > 0:                     # the slip rate on the split's nodes (both copies), the flux's factor
+            self.slip_f = uw.discretisation.MeshVariable(f"fault_slip_{tag}", mesh, 1, degree=1)
 
         eta_eff = self.host_cm.viscosity       # the viscoplastic viscosity (the weak plane's eta_0)
         self.eta_projection = uw.systems.Projection(mesh, self.log_eta)
@@ -2192,6 +2213,16 @@ class FaultedMesh:
             self.edot_projection.smoothing = (float(params.uw_edot_smoothing_km) / MODEL_UNIT["km"]) ** 2
         self.edot_projection.uw_function = self.host_cm._strainrate_inv_II / felt * sympy.Max(
             0, 1 - eta_eff / (self.eta_T * weak))
+        if FAULT_FLUX > 0:
+            # the library's natural value is +l^2 dchi/dn along the side's outward normal: an injected flux q is -q
+            # (chi_fault_flux_toy.py, 15 Dec)
+            have = {bnd.name for bnd in mesh.boundaries}
+            for name in self.names:
+                for side in ("Plus", "Minus"):
+                    if f"{name}{side}" not in have:
+                        raise RuntimeError(f"-uw_fault_flux_kappa: the faulted mesh has no boundary {name}{side} "
+                                           f"(has {sorted(have)})")
+                    self.edot_projection.add_natural_bc(-FAULT_FLUX * self.slip_f.sym[0], f"{name}{side}")
         self.diagnostics = AnnulusDiagnostics(T_b, self.v, eta_eff, self.eta_T, heating)
         self.t_build = time.perf_counter() - wall
         level_cells = [int(uw.utilities.gather_data(m.dm.getHeightStratum(0)[1], bcast=True).sum())
@@ -2375,14 +2406,17 @@ class FaultedMesh:
             _, slip, _ = fault_slip(self.stokes, name, info)
             slips[name] = float(uw.utilities.gather_data(
                 np.abs(slip).max() if len(slip) else 0.0, bcast=True).max())
-        if SLIP_DAMAGE:                          # each split pair's place and slip rate, on every rank
+        if SLIP_DAMAGE or FAULT_FLUX > 0:        # each split pair's place and slip rate, on every rank
             pts, rates = [np.zeros((0, 2))], [np.zeros(0)]
+            pair_pts, pair_rates = [np.zeros((0, 2))], [np.zeros(0)]
             for name in self.names:
                 c, j, nrm = fault_pair_jumps(self.stokes, name, info)
                 c = np.asarray(c)[:, :2] if len(c) else np.zeros((0, 2))
                 v = np.abs(j[:, 0] * -nrm[:, 1] + j[:, 1] * nrm[:, 0]) if len(c) else np.zeros(0)
                 c = np.asarray(uw.utilities.gather_data(c.ravel(), bcast=True)).reshape(-1, 2)
                 v = np.asarray(uw.utilities.gather_data(v, bcast=True)).ravel()
+                pair_pts.append(c)
+                pair_rates.append(v)
                 if len(v):
                     # above the split (the weak plane's part, uw_split_inset) the fault's line up to the surface takes
                     # the shallowest pair's slip rate (Louis, 2026-11-19: "extend damage to the surface")
@@ -2401,6 +2435,16 @@ class FaultedMesh:
                 pts.append(c)
                 rates.append(v)
             self.slip_xy, self.slip_rate = np.vstack(pts), np.concatenate(rates)
+            if FAULT_FLUX > 0:                   # the flux's slip rate on the split's nodes: each node the nearest pair's
+                from scipy.spatial import cKDTree
+                pxy, prate = np.vstack(pair_pts), np.concatenate(pair_rates)
+                vals = np.zeros(self.slip_f.array.shape[0])
+                if len(prate):
+                    self.split_r_top = float(np.hypot(pxy[:, 0], pxy[:, 1]).max())
+                    d, k = cKDTree(pxy).query(np.asarray(self.slip_f.coords))
+                    near = d < 0.01 * S                  # the split's own nodes (both copies sit on a pair's place)
+                    vals[near] = prate[k[near]]
+                self.slip_f.array[:, 0, 0] = vals
         rec = solver_record(info, attempts, start, caught,
                             {"transfer": t_transfer, "stokes": time.perf_counter() - wall - t_transfer})
         if params.uw_wall_check:
@@ -2453,8 +2497,12 @@ class FaultedMesh:
         if SLIP_DAMAGE:                          # the slip's damage rate on the base nodes: in the ladder, or a Gaussian
             from scipy.spatial import cKDTree
             src = np.zeros(slip_src_b.array.shape[0])
-            if len(self.slip_rate):
-                d, k = cKDTree(self.slip_xy).query(np.asarray(model_xy(slip_src_b)))
+            gxy, grate = self.slip_xy, self.slip_rate
+            if FAULT_FLUX > 0:                   # the split's slip is the flux on chi; the Gaussian only above the split
+                above = np.hypot(gxy[:, 0], gxy[:, 1]) > self.split_r_top + 1.0e-9
+                gxy, grate = gxy[above], grate[above]
+            if len(grate):
+                d, k = cKDTree(gxy).query(np.asarray(model_xy(slip_src_b)))
                 if SLIP_SIGMA > 0:
                     near = d < 3 * SLIP_SIGMA
                     if str(params.uw_slip_damage_side) != "both" and getattr(self, "pieces", None):
@@ -2466,11 +2514,11 @@ class FaultedMesh:
                             over = side == overriding_side(line, th)
                             keep[np.flatnonzero(near)] |= over if params.uw_slip_damage_side == "upper" else ~over
                         near &= keep
-                    src[near] = (self.slip_rate[k[near]] * np.exp(-0.5 * (d[near] / SLIP_SIGMA) ** 2)
+                    src[near] = (grate[k[near]] * np.exp(-0.5 * (d[near] / SLIP_SIGMA) ** 2)
                                  / (SLIP_SIGMA * np.sqrt(2 * np.pi)))
                 else:
                     near = d < S
-                    src[near] = self.slip_rate[k[near]] * params.uw_strain_crit / float(model.slip_damage)
+                    src[near] = grate[k[near]] * params.uw_strain_crit / float(model.slip_damage)
             slip_src_b.array[:, 0, 0] = src
 
     def edot_quad_fill(self):
