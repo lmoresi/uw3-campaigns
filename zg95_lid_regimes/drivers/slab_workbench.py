@@ -316,6 +316,11 @@ params = uw.Params(
                                 #   0.25 is simple shear's edot_II (the plastic source's own measure). Above the split (the
                                 #   weak plane's part) there is no face to carry it, and the Gaussian of
                                 #   uw_slip_damage_sigma_km stays there
+    uw_fault_flux_side="both",  # with uw_fault_flux_kappa > 0: the faces that carry the flux, "both" (to 2026-12-17),
+                                #   "upper" (the overriding plate's side of each split only) or "lower" (the subducting
+                                #   plate's side only). Each face is told apart after every solve: its copies sit at -n
+                                #   (Plus) / +n (Minus) of the pair's normal, tested against the fault line's overriding side
+                                #   (the hub, 17 Dec: does the slab-side slip damage stop the rollback in Q17yhMjF?)
     uw_fault_flux_above=1,      # with uw_fault_flux_kappa > 0: 1 keeps the Gaussian of uw_slip_damage_sigma_km above the
                                 #   split (to 2026-12-16); 0 drops it, so the slip's damage is the flux alone and reaches
                                 #   above the split only through chi's spread over l (Q17yhMjF step 1: chi carries about
@@ -930,7 +935,10 @@ if FAULT_FLUX > 0:
     if str(params.uw_edot_source) != "l2":
         raise ValueError("-uw_fault_flux_kappa needs -uw_edot_source l2 (the smoothed projection carries the flux)")
     if str(params.uw_slip_damage_side) != "both":
-        raise ValueError("-uw_fault_flux_kappa puts the flux on both sides: -uw_slip_damage_side must be both")
+        raise ValueError("-uw_fault_flux_kappa: choose the side with -uw_fault_flux_side; -uw_slip_damage_side must be both")
+    if str(params.uw_fault_flux_side) not in ("both", "upper", "lower"):
+        raise ValueError(f"-uw_fault_flux_side must be both, upper or lower, not {params.uw_fault_flux_side!r}")
+FLUX_SIDE_LOGGED = []
 if str(params.uw_slip_damage_side) not in ("both", "upper", "lower"):
     raise ValueError(f"-uw_slip_damage_side must be both, upper or lower, not {params.uw_slip_damage_side!r}")
 if SLIP_DAMAGE:                              # and the fault's slip as a source of damage in its ladder
@@ -2205,8 +2213,9 @@ class FaultedMesh:
         self.has_guess = False
         self.slip_xy, self.slip_rate = np.zeros((0, 2)), np.zeros(0)   # uw_slip_damage_km: the last solve's slip
         self.split_r_top = np.inf              # uw_fault_flux_kappa: the radius of the shallowest split pair
-        if FAULT_FLUX > 0:                     # the slip rate on the split's nodes (both copies), the flux's factor
-            self.slip_f = uw.discretisation.MeshVariable(f"fault_slip_{tag}", mesh, 1, degree=1)
+        if FAULT_FLUX > 0:                     # the slip rate the flux carries, one field per face (Plus, Minus)
+            self.slip_f = {side: uw.discretisation.MeshVariable(f"fault_slip_{side}_{tag}", mesh, 1, degree=1)
+                           for side in ("Plus", "Minus")}
 
         eta_eff = self.host_cm.viscosity       # the viscoplastic viscosity (the weak plane's eta_0)
         self.eta_projection = uw.systems.Projection(mesh, self.log_eta)
@@ -2228,7 +2237,7 @@ class FaultedMesh:
                         raise RuntimeError(f"-uw_fault_flux_kappa: the faulted mesh has no boundary {name}{side} "
                                            f"(has {sorted(have)})")
                     # a list: a bare expression is refused ("Unsupported BC conds", job 5297)
-                    self.edot_projection.add_natural_bc([-FAULT_FLUX * self.slip_f.sym[0]], f"{name}{side}")
+                    self.edot_projection.add_natural_bc([-FAULT_FLUX * self.slip_f[side].sym[0]], f"{name}{side}")
         self.diagnostics = AnnulusDiagnostics(T_b, self.v, eta_eff, self.eta_T, heating)
         self.t_build = time.perf_counter() - wall
         level_cells = [int(uw.utilities.gather_data(m.dm.getHeightStratum(0)[1], bcast=True).sum())
@@ -2415,6 +2424,7 @@ class FaultedMesh:
         if SLIP_DAMAGE or FAULT_FLUX > 0:        # each split pair's place and slip rate, on every rank
             pts, rates = [np.zeros((0, 2))], [np.zeros(0)]
             pair_pts, pair_rates = [np.zeros((0, 2))], [np.zeros(0)]
+            pair_plus_over = [np.zeros(0, dtype=bool)]
             for name in self.names:
                 c, j, nrm = fault_pair_jumps(self.stokes, name, info)
                 c = np.asarray(c)[:, :2] if len(c) else np.zeros((0, 2))
@@ -2423,6 +2433,15 @@ class FaultedMesh:
                 v = np.asarray(uw.utilities.gather_data(v, bcast=True)).ravel()
                 pair_pts.append(c)
                 pair_rates.append(v)
+                if FAULT_FLUX > 0:               # is each pair's Plus copy (at -n) on the overriding side?
+                    nrm_g = np.asarray(uw.utilities.gather_data(
+                        (np.asarray(nrm)[:, :2] if len(nrm) else np.zeros((0, 2))).ravel(), bcast=True)).reshape(-1, 2)
+                    po = np.zeros(len(c), dtype=bool)
+                    if len(c) and getattr(self, "pieces", None) and name in self.pieces:
+                        line, th = line_inside(self.pieces[name][0])
+                        _, sd = segment_side(c - 0.5 * S * nrm_g, line)
+                        po = sd == overriding_side(line, th)
+                    pair_plus_over.append(po)
                 if len(v):
                     # above the split (the weak plane's part, uw_split_inset) the fault's line up to the surface takes
                     # the shallowest pair's slip rate (Louis, 2026-11-19: "extend damage to the surface")
@@ -2443,14 +2462,28 @@ class FaultedMesh:
             self.slip_xy, self.slip_rate = np.vstack(pts), np.concatenate(rates)
             if FAULT_FLUX > 0:                   # the flux's slip rate: every node the nearest split pair's. Only the
                 # split faces' own nodes enter the boundary integral, so the value elsewhere is never used; the split's
-                # end nodes are not pairs and take the last pair's slip, not 0 (the hub, 16 Dec)
+                # end nodes are not pairs and take the last pair's slip, not 0 (the hub, 16 Dec). Per face: a face off
+                # the chosen side (uw_fault_flux_side) carries none
                 from scipy.spatial import cKDTree
                 pxy, prate = np.vstack(pair_pts), np.concatenate(pair_rates)
-                vals = np.zeros(self.slip_f.array.shape[0])
+                plus_over = np.concatenate(pair_plus_over)
+                fside = str(params.uw_fault_flux_side)
+                on = {"Plus": np.ones(len(prate), dtype=bool), "Minus": np.ones(len(prate), dtype=bool)}
+                if fside != "both":
+                    on["Plus"] = plus_over if fside == "upper" else ~plus_over
+                    on["Minus"] = ~on["Plus"]
                 if len(prate):
                     self.split_r_top = float(np.hypot(pxy[:, 0], pxy[:, 1]).max())
-                    vals[:] = prate[cKDTree(pxy).query(np.asarray(self.slip_f.coords))[1]]
-                self.slip_f.array[:, 0, 0] = vals
+                for side, var in self.slip_f.items():
+                    vals = np.zeros(var.array.shape[0])
+                    if len(prate):
+                        vals[:] = (prate * on[side])[cKDTree(pxy).query(np.asarray(var.coords))[1]]
+                    var.array[:, 0, 0] = vals
+                if not FLUX_SIDE_LOGGED and len(prate):
+                    uw.pprint(f"FAULT FLUX SIDE {fside}: {len(prate)} pairs, Plus copy on the overriding side at "
+                              f"{plus_over.mean():.2f} of them; flux on Plus at {on['Plus'].mean():.2f}, on Minus at "
+                              f"{on['Minus'].mean():.2f}")
+                    FLUX_SIDE_LOGGED.append(True)
         rec = solver_record(info, attempts, start, caught,
                             {"transfer": t_transfer, "stokes": time.perf_counter() - wall - t_transfer})
         if params.uw_wall_check:
