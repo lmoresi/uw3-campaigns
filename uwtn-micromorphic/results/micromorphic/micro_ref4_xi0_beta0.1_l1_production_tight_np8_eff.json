@@ -1,0 +1,83 @@
+{
+ "ref": 4,
+ "xi": 0.0,
+ "beta": 0.1,
+ "l_km": 1.0,
+ "dim": 2,
+ "init": "micro_ref3_xi0_beta0.1_l1",
+ "reason": "CONVERGED_FNORM_ABS",
+ "converged": true,
+ "nl_its": 5,
+ "ksp_its": 151,
+ "linear": "production_tight",
+ "seed": true,
+ "warmup_its": 0,
+ "nprocs": 8,
+ "seconds": 3073.187111854553,
+ "h_min_km": 0.02154447645717647,
+ "floor_bound_over_floor": 67.06396359159119,
+ "chi_max": 6.8076831801104536e-15,
+ "taylor": null,
+ "W_horizontal_km": {
+  "L": 2.053513138699232,
+  "R": 1.8256092241846058
+ },
+ "W_vertical_km": {
+  "L": 3.395337996890509,
+  "R": 3.818121317911808
+ },
+ "W_integral_km": {
+  "median": 4.260641366729573,
+  "spread": 1.136375960060184,
+  "peak_over_background": 1.1595477266607075
+ },
+ "relative_peak": {
+  "L": 1.1823610005980312,
+  "R": 1.1713437821024721
+ },
+ "bands_horizontal": {
+  "L": {
+   "n_cuts": 4,
+   "x_peak": -0.25206249999999997,
+   "dip_deg": 36.48120474547368,
+   "W_equiv_km": 2.053513138699232,
+   "W_fwhm_km": 2.4328559261526834,
+   "W_equiv_spread_km": 1.6141216342119253,
+   "amp_max": 3.615940218000159
+  },
+  "R": {
+   "n_cuts": 4,
+   "x_peak": 0.2511375,
+   "dip_deg": 36.22052994516803,
+   "W_equiv_km": 1.8256092241846058,
+   "W_fwhm_km": 2.1318344632812125,
+   "W_equiv_spread_km": 1.631708857115223,
+   "amp_max": 3.61480608782635
+  }
+ },
+ "bands_vertical": {
+  "L": {
+   "n_cuts": 4,
+   "y_peak": -0.2868875000000001,
+   "dip_deg": 43.637471800011156,
+   "dip_ok": true,
+   "W_equiv_km": 3.395337996890509,
+   "W_fwhm_km": 3.5697839997033554,
+   "W_equiv_spread_km": 2.315516612752457,
+   "amp_max": 0.7220623639352876
+  },
+  "R": {
+   "n_cuts": 4,
+   "y_peak": -0.28664,
+   "dip_deg": 44.35661229185325,
+   "dip_ok": true,
+   "W_equiv_km": 3.818121317911808,
+   "W_fwhm_km": 4.249301198019074,
+   "W_equiv_spread_km": 1.1342482715399689,
+   "amp_max": 0.715620291709188
+  }
+ },
+ "W_outside9_km": 4.635233673084638,
+ "W_outside9_spread_km": 0.75994348224381,
+ "peak_outside9": 1.2311041416612958
+}

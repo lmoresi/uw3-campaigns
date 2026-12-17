@@ -1,0 +1,65 @@
+{
+ "ref": 3,
+ "xi": 0.0,
+ "c": 1.0,
+ "l_km": 0.37,
+ "omega_degree": 1,
+ "init": "seed",
+ "nprocs": 4,
+ "reason": "CONVERGED_FNORM_ABS",
+ "converged": true,
+ "nl_its": 5,
+ "ksp_its": 5,
+ "linear": "exact",
+ "seed": true,
+ "warmup_its": 0,
+ "seconds": 36.519567012786865,
+ "h_min_km": 0.04308895291435399,
+ "bands": {
+  "L": {
+   "n_cuts": 4,
+   "x_peak": -0.22893750000000002,
+   "dip_deg": 37.81436577126632,
+   "W_equiv_km": 2.9200452653121163,
+   "W_fwhm_km": 2.778538730311399,
+   "W_equiv_spread_km": 2.2149747623982727,
+   "amp_max": 4.08313956118073
+  },
+  "R": {
+   "n_cuts": 4,
+   "x_peak": 0.2257,
+   "dip_deg": 38.44062309977386,
+   "W_equiv_km": 2.967124539269514,
+   "W_fwhm_km": 2.8292933665808255,
+   "W_equiv_spread_km": 2.2587154714995608,
+   "amp_max": 4.084155085720625
+  }
+ },
+ "W_equiv_km": {
+  "L": 2.9200452653121163,
+  "R": 2.967124539269514
+ },
+ "omega_range": [
+  -1.9652505210327322e-14,
+  1.9680885022967158e-14
+ ],
+ "relative_rotation_range_strong": null,
+ "viscosity_range_strong_Pas": null,
+ "taylor": null,
+ "W_vertical_km": {
+  "L": 3.633504396589279,
+  "R": 3.6206388227943105
+ },
+ "relative_peak": {
+  "L": 1.0861612757268837,
+  "R": 1.0628963911990859
+ },
+ "W_integral_km": {
+  "median": 4.0971921552414985,
+  "spread": 0.7123176260318962,
+  "peak_over_background": 1.0425586371938687
+ },
+ "W_outside9_km": 4.669094227052569,
+ "W_outside9_spread_km": 1.6227479064514991,
+ "peak_outside9": 1.1780561109296932
+}
