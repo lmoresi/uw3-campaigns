@@ -80,6 +80,7 @@ SCALED = [
     ("uw_yield_zone_depth_km", "yield_zone_depth", "km"),
     ("uw_wedge_depth_km", "wedge_depth", "km"),
     ("uw_wedge_dist_km", "wedge_dist", "km"),
+    ("uw_wedge_top_km", "wedge_top", "km"),
     ("uw_slip_damage_km", "slip_damage", "km"),
     ("uw_slip_damage_sigma_km", "slip_damage_sigma", "km"),
     ("uw_zone_tau0_mpa", "zone_tau0", "mpa"),
