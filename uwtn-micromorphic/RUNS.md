@@ -15,7 +15,7 @@ Provenance for `results/`. Cleaned from the run session's record for this public
 ## Jobs
 - **5288:** cancelled. Every Cosserat run converged and then stopped at the units refusal in its record. No records or checkpoints were written, so the ref 4 and ref 5 runs could not start. Fixed in ef6fd3b.
 - **5289:** 14 Dec, 02:22-08:30, one node, at most 16 ranks, about 92 core-h. 13 runs, all converged (CONVERGED_FNORM_ABS):
-  - the Cosserat set C1-C9 (c = 1, xi = 0; l = 1 km refs 1-5, l = 0.5 km refs 2-5);
+  - the Cosserat set Cos1-Cos9 (c = 1, xi = 0; l = 1 km refs 1-5, l = 0.5 km refs 2-5);
   - the matched pair M1-M3 (Cosserat l = 0.37 km refs 3 and 4; micromorphic l = 1 km ref 4);
   - M3's starting run, micromorphic l = 1 km ref 3, serial.
 
