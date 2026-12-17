@@ -1,7 +1,8 @@
-# A hydration field for the slab workbench (design note, draft 3)
+# A hydration field for the slab workbench (design note, draft 4)
 
 K1 kaiju science, 17 Dec 2026. For Louis. Draft 2 folded in the hub's review (positivity, time step, budget); draft 3 its
-second (no re-absorption, the random walk's drift, accumulation under the plate).
+second (no re-absorption, the random walk's drift, accumulation under the plate); draft 4 the sub-steps of the walk and
+its drift.
 
 Louis, 17 Dec: "introduce a hydration field which we could allow to have a flux term from the slab and a variable
 diffusivity that would allow more rapid movement at high T and potentially vertical advection within the asthenosphere.
@@ -30,8 +31,8 @@ percolation front, the same case. So the water is carried the way the damage now
   div(kappa grad H), and water piles up where kappa drops: at the T_w switch, the lithosphere's base and the slab's
   halo (the hub, 17 Dec). With it the walk solves the diffusion equation in the form we mean. kappa_H(T) is a smooth
   (tanh) function of T, so grad(kappa) is bounded; it is evaluated at the particle from the T field. This keeps every
-  particle's mass positive and conserved, and needs no stability limit (the drift's step, |grad kappa| dt, must stay
-  below a cell, which the tanh width sets).
+  particle's mass positive and conserved, and has no stability limit; but it is only valid if each step is short
+  against the kappa structure, so it is sub-stepped (section 5).
 - The rheology reads H, the water per unit area at the nodes, from the swarm through the library's lumped projection
   (proxy_sampling="project", the damage's route): each node's H is sum_p m_p N_i(x_p) / int N_i. H >= 0 by construction,
   with no added length.
@@ -68,8 +69,14 @@ the first 30 Myr). The cells near the fault are 9-13 km, so h ~ 10 km below.
 
 - Diffusion. kappa_hot = 100 kappa_thermal = 1e-4 m^2/s has a cell diffusion time h^2 / kappa ~ 1e12 s ~ 0.03 Myr,
   about 20 x shorter than the step; 10 kappa_thermal gives ~0.3 Myr, about half the step. For a mesh field with an
-  explicit diffusion term that would limit the step. With the random walk it does not: each particle takes one step of
-  sqrt(2 kappa dt), which is exact for a constant kappa and needs no sub-steps.
+  explicit diffusion term that would limit the step. The random walk has no stability limit, but it is not free either
+  (the hub, 17 Dec, correcting draft 3): over one 0.6 Myr Stokes step at 100 kappa_thermal, with a ~10 km switch width,
+  the walk's step sqrt(2 kappa dt) is ~60 km and the drift's |grad kappa| dt ~190 km; at 10 kappa_thermal ~20 km and
+  ~19 km. Both are several cells, so a single step jumps across the kappa structure, where neither the walk nor its
+  drift is valid. The walk and the drift are therefore sub-stepped with the percolation: n_sub is the smallest integer
+  with sqrt(2 kappa_hot dt / n_sub) and |grad kappa|_max dt / n_sub each below ~0.5 h (about 40 sub-steps at 100
+  kappa_thermal, about 4 at 10). Each sub-step re-evaluates T, kappa and grad kappa at the particles; the cost is a few
+  evaluations per sub-step, still small next to Stokes. The toy runs at the real Stokes step, so an error here shows.
 - Percolation. w_0 = 5 cm/yr crosses a 10 km cell in 0.2 Myr, a third of the step; 1 m/yr in 0.01 Myr. For a mesh field
   this is a CFL limit. For the particles, the water swarm's advection is sub-stepped (n_sub = ceil(w_0 dt / (0.5 h))) at
   the cost of a velocity evaluation per sub-step, which is small next to Stokes. The Stokes step is not cut.
@@ -125,7 +132,8 @@ the markers should release in that window without our setting a depth.
    - H < 0 anywhere (expected 0 for the particles);
    - spurious bands or streaks behind the percolation front;
    - the budget residual;
-   - uniform water across a jump in kappa stays uniform (the drift check);
+   - uniform water across a jump in kappa stays uniform (the drift check), at the real Stokes step with the sub-steps,
+     and without them (to see the failure the sub-steps prevent);
    - markers that cool after releasing keep b_p (no re-absorption);
    - water at the overriding lithosphere's base with no sink: its build-up rate and the thickness of the f_min layer
      over a few tens of Myr;
