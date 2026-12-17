@@ -50,6 +50,23 @@ Command form: `mpiexec -n <ranks> python -u drivers/cosserat_notch.py <arguments
 - **If your micromorphic refs 3-5 rerun already has an l = 1 ref 4** with the same flags (`-uw_linear production_tight -uw_ksp_max_it 500 -uw_budget 30`), it stands for M3. Then skip M3 and say so.
 - The matched profiles come afterwards from `python drivers/profile_pairs.py` (serial).
 
+### Micromorphic set: l = 0.5 km refs 1-5, and l = 1 km refs 1-2 (C1, 2026-12-17)
+**Like for like with K2's pinned l = 1 km refs 3-5 (job 5248):** use exactly that job's flags and rank counts, changing only `-uw_l_km`. The arguments below are the default if job 5248's differ in nothing but the length. If they differ in anything else (ranks for ref 3, `-uw_ksp_max_it`, `-uw_budget`, `-uw_monitor`), follow job 5248 and say so in RUNS.md. Driver: `drivers/micromorphic_notch.py` (constant H = beta x eta_bg through `add_coupled_field`; beta 0.1, xi 0).
+
+| # | run name written | ranks | arguments | campaign wall |
+|---|---|---|---|---|
+| U1 | `micro_ref1_xi0_beta0.1_l1` | 1 | `-uw_ref 1 -uw_xi 0 -uw_beta 0.1 -uw_l_km 1` | 180 s |
+| U2 | `micro_ref2_xi0_beta0.1_l1` | 1 | `-uw_ref 2 -uw_xi 0 -uw_beta 0.1 -uw_l_km 1` | 263 s |
+| L1 | `micro_ref1_xi0_beta0.1_l0.5` | 1 | `-uw_ref 1 -uw_xi 0 -uw_beta 0.1 -uw_l_km 0.5` | 104 s |
+| L2 | `micro_ref2_xi0_beta0.1_l0.5` | 1 | `-uw_ref 2 -uw_xi 0 -uw_beta 0.1 -uw_l_km 0.5` | 173 s |
+| L3 | `micro_ref3_xi0_beta0.1_l0.5` | 1 | `-uw_ref 3 -uw_xi 0 -uw_beta 0.1 -uw_l_km 0.5` | 486 s |
+| L4 | `micro_ref4_xi0_beta0.1_l0.5_production_tight_np8` | 8 | `-uw_ref 4 -uw_xi 0 -uw_beta 0.1 -uw_l_km 0.5 -uw_linear production_tight -uw_budget 30 -uw_init results/micromorphic/checkpoints/micro_ref3_xi0_beta0.1_l0.5` | about 1 h (estimate: the campaign ran ref 4 serially from an older warm-start format, 5.7 h) |
+| L5 | `micro_ref5_xi0_beta0.1_l0.5_production_tight_np16` | 16 | `-uw_ref 5 -uw_xi 0 -uw_beta 0.1 -uw_l_km 0.5 -uw_linear production_tight -uw_budget 30 -uw_init results/micromorphic/checkpoints/micro_ref4_xi0_beta0.1_l0.5_production_tight_np8` | 5546 s on the campaign machine (about 1.5x that on kaiju) |
+
+- U1 and U2 start from the viscous seed, like refs 1-3 at both lengths. They are new runs, not inputs to job 5248's ref 3.
+- After the runs: `python drivers/measure_current.py` for the micromorphic runs at both lengths (or the record's `W_outside9_km` / `peak_outside9`, the same estimator), so every micromorphic W and peak in the note comes from one measure. The l = 0.5 rows pair with the Cosserat l = 0.5 set above.
+- **Size:** L4 about 8 core-h, L5 about 25-35 core-h on kaiju, the serial runs about 20 min. Total **about 35-45 core-h**, with L5 the long pole.
+
 ## Size
 - **Cosserat set:**
   - refs 1-3: serial, about 20 min in all;
