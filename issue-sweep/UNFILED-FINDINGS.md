@@ -230,6 +230,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 224 | Saddle-point solve at rest fails: plain Stokes with zero load reports DIVERGED_LINE_SEARCH after 0 its (Elasticity_Mixed inherits); zero residual -> zero target -> atol 0, PETSc test is strict (<). Displacement form converges | | H8 2026-12-14. One-line fix in petsc_generic_snes_solvers.pyx: needs Louis OK. LOUIS APPROVED 2026-12-14 (zero-initial-residual scope; failing test, hashes, np 2). H8 PR; W1 serial, H1 parallel. |
 | 225 | evaluate refuses spin - omega (unitless velocity gradient mixed with omega 1/s) in a model with reference quantities, while the solver accepts the same term in its residual; cost a Cosserat run set (driver fixed campaign-side, ef6fd3b) | | H4/K2 2026-12-17. Question to H3 after #1415 (which side is right). |
 | 226 | Building a new mesh resets the shared model time t to 0 for every mesh | | Filed #1420 (H6 finding). Owner H6 after #1417 reviews. |
-| 227 | Oblique sheared lid with u_x pinned at a corner: PCSETUP_FAILED (development too); strict xfail in test_1066 (#1417) | | H6 2026-12-17; to file once H6 sends the minimal setup. |
+| 227 | Oblique sheared lid with u_x pinned at a corner: PCSETUP_FAILED (development too); strict xfail in test_1066 (#1417) | | H6 2026-12-17; to file once H6 sends the minimal setup. Filed #1422 2026-12-17. Unowned (W1 or H6 after current work). |
 
 Underworld development team with AI support from Claude Code
