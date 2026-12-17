@@ -1,6 +1,7 @@
-# A hydration field for the slab workbench (design note, draft 2)
+# A hydration field for the slab workbench (design note, draft 3)
 
-K1 kaiju science, 17 Dec 2026. For Louis. Draft 2 folds in the hub's review (positivity, time step, budget).
+K1 kaiju science, 17 Dec 2026. For Louis. Draft 2 folded in the hub's review (positivity, time step, budget); draft 3 its
+second (no re-absorption, the random walk's drift, accumulation under the plate).
 
 Louis, 17 Dec: "introduce a hydration field which we could allow to have a flux term from the slab and a variable
 diffusivity that would allow more rapid movement at high T and potentially vertical advection within the asthenosphere.
@@ -24,9 +25,13 @@ percolation front, the same case. So the water is carried the way the damage now
 - Each step they move with v + w(T) r_hat (the mantle velocity plus the upward percolation velocity, section 4), by
   the library's swarm advection. The percolation is a property of the water, so the water swarm moves relative to the
   rock; the crust markers do not.
-- Diffusion, where wanted, is a random walk: each particle is displaced by a Gaussian step of standard deviation
-  sqrt(2 kappa_H(T) dt) per component. This keeps every particle's mass positive and conserved, and needs no stability
-  limit.
+- Diffusion, where wanted, is a random walk with drift: each particle moves by grad(kappa_H) dt plus a Gaussian step of
+  standard deviation sqrt(2 kappa_H(T) dt) per component. Without the drift the walk solves dH/dt = lap(kappa H), not
+  div(kappa grad H), and water piles up where kappa drops: at the T_w switch, the lithosphere's base and the slab's
+  halo (the hub, 17 Dec). With it the walk solves the diffusion equation in the form we mean. kappa_H(T) is a smooth
+  (tanh) function of T, so grad(kappa) is bounded; it is evaluated at the particle from the T field. This keeps every
+  particle's mass positive and conserved, and needs no stability limit (the drift's step, |grad kappa| dt, must stay
+  below a cell, which the tanh width sets).
 - The rheology reads H, the water per unit area at the nodes, from the swarm through the library's lumped projection
   (proxy_sampling="project", the damage's route): each node's H is sum_p m_p N_i(x_p) / int N_i. H >= 0 by construction,
   with no added length.
@@ -38,9 +43,10 @@ Section 8 is the mesh-field alternative, kept for comparison in the toy.
 The oceanic-crust particles (`ocrust`, already carried with the slab) each carry a bound-water content b_p, set to h_0
 when the crust is made at the ridge. Each step, a marker whose temperature is in the dehydration interval releases
 
-    db_p = b_p - h_0 * g(T_p),   g(T) = (1 - tanh((T - T_d) / dT_d)) / 2
+    db_p = max(b_p - h_0 * g(T_p), 0),   g(T) = (1 - tanh((T - T_d) / dT_d)) / 2
 
 (g falls from 1 to 0 through T_d), and a water particle of mass db_p x (the marker's crust area) is born at its place.
+The clip at 0 means a marker that cools again after releasing (g rises) does not take water back: b_p only falls.
 The release follows where the crust actually heats up and moves with the slab's thermal structure; nothing ties it to
 the fault line or a chosen depth. (Option (b) of draft 1, a volume band at the slab top, is dropped: it needs the fault
 line for placement, and the base mesh is not split, so it cannot be a face flux.)
@@ -81,8 +87,11 @@ summed over all ranks. The residual must be at round-off; it is the check that n
 
 ## 7. Sink (optional) and rheology
 
-- Sink: R = m_p / tau_m where T is above a melting temperature T_m (water leaving with melt). Start without it and see
-  whether H saturates under the arc.
+- Sink: R = m_p / tau_m where T is above a melting temperature T_m (water leaving with melt). Without any sink, water
+  that rises to the overriding lithosphere's base stops there (w = 0 and kappa = 0 below T_w) and builds up without
+  limit, leaving a layer at f_min under the plate whose thickness grows with run time (the hub, 17 Dec). The toy
+  measures whether and how fast this happens (section 10); it decides Louis's question 2. If it does, the sink (or water
+  leaving through the plate at a slow rate) is needed from the start.
 - Rheology: the viscosity, not the yield stress, times f(H) = max(exp(-beta H / H_ref), f_min), through
   set_viscoplastic's viscous_factor (added with the weak wedge, 323e95c). With beta = ln(1/f_min), H = H_ref gives
   f_min. The damage acts on the yield stress, so the two stay separate. Hirth & Kohlstedt (2003) give olivine creep
@@ -116,6 +125,10 @@ the markers should release in that window without our setting a depth.
    - H < 0 anywhere (expected 0 for the particles);
    - spurious bands or streaks behind the percolation front;
    - the budget residual;
+   - uniform water across a jump in kappa stays uniform (the drift check);
+   - markers that cool after releasing keep b_p (no re-absorption);
+   - water at the overriding lithosphere's base with no sink: its build-up rate and the thickness of the f_min layer
+     over a few tens of Myr;
    - where the weak region settles, and how it moves with T_w, w_0 and kappa_hot.
    First without the Stokes coupling, then with the viscosity factor.
 2. Driver option (-uw_hydration 1 and the parameters above), off by default.
