@@ -215,7 +215,7 @@ def eta_of_T(T_sym, deta, arrhenius=None):
 
 
 def set_viscoplastic(stokes, T_sym, deta, tau0, tau1, softness, r_o, weak=1, yield_factor=1,
-                     asthenosphere=None, lower_mantle=None, eta_ref=None, arrhenius=None):
+                     asthenosphere=None, lower_mantle=None, eta_ref=None, arrhenius=None, viscous_factor=1):
     """Temperature-dependent viscosity capped by a yield stress that grows with depth
     below the outer wall. ``weak`` (1 by default) multiplies both the viscosity and
     the yield stress, for a weak zone; ``yield_factor`` multiplies the yield stress
@@ -223,7 +223,8 @@ def set_viscoplastic(stokes, T_sym, deta, tau0, tau1, softness, r_o, weak=1, yie
     the viscosity by ``factor`` in a depth channel (see ``asthenosphere_factor``);
     ``lower_mantle`` = (factor, top, ramp) multiplies it below ``top`` (see
     ``lower_mantle_factor``); ``arrhenius``: the temperature law's Arrhenius form (see
-    ``eta_of_T``; None is Frank-Kamenetskii). ``eta_ref`` (a units run): the viscosity at the basal
+    ``eta_of_T``; None is Frank-Kamenetskii). ``viscous_factor`` multiplies the viscosity alone (a weak region
+    whose yield stress is unchanged, e.g. the mantle wedge). ``eta_ref`` (a units run): the viscosity at the basal
     temperature as an expression with units, which then also floors the viscosity;
     ``tau0`` and ``tau1`` are then a stress and a stress per length, and the solver
     non-dimensionalises all three. Returns eta(T) with those factors, the viscosity the
@@ -234,6 +235,7 @@ def set_viscoplastic(stokes, T_sym, deta, tau0, tau1, softness, r_o, weak=1, yie
         eta_T = eta_T * asthenosphere_factor(depth, *asthenosphere)
     if lower_mantle is not None:
         eta_T = eta_T * lower_mantle_factor(depth, *lower_mantle)
+    eta_T = eta_T * viscous_factor
     if eta_ref is not None:
         eta_T = eta_ref * eta_T
     stokes.constitutive_model = uw.constitutive_models.ViscoPlasticFlowModel

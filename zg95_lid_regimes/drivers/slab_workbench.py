@@ -349,6 +349,15 @@ params = uw.Params(
                                 #   accumulation is not present"
     uw_heating_nw_m3=1.32,      # internal heating
     uw_yield_softness=0.2,
+    # an inherently weak mantle wedge (Louis, 2026-12-17: "Magali Billen made the point the the wedge might well be
+    # inherently weak"; "Try it - say a 0.1 viscosity factor"): the viscosity (not the yield stress) times uw_wedge_eta
+    # on the overriding plate's side of each fault, within uw_wedge_dist_km of its line and shallower than
+    # uw_wedge_depth_km, in rock hotter than uw_wedge_T_c (so the overriding lithosphere keeps its viscosity). The
+    # region follows the fault (rebuilt with each faulted mesh, as the yield zone is); it does not depend on damage
+    uw_wedge_eta=1.0,           # 1: no weak wedge
+    uw_wedge_T_c=1175.0,        #   hotter than this (C; the 1175 C lithosphere base), tapered over 0.02 of T (~50 C)
+    uw_wedge_depth_km=200.0,    #   shallower than this
+    uw_wedge_dist_km=200.0,     #   within this distance of the fault's line
     # an asthenosphere: the viscosity times uw_asth in a channel between two depths
     uw_asth=1.0,                # 1: no channel; 0.01-0.1 for a weak channel under the lid
     uw_asth_top_km=348.0,
@@ -2129,6 +2138,20 @@ class FaultedMesh:
                 inz |= keep
             self.yzone.array[:, 0, 0] = inz.astype(float)
             zone_cells = int(uw.utilities.gather_data(int(inz.sum()), bcast=True).sum())
+        self.wedge = None                       # uw_wedge_eta < 1: the weak wedge's cells (its temperature taper below)
+        if float(params.uw_wedge_eta) < 1 and self.faults:
+            self.wedge = uw.discretisation.MeshVariable(f"wedge_{tag}", mesh, 1, degree=0, continuous=False)
+            centroids = np.asarray(model_xy(self.wedge))
+            inw = np.zeros(len(centroids), dtype=bool)
+            for name, (spine, trace) in self.pieces.items():
+                line, th = line_inside(spine)
+                dist, side = segment_side(centroids, line)
+                inw |= ((side == overriding_side(line, th)) & (dist < float(model.wedge_dist))
+                        & ((r_o - np.hypot(centroids[:, 0], centroids[:, 1])) < float(model.wedge_depth)))
+            self.wedge.array[:, 0, 0] = inw.astype(float)
+            wedge_cells = int(uw.utilities.gather_data(int(inw.sum()), bcast=True).sum())
+            uw.pprint(f"WEAK WEDGE {tag}: {wedge_cells} cells (viscosity x {float(params.uw_wedge_eta):g} where hotter "
+                      f"than {float(params.uw_wedge_T_c):g} C)")
         # the fault's band (uw_fault_precedence): every band cell, the weak plane's included, where the
         # fault's own rheology alone applies
         self.band_mask = None
@@ -2176,8 +2199,12 @@ class FaultedMesh:
                 Z = sympy.Max(Z, sympy.Min(self.G / YIELD_DAMAGE, 1))
             y0 = zone_tau0 + (1 - Z) * 1.0e4 * tau0
             y1 = zone_tau1
+        wedge_factor = 1
+        if self.wedge is not None:
+            wedge_factor = 1 - (1 - float(params.uw_wedge_eta)) * self.wedge.sym[0] * (
+                1 + sympy.tanh((self.T.sym[0] - float(model.wedge_T)) / 0.02)) / 2
         self.eta_T = set_viscoplastic(s, self.T.sym[0], deta, y0, y1, params.uw_yield_softness,
-                                      r_o, weak, yield_factor, asthenosphere=asth,
+                                      r_o, weak, yield_factor, asthenosphere=asth, viscous_factor=wedge_factor,
                                       lower_mantle=((params.uw_lm_eta, model.lm_depth, model.lm_ramp)
                                                     if params.uw_lm_eta != 1 else None),
                                       arrhenius=ARRHENIUS)
