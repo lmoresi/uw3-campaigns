@@ -2479,6 +2479,11 @@ class FaultedMesh:
                     if len(prate):
                         vals[:] = (prate * on[side])[cKDTree(pxy).query(np.asarray(var.coords))[1]]
                     var.array[:, 0, 0] = vals
+                if fside != "both" and len(prate) and 0.02 < plus_over.mean() < 0.98:
+                    # the Plus copies must all lie on one side; a mixed fraction means the gathered normals and pair places
+                    # do not line up (or the side test fails), and the flux would go to the wrong faces (the hub, 17 Dec)
+                    raise RuntimeError(f"-uw_fault_flux_side {fside}: the Plus copy is on the overriding side at "
+                                       f"{plus_over.mean():.2f} of {len(prate)} pairs, not 0 or 1; stopping")
                 if not FLUX_SIDE_LOGGED and len(prate):
                     uw.pprint(f"FAULT FLUX SIDE {fside}: {len(prate)} pairs, Plus copy on the overriding side at "
                               f"{plus_over.mean():.2f} of them; flux on Plus at {on['Plus'].mean():.2f}, on Minus at "
