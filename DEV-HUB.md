@@ -3338,3 +3338,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-17 C1: H4 micromorphic set args at campaigns 07cece1 (U1-2, L1-5); sent to K2 (like-for-like with job 5248; ~35-45 core-h; stop before UWTN tally passes 110 core-h).
 - 2026-12-17 C1: #1410 update-branch (H6 no unpushed) -> f5ab2dfc, CI watch. #1417 at 634681cd (docs folded incl. boundary-condition-rulings.md; pyx docstring text in body for Louis). Filed #1422 (oblique lid + u_x corner PCSETUP_FAILED; row 227).
 - 2026-12-17 C1: LOUIS APPROVED (1) #1394 .pyx changes (add_natural_bc docstring + setter reorder); (2) #1417 datum-wall exception (non-zero datum keeps the given normal). Pending with Louis: kaiju->hyperion copy of uwtn_k2_5289b.tar.gz; CLAUDE.md free-slip ruling update; #1417 pyx docstring text.
+- 2026-12-17 C1: Louis copied uwtn_k2_5289b.tar.gz to his hyperion home; H4 to verify sha256 and commit results to uwtn-micromorphic/results/.
