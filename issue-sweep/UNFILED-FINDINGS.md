@@ -244,5 +244,7 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 238 | `_integration_point_state._evaluate` imports mpi4py directly (`from mpi4py import MPI`, allreduce op=MPI.MAX); the library rule is uw.MPI (uw.MPI.MAX). From #1427. | W1, #1427 serial review | open |
 | 239 | Integration-point store unit-refusal messages print the declared unit as a quantity ("declared in 1 Pa", "1 m"); use `{declared.units:~}`. From #1427. | W1, #1427 serial review | open |
 | 240 | `import underworld3 as uw` inside the per-entry loop of `_integration_point_state.update()` (~line 399); hoist to the top of update. From #1427. | W1, #1427 serial review | open |
+| 241 | rotated_bc.py ~line 3162: the coupled-field Cartesian coarse-transfer TODO is marked TODO(BUG), but measurement shows no cost (#1419, 14 cases). Relabel it as a plain TODO pointing at #1419 when the file is next touched. | W1, #1419 measurements | open |
+| 242 | test_1087 (split add-on levels): on today's development the welded tail takes 4 velocity iterations at k=2 and k=3, against 7 and 5 on the split levels. The test's comment ("welded tail takes 13 at k = 3 and grows with k") is stale, and its bound its <= 8 would also pass on the welded tail. This bears on the add-on-levels ruling (split over welded was also worse on the easy fixture in an earlier look). Needs a rerun on a fixture that localises before anything is concluded. | W1, #1419 measurements | open; for Louis with the add-on ruling |
 
 Underworld development team with AI support from Claude Code
