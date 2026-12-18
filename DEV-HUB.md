@@ -3381,3 +3381,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-18 C1: #1427 (Elasticity integration-point store, H8, head 2db84967; 6 files incl. function/_dmfield_wrapper.pyx). H1 is on the parallel review; W1 does serial after #1416. PR text is label-clean. Row 235 goes into the Maxwell PR; row 233 stays a row.
 - 2026-12-18 C1: Louis: H4 conservative-transport design note after the n=3 results. #1415 update-branch -> 61206bb5 (H3: no unpushed commits); CI watch running.
 - 2026-12-18 C1: #1427 H1 parallel READY at 2db84967 (np 1-4 bit-identical per-cell; restart across np exact or 4e-14; units set 396/17 vs 394/17). Low -> row 237 (plain 0 refused). W1 serial review pending, after #1416.
+- 2026-12-18 C1: #1415 (matrix units) merged 7bdfb29b on green CI at 61206bb5; #1413 labelled fixed-in-development, left open. Reviews (H1 parallel and serial) still to post once H5 is cleared.
