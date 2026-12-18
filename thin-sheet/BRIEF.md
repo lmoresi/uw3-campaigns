@@ -48,7 +48,9 @@ results, documented with a user-facing example, and specified for hand-over to t
    capability guide that names ThinSheet.
 4. Hand-over note for surface-process coupling: which fields go out (crustal thickness, isostatic elevation, uplift
    rate, horizontal velocity) and in what units, on what mesh or sampling, at what time-step interface, and whether
-   anything comes back (erosion changing thickness or load). Louis names the coupling tools' owners.
+   anything comes back (erosion changing thickness or load). Louis, 18 Dec: the surface-process tools are a separate
+   project, mentioned for context at this stage; write the note so that project can pick it up, with no coupling work
+   now.
 
 ## Rules
 
