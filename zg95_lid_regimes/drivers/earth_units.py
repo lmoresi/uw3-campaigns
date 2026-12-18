@@ -84,6 +84,7 @@ SCALED = [
     ("uw_fault_above_ocrust_deep_km", "fault_above_ocrust_deep", "km"),
     ("uw_fault_offset_switch_km", "fault_offset_switch", "km"),
     ("uw_fault_offset_ramp_km", "fault_offset_ramp", "km"),
+    ("uw_fit_layer_km", "fit_layer", "km"),
     ("uw_slip_damage_km", "slip_damage", "km"),
     ("uw_slip_damage_sigma_km", "slip_damage_sigma", "km"),
     ("uw_zone_tau0_mpa", "zone_tau0", "mpa"),

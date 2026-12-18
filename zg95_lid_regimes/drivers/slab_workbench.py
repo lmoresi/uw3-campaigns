@@ -518,6 +518,8 @@ params = uw.Params(
                                 #   ("line_above_share": ~0 above the line, toward 1 where the fault crossed the crust).
                                 #   0: the fault offset first and its top found on the offset curve (every run before)
     uw_fault_above_ocrust_km=7.0,  # uw_fault_follow ocrust: the fault this far above the line
+    uw_fit_layer_km=0.0,        # > 0: the fault fit's length scale (its march window +-half, its band 3x, the leaving point's
+                                #   tolerance), independent of the melange's thickness; 0: uw_crust_thick_km (to 2026-12-19)
     uw_fault_above_ocrust_deep_km=-1.0,  # >= 0 (Louis, 2026-12-18: "The melange should be part of the over-riding plate";
                                 #   Q17yhMqB/Bw with the fault 6 km above the line everywhere: the top's join ran ~400 km
                                 #   out along the incoming plate, the 28 Nov artefact, since the attach top is meant with
@@ -1618,10 +1620,14 @@ def crust_spline_points(faults):
     2026-11-12)."""
     from scipy.interpolate import make_smoothing_spline
     from scipy.spatial import cKDTree
-    cap, ct, ds, band = fault_depth_cap(), crust_thick, 0.005, 3.0 * crust_thick
+    # the fit's length scale: the march's window and band, the leaving point's tolerance. It was the melange's thickness;
+    # a thin melange (1 km, Louis 19 Dec) shrank the window to +-0.5 km and the march stopped at the first bend (Q17yhMqM
+    # step 0). -uw_fit_layer_km sets it apart from the melange (0: the melange's thickness, as before)
+    fit_t = float(model.fit_layer) if float(params.uw_fit_layer_km) > 0 else crust_thick
+    cap, ct, ds, band = fault_depth_cap(), fit_t, 0.005, 3.0 * fit_t
     L0 = 0.0                                         # the followed layer's depth on the incoming plate (its top)
     if FOLLOW_OCRUST:                                # the oceanic-crust line: a narrower band, from its own depth
-        band, L0 = 1.5 * crust_thick, float(model.ocrust_depth)
+        band, L0 = 1.5 * fit_t, float(model.ocrust_depth)
     xy = np.asarray(swarm_xy(), dtype=float)
     marker = np.asarray((markers["ocrust"][0] if FOLLOW_OCRUST else crust_var).array[:, 0, 0]).ravel()
     keep = marker > 0.5
