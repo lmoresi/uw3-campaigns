@@ -3369,3 +3369,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-18 C1: #1417 CI green at b435cd3e; waiting on H1 np 3 delta + W1 serial rerun. H1 lent cores 83-86 to H4 for ~2 h (accepted). Row 234: np 3 run-to-run last-bit non-reproducibility.
 - 2026-12-18 C1: W1 #1417 serial READY at b435cd3e (37 passed incl. fingerprint pin; docs build clean). Nit for H6's next touch: test_1070 _constrained_leak imports mpi4py directly (use uw.MPI). Merge waits on H1's np 3 delta; posting still blocked on Louis->H5.
 - 2026-12-18 C1: #1425 H1 serial READY (69 passed; gates 0; Sphinx clean); CI green at 06e4a431 (6 behind). Lows -> row 232 note + row 235. Merge queue: #1397 (H5), #1417 (H1 np 3), #1425, #1415 (H5 serial), #1416 (W1 serial); all hold on posted reviews (Louis->H5).
+- 2026-12-18 C1: #1417 H1 parallel READY at b435cd3e (np 3 rotated set = dev + new test). Both reviews READY, CI green. Holding merge for posted reviews (asked Louis).
