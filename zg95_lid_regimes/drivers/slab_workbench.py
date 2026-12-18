@@ -518,6 +518,16 @@ params = uw.Params(
                                 #   ("line_above_share": ~0 above the line, toward 1 where the fault crossed the crust).
                                 #   0: the fault offset first and its top found on the offset curve (every run before)
     uw_fault_above_ocrust_km=7.0,  # uw_fault_follow ocrust: the fault this far above the line
+    uw_fault_above_ocrust_deep_km=-1.0,  # >= 0 (Louis, 2026-12-18: "The melange should be part of the over-riding plate";
+                                #   Q17yhMqB/Bw with the fault 6 km above the line everywhere: the top's join ran ~400 km
+                                #   out along the incoming plate, the 28 Nov artefact, since the attach top is meant with
+                                #   the fault on the plate's surface): the fault's offset above the line by the line's
+                                #   depth, uw_fault_above_ocrust_km shallower than uw_fault_offset_switch_km, this value
+                                #   deeper than the switch + uw_fault_offset_ramp_km, linear between. So the fault keeps
+                                #   to the plate's surface on the plate and at the trench (17.4 = the line's depth) and
+                                #   lies at the melange's base at depth (6). < 0: one offset everywhere (to 2026-12-18)
+    uw_fault_offset_switch_km=30.0,  #   the line's depth where the offset starts to change
+    uw_fault_offset_ramp_km=20.0,    #   over this depth range
     uw_fault_attach_km=20.0,    # uw_fault_top attach: the depth from which the fault leaves the fitted curve for the surface
     uw_fault_attach_radius_km=0.0,  # uw_fault_top attach: the join's least radius of curvature (0: two rungs, 2 x S);
                                 #   < 0 (Louis, 2026-12-01: "I am keen to let the fault flatten if it wants"): no target, the
@@ -951,6 +961,8 @@ if FAULT_FLUX > 0:
     if str(params.uw_fault_flux_side) not in ("both", "upper", "lower"):
         raise ValueError(f"-uw_fault_flux_side must be both, upper or lower, not {params.uw_fault_flux_side!r}")
 FLUX_SIDE_LOGGED = []
+if float(params.uw_fault_above_ocrust_deep_km) >= 0 and int(params.uw_line_reseed):
+    raise ValueError("-uw_fault_above_ocrust_deep_km with -uw_line_reseed: the reseed places the line by one offset")
 if str(params.uw_slip_damage_side) not in ("both", "upper", "lower"):
     raise ValueError(f"-uw_slip_damage_side must be both, upper or lower, not {params.uw_slip_damage_side!r}")
 if SLIP_DAMAGE:                              # and the fault's slip as a source of damage in its ladder
@@ -1764,6 +1776,15 @@ def crust_spline_points(faults):
             F = np.vstack([F, F[-1] + np.outer(np.arange(0.0005, s_end - sf[-1] + 1e-9, 0.0005), e / np.linalg.norm(e))])
         C = F                                        # the next pass's reference
     line_only = bool(int(params.uw_fit_line_only)) and FOLLOW_OCRUST
+    def fault_offset(line_xy):
+        """the fault's offset above the oceanic-crust line at each line point (model units): one value, or with
+        uw_fault_above_ocrust_deep_km >= 0 a ramp in the line's depth (-y in this frame)"""
+        off = np.full(len(line_xy), float(model.fault_above_ocrust))
+        if float(params.uw_fault_above_ocrust_deep_km) >= 0:
+            d = -np.asarray(line_xy)[:, 1]
+            f = np.clip((d - float(model.fault_offset_switch)) / max(float(model.fault_offset_ramp), 1e-9), 0.0, 1.0)
+            off = off + (float(model.fault_above_ocrust_deep) - off) * f
+        return off[:, None]
     if line_only:
         # the fit: the line's curve, and where it leaves the plate's level (found on the line)
         Lc = F
@@ -1777,12 +1798,12 @@ def crust_spline_points(faults):
         # the build: the curve below the leaving point, uw_fault_above_ocrust_km toward the overriding plate
         tf = np.gradient(Lc, axis=0)
         tf /= np.linalg.norm(tf, axis=1)[:, None]
-        F = (Lc - inc * float(model.fault_above_ocrust) * left(tf))[ktL:]
+        F = (Lc - inc * fault_offset(Lc) * left(tf))[ktL:]
     elif FOLLOW_OCRUST:
         # the fault uw_fault_above_ocrust_km above the line, toward the overriding plate (- inc * left)
         tf = np.gradient(F, axis=0)
         tf /= np.linalg.norm(tf, axis=1)[:, None]
-        F = F - inc * float(model.fault_above_ocrust) * left(tf)
+        F = F - inc * fault_offset(F) * left(tf)
     fd = -F[:, 1]
     sF = np.r_[0, np.cumsum(np.linalg.norm(np.diff(F, axis=0), axis=1))]
     if line_only:                                    # the leaving point is the line's: the built fault starts there
