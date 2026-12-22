@@ -1,6 +1,6 @@
 **Parallel re-check of b435cd3e (np 2/3) — ready to merge on green from this review.**
 
-This head adds a development merge (5e9a678c) and W1's final round on top of 1ab55d3c. Run as an overlay on a build whose compiled sources match the head and development; development 5e9a678c for comparison. 96-thread Linux workstation (Xeon Gold 6240R, MPICH).
+This head adds a development merge (5e9a678c) and the serial reviewer's final round on top of 1ab55d3c. Run as an overlay on a build whose compiled sources match the head and development; development 5e9a678c for comparison. 96-thread Linux workstation (Xeon Gold 6240R, MPICH).
 
 - **Targets**, at np 2 and np 3:
   - `test_1064_rotated_freeslip_parallel`: 7 passed, 2 skipped. The skips are the shell anchors with no record for this machine's mesh, as on development.

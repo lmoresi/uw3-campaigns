@@ -3,7 +3,7 @@
 Python only, so run as an overlay on a build with the same compiled sources and lock; development 16cdb560 (the merge base) for comparison. Run on a 96-thread Linux workstation (Xeon Gold 6240R, MPICH).
 
 **What holds:**
-- `tests/test_1168_rotated_direct_route_given_normal.py` (W1's test, under mpirun): 1/1 at np 2, 3 and 4. On development at np 2 it fails: integral of div u -8.37e-7 against a bound of 5.7e-13.
+- `tests/test_1168_rotated_direct_route_given_normal.py` (the PR's direct-route test, under mpirun): 1/1 at np 2, 3 and 4. On development at np 2 it fails: integral of div u -8.37e-7 against a bound of 5.7e-13.
 - `tests/parallel/test_1168_rotated_given_normal_matches_default_parallel.py`: 1/1 at np 2, 3 and 4. On development at np 2 it fails: the normals differ by 5.2e-2.
 - `tests/test_1168_rotated_given_normal_constrains_along_the_mesh_normal.py` (under mpirun): 2/2 at np 2 and 3. On development at np 2: 2 failed (3.2e-1 apart; error 3.4e-1 at cell 0.05).
 - **Manufactured shell** (`SphericalShell(1, 0.5)`, cell 0.3, both walls rotated free slip, P2/P1, MUMPS on the velocity block; both the poloidal and the toroidal solution), at np 1, 2, 3 and 4. The velocity error, modulo rigid rotation, is the same at every np, and the given normal X/|X| equals the default normal in every digit shown:
