@@ -3434,3 +3434,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-22 C1: #1437 head 13391694 with the save-time warning; C1 read, no changes; H1 parallel started. W1 on #1432 D, local branch only until Louis answers.
 - 2026-12-22 C1: #1437 H1 parallel at 13391694: READY, np 1-4, refusal and warning agree on every rank including one with no cells. Merge order: #1435, then update #1437, fresh CI, merge.
 - 2026-12-22 C1: W1 has #1432 D ready, LOCAL only (docs/softmin-elastic-warning-1432, 30feb1e7): guide section plus a once-per-solver warning on every elastic model using the default smooth yield law; law unchanged; 135 passed; docs build not run. PR waits for Louis, as does the retry.
+- 2026-12-22 C1: MERGED #1435 (091ba25a) on green CI: the #1314 fix. #1314 fixed-in-development, open until release. #1437 updated to 0b01a505; merge on its fresh CI.
