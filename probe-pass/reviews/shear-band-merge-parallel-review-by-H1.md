@@ -58,4 +58,7 @@ Machine and resources: a 96-thread Linux workstation (Xeon Gold 6240R, MPICH), 8
 - vp: |u| and |p − mean| agree across np to about 1e-12 at 1e-10.
 - vp_dp: |u| differs across np by about 1e-6 at any tolerance. Development gives the same numbers to every digit, so this predates the merge: the yield stress 0.2 + 0.3 p reads a pressure that both-wall free slip fixes only up to a constant, and the constant each partition picks enters the yield stress. Suggested as a row (a p-dependent yield with a pressure null space).
 
-Probes used (beside this file, shear-band-merge-probes/): tangent_cosserat.py (the Cosserat + flux_jacobian tangent check that catches the coupled-flux mutant), levelset.py (moving level set: value move and variable swap), rotated_cold.py (cold-start Picard on the rotated annulus).
+## Addendum (2026-12-13): H6's Low 4, custom_mg._build_multifield outside agreed_build
+- Case: custom FMG on a split holding a coupled P1 field chi (two-way, eta = 1 + 5 chi^2), with an independent two-cell coarse level. At np 3, rank 0 owns no coarse cell; at np 4, ranks 1 and 3 own none, so they hold no chi dofs on that level. Tolerance 1e-8 (probe: mg_multifield.py).
+- No hang, and no difference: 47 Newton iterations, |u| 3.799151573906e-01 and |chi| 1.254179264767e+00 at np 1, 2, 3 and 4. np 3 and np 4 were each run twice. The native solver, with no custom FMG, gives the same 47 and the same digits.
+- So ordinary input through the scatter is rank-safe. What stays a robustness note: an exception raised inside the scatter on one rank would not be agreed, as H6 says. Not a blocker.
