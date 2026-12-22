@@ -251,5 +251,7 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 245 | A user-supplied `DFDt=` stress history on a faulted mesh bypasses the #1314 guard, refusal and warning. | W1, #1314 fix | open |
 | 246 | NavierStokesSLCN always builds a continuous SemiLagrangian stress history with no fault check, so #871 (tracing across the slit) and #1314 (loss at each save) stay live there. | W1, #1314 fix | open |
 | 247 | The "lagrangian" stress history near a fault slit is only construction-tested; no accuracy test. The #1314 fix points large-deformation users to it. | W1, #1314 fix | open |
+| 248 | The stress-history projection is solved only to about 1e-3 (2.2e-4 loss per save on a discontinuous P2 store for a linear law it can hold exactly); probably the projection's default ksp_rtol. | W1, #1314 diagnostic | open |
+| 249 | SUSPECTED, not run: the default VEP yield law (softmin, sqrt, delta 0.1, onset anchor) sheds stress at every step below yield, because the stored stress passes through the smoothed cap each step. By hand at zero strain rate: from 0.80 of yield, 3.4 / 6.3 / 11% gone after 4 / 8 / 16 steps. It would make held-load VEP runs creep by step count, on any mesh and any store. W1 testing. | C1, reading #1314 numbers | open; W1 to confirm or break |
 
 Underworld development team with AI support from Claude Code
