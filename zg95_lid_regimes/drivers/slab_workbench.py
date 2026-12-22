@@ -309,6 +309,11 @@ params = uw.Params(
     uw_slip_damage_side="both",  # with uw_slip_damage_sigma_km > 0 (Louis, 2026-12-05: "Do we need to damage both the upper
                                 #   and lower plates ?"): "both" (to 2026-12-05), "upper" (only the overriding plate's side of the
                                 #   fault's line) or "lower" (only the subducting plate's side)
+    uw_slip_damage_at="nodes",  # with the damage particles and uw_slip_damage_sigma_km > 0, where the slip's source and its
+                                #   side are taken: "nodes" (to 2026-12-22) on the base mesh's nodes, the particles
+                                #   interpolating it, which carries a one-sided source across the fault within a base cell
+                                #   (17 km); "particles" (Louis, 2026-12-22: "OK - go ahead. It will help eliminate my
+                                #   confusion") at each particle, by its own distance and side
     uw_slip_damage_sigma_km=0.0,  # > 0 (Louis, 2026-11-20: "introduce something like a gaussian damage (source) away from
                                 #   the fault as a way to connect a natural length-scale that is not just the ladder
                                 #   width"): the slip's damage is spread across the fault as a Gaussian of this width in
@@ -910,6 +915,11 @@ SLIP_SIGMA = float(model.slip_damage_sigma)
 SLIP_DAMAGE = float(model.slip_damage) > 0 or SLIP_SIGMA > 0
 if str(params.uw_slip_damage_side) not in ("both", "upper", "lower"):
     raise ValueError(f"-uw_slip_damage_side must be both, upper or lower, not {params.uw_slip_damage_side!r}")
+if str(params.uw_slip_damage_at) not in ("nodes", "particles"):
+    raise ValueError(f"-uw_slip_damage_at must be nodes or particles, not {params.uw_slip_damage_at!r}")
+SLIP_AT_PARTICLES = str(params.uw_slip_damage_at) == "particles"
+if SLIP_AT_PARTICLES and not (int(params.uw_damage_swarm) > 0 and SLIP_SIGMA > 0):
+    raise ValueError("-uw_slip_damage_at particles needs -uw_damage_swarm 1 or 2 and -uw_slip_damage_sigma_km > 0")
 if SLIP_DAMAGE:                              # and the fault's slip as a source of damage in its ladder
     strain_adv.f = edot_p_b.sym[0] + slip_src_b.sym[0] - gamma_b.sym[0] * heal_rate
 else:
@@ -1053,12 +1063,16 @@ def damage_swarm_step(faulted_mesh, dt):
         if len(x0):
             dmg_swarm._particle_coordinates.data[...] = onto(x0 + dt * v2)
         dmg_migrate()
-    # the source on the solver mesh (each side its own; the band's peak), slip's on the base
+    # the source on the solver mesh (each side its own; the band's peak); slip's from the base's nodes or at the points
     src_expr = sympy.Max(faulted_mesh.edot_p.sym[0], 0)
+
+    def slip_at(xy):
+        return (faulted_mesh.slip_source(xy) if SLIP_AT_PARTICLES
+                else np.maximum(_eval_at(slip_src_b.sym[0], xy).ravel(), 0.0))
     x = dmg_xy()
     src = _eval_at(src_expr, x).ravel()
     if SLIP_DAMAGE:
-        src = src + np.maximum(_eval_at(slip_src_b.sym[0], x).ravel(), 0.0)
+        src = src + slip_at(x)
     if isinstance(heal_rate, sympy.Basic) and heal_rate.free_symbols:
         heal = _eval_at(heal_rate, x).ravel()
     else:
@@ -1079,7 +1093,7 @@ def damage_swarm_step(faulted_mesh, dt):
         cand = np.asarray(model_xy(gamma_b), dtype=float).reshape(-1, 2)
     csrc = _eval_at(src_expr, cand).ravel()
     if SLIP_DAMAGE:
-        csrc = csrc + np.maximum(_eval_at(slip_src_b.sym[0], cand).ravel(), 0.0)
+        csrc = csrc + slip_at(cand)
     smax = uw.mpi.comm.allreduce(float(csrc.max()) if len(csrc) else 0.0, op=__import__("mpi4py").MPI.MAX)
     thr = float(params.uw_damage_birth) * smax
     cand = cand[csrc > thr] if smax > 0 else cand[:0]
@@ -2451,27 +2465,34 @@ class FaultedMesh:
             self.edot_p.sym[0], onto(model_xy(edot_p_b)))).ravel()
         edot_p_b.array[:, 0, 0] = np.maximum(edot, 0.0)
         if SLIP_DAMAGE:                          # the slip's damage rate on the base nodes: in the ladder, or a Gaussian
-            from scipy.spatial import cKDTree
-            src = np.zeros(slip_src_b.array.shape[0])
-            if len(self.slip_rate):
-                d, k = cKDTree(self.slip_xy).query(np.asarray(model_xy(slip_src_b)))
-                if SLIP_SIGMA > 0:
-                    near = d < 3 * SLIP_SIGMA
-                    if str(params.uw_slip_damage_side) != "both" and getattr(self, "pieces", None):
-                        xy = np.asarray(model_xy(slip_src_b))
-                        keep = np.zeros(len(xy), dtype=bool)
-                        for spine, _ in self.pieces.values():   # each node's side of the nearest fault's line
-                            line, th = line_inside(spine)
-                            dist, side = segment_side(xy[near], line)
-                            over = side == overriding_side(line, th)
-                            keep[np.flatnonzero(near)] |= over if params.uw_slip_damage_side == "upper" else ~over
-                        near &= keep
-                    src[near] = (self.slip_rate[k[near]] * np.exp(-0.5 * (d[near] / SLIP_SIGMA) ** 2)
-                                 / (SLIP_SIGMA * np.sqrt(2 * np.pi)))
-                else:
-                    near = d < S
-                    src[near] = self.slip_rate[k[near]] * params.uw_strain_crit / float(model.slip_damage)
-            slip_src_b.array[:, 0, 0] = src
+            slip_src_b.array[:, 0, 0] = self.slip_source(model_xy(slip_src_b))
+
+    def slip_source(self, xy):
+        """The last solve's slip as a plastic strain rate at the points ``xy``: in the ladder, or a Gaussian in the
+        distance from the fault, on the side(s) uw_slip_damage_side asks for. Local: every rank holds the whole
+        fault's slip."""
+        from scipy.spatial import cKDTree
+        xy = np.asarray(xy, dtype=float).reshape(-1, 2)
+        src = np.zeros(len(xy))
+        if not len(self.slip_rate) or not len(xy):
+            return src
+        d, k = cKDTree(self.slip_xy).query(xy)
+        if SLIP_SIGMA > 0:
+            near = d < 3 * SLIP_SIGMA
+            if str(params.uw_slip_damage_side) != "both" and getattr(self, "pieces", None):
+                keep = np.zeros(len(xy), dtype=bool)
+                for spine, _ in self.pieces.values():   # each point's side of the nearest fault's line
+                    line, th = line_inside(spine)
+                    dist, side = segment_side(xy[near], line)
+                    over = side == overriding_side(line, th)
+                    keep[np.flatnonzero(near)] |= over if params.uw_slip_damage_side == "upper" else ~over
+                near &= keep
+            src[near] = (self.slip_rate[k[near]] * np.exp(-0.5 * (d[near] / SLIP_SIGMA) ** 2)
+                         / (SLIP_SIGMA * np.sqrt(2 * np.pi)))
+        else:
+            near = d < S
+            src[near] = self.slip_rate[k[near]] * params.uw_strain_crit / float(model.slip_damage)
+        return src
 
     def edot_quad_fill(self):
         """uw_edot_source quad: the lumped projection of the plastic strain rate in place of the consistent one,
