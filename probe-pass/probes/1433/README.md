@@ -1,0 +1,1 @@
+#1433 parallel probes: powerlaw.py (relaxation at fixed strain and steady simple shear vs closed forms; argv: relax|steady n [disp|mixed]) and evalpl.py (every public stress property evaluated in a units model, plus refusals). Run under mpirun with the merged build on PYTHONPATH.
