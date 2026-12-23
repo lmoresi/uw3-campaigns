@@ -122,7 +122,8 @@ comp = (0, 1) if dim == 2 else (0, 2)
 
 def stress(pt):
     sym = s.Unknowns.DFDt.psi_star[0].sym[comp[0], comp[1]]
-    return float(np.asarray(uw.function.evaluate(sym, pt)).squeeze())
+    # global_evaluate: a rank-local evaluate misreads points another rank owns (np 4)
+    return float(np.asarray(uw.function.global_evaluate(sym, pt)).squeeze())
 
 
 def its():
