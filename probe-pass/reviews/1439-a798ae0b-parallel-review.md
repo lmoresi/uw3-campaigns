@@ -37,6 +37,14 @@ The head is level with development 3688dff6 and changes only Python files. Run a
   - **Mutant:** with the hardening dropped from the return's denominator, the strain-path test fails on all 4 hardening cases at np 2 and passes the 3 without.
 - **Maxwell and power law are unchanged.** `test_1405` passes 19/19 and `test_1409` 21/21 at np 2 on both builds. The power-law relaxation (n = 3, two time steps, np 2) is identical to development in every printed digit, Newton counts included.
 
-**Not run:** a 3-D footing; a limit load past collapse in parallel. The serial review covers collapse.
+**Past collapse, np 1-4: the same reason and decision on every rank.** Each step gathers every rank's (accepted or raised, SNES reason, Newton count, residual norm) and compares them.
+- **Footing driven past its limit,** settlement 0.02-1.5, both forms: in every step at every np, all ranks hold the same tuple.
+  - The accepted steps end on reason 2. The raised ones end on -3, -5 or -6 on every rank.
+  - The level stays at 5.3322 C (mixed) and 5.697 C (displacement).
+  - Near collapse, which steps hit the 50-iteration cap depends on np. The mixed form's deepest step is accepted at np 2 and 4, and raised at np 1 and 3. Where it is accepted, the level is the same.
+- **Pure shear by tractions above the cohesion (J2, no hardening, no equilibrium),** 1.02, 1.2 and 2 C, np 1, 2 and 4: every rank raises (mixed reason -6, displacement -3). Below yield every rank accepts in one Newton step. The figures are the same at every np.
+- Neither case reproduced the reason-4 acceptance of the serial review's blocker, which needed a finer mesh past the limit load. Where SNES stops, its reason is global, and the accept-or-raise decision follows it on every rank.
+
+**Not run:** a 3-D footing; the serial review's thick cylinder at h 0.07 in parallel.
 
 Underworld development team with AI support from Claude Code

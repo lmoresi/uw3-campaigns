@@ -114,6 +114,45 @@ elif mode == "vary":
         except Exception as e:
             out = f"{type(e).__name__}: {str(e)[:100]}"
         say(f"VARY np={size} cohesion/phi/H {kind:14s}: {out}")
+elif mode == "collapse":
+    # past Prandtl's limit: the footing pushed in large steps; per step and rank, the SNES reason,
+    # fnorm, Newton count, and whether solve raised or accepted
+    for form in ("mixed", "displacement"):
+        uw.reset_default_model()
+        mesh, solver, settlement, pressure = T._footing(form, 0.5)
+        for depth in (0.02, 0.1, 0.3, 0.6, 1.0, 1.5):
+            settlement.sym = depth
+            try:
+                solver.solve(timestep=1.0)
+                dec = "accepted"
+            except Exception as e:
+                dec = f"raised {type(e).__name__}"
+            r = solver.solve_report
+            mine = (dec, int(r.reason), int(r.nl_its), float(r.fnorm))
+            allr = comm.allgather(mine)
+            same = all(a == allr[0] for a in allr)
+            lev = uw.maths.BdIntegral(mesh, pressure, "Top").evaluate() / T.COHESION
+            say(f"COLL np={size} {form:12s} depth {depth:4.2f}: {allr[0][0]} reason {allr[0][1]} nl {allr[0][2]} fnorm {allr[0][3]:.3e} level {lev:.4f} C | same on every rank: {same}" + ("" if same else f" {allr}"))
+elif mode == "nofit":
+    # pure shear by tractions on a J2 box with no hardening: above the cohesion no equilibrium exists
+    for form in ("mixed", "displacement"):
+        uw.reset_default_model()
+        mesh, solver = T._solver(form, 2, cell=0.25)
+        law = T._law(solver, 0.0, 0.0)
+        solver.tolerance = 1.0e-8
+        half = T._traction(solver, "nf" + form[:3])
+        for frac in (0.5, 0.9, 0.99, 1.02, 1.2, 2.0):
+            half.sym = frac * T.COHESION / 2
+            try:
+                solver.solve(timestep=1.0)
+                dec = "accepted"
+            except Exception as e:
+                dec = f"raised {type(e).__name__}"
+            r = solver.solve_report
+            allr = comm.allgather((dec, int(r.reason), int(r.nl_its), float(r.fnorm)))
+            same = all(a == allr[0] for a in allr)
+            umax = comm.allreduce(float(np.abs(np.asarray(solver.u.data)).max(initial=0.0)), op=MPI.MAX)
+            say(f"NOFIT np={size} {form:12s} traction {frac:4.2f} C: {allr[0][0]} reason {allr[0][1]} nl {allr[0][2]} fnorm {allr[0][3]:.3e} max|u| {umax:.4e} | same on every rank: {same}" + ("" if same else f" {allr}"))
 elif mode == "nan":
     from underworld3.systems._integration_point_state import IntegrationPointState
     mesh = uw.meshing.UnstructuredSimplexBox(minCoords=(0.0, 0.0), maxCoords=(1.0, 1.0), cellSize=0.1, qdegree=2)
