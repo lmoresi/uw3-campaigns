@@ -259,5 +259,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 253 | Elasticity_Mixed in 3-D with the default zero penalty stalls where the walls allow a uniform dilation (rollers on three walls meeting at a corner): the displacement block is singular, the solve warns it diverged and leaves an answer 5-10% off. solver.penalty = 1 cures it. On development since #1425; #1433 documents it. | H8, #1433 | open; detect it, or put the term in the preconditioner only: Louis decides |
 | 254 | VEP and TI-VEP `is_elastic` / `is_viscoplastic` test `.sym is sympy.oo`, which misses oo given inside an expression: the model then counts as elastic or yielding and builds those terms, and a shear modulus of oo given that way makes the solve NaN. TODO(BUG) in #1440. | W1, #1432 warning | open; changes which terms are built |
 | 255 | QuarterAnnulus with angle != 0 is broken: a gmsh error at 90 degrees, and p4 is never rotated. | H6, #1439 review | open; script requested, then file |
+| 256 | ElastoPlastic's past-the-apex warning prints on every rank; the smooth-yield notice (#1440) prints on rank 0 only. | H1, #1439 delta | low; H8 with the next elasticity PR, or in #1439 if it needs another push |
 
 Underworld development team with AI support from Claude Code
