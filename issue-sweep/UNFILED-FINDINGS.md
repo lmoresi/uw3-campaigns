@@ -261,5 +261,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 255 | QuarterAnnulus with angle != 0 is broken: a gmsh error at 90 degrees, and p4 is never rotated. | H6, #1439 review | open; script requested, then file |
 | 256 | ElastoPlastic's past-the-apex warning prints on every rank; the smooth-yield notice (#1440) prints on rank 0 only. | H1, #1439 delta | low; H8 with the next elasticity PR, or in #1439 if it needs another push |
 | 257 | The shared solvers stop a linear solve at an absolute ksp_atol of 1e-6 x tolerance, so a load small in model units may give a silently wrong answer. Measured on merged linear elasticity: 2e-5 off at a load of 1e-7, 16% at 1e-12 (fixed for elasticity in #1439). Stokes and Poisson not measured. | H8, #1439 | H6 to measure Stokes and Poisson; a default change is Louis's, with #1434 |
+| 258 | A failed elasticity solve caught inside model.step stays in the step record with its timestep, as if it had been taken. | H6, #1439 delta | low; open |
 
 Underworld development team with AI support from Claude Code
