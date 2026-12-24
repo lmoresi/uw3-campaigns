@@ -3467,3 +3467,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-24 C1: MERGED #1441 (3b19a2c9) on green CI: #1432 guidance (first two steps after each change of a held traction from zero). #1432 stays open for the default law. #1439 must merge development in.
 - 2026-12-24 C1: #1439 second push d634c3a0 (repeat past the apex, warm retry, failed-step record, guide); C1 read; development merged in, head efc4b6cb. Narrow re-checks with H1 and H6; merge when both READY and CI green.
 - 2026-12-24 C1: #1439 gap found by H8 (repeat past the apex at strains above ~20) does not block: a clean raise after a warned step, outside small strain. To the next H8 PR with the rank-0 warning and a guide correction.
+- 2026-12-24 C1: #1439 at efc4b6cb: H1 parallel READY (np 2 and 4). H6 serial and CI outstanding. H1 was refused writing one optional note to mail/H6; left there, not resent.
