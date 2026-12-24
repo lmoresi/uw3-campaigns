@@ -3458,3 +3458,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-23 C1: #1439 pushed (dcdb63b6, on cb11df41, CI green). All review items addressed; every elasticity solver now stops on the residual alone (snes_stol, snes_atol, ksp_atol = 0, floored at round-off), which goes beyond the PR title. C1 read the solver diff; H1 parallel and H6 serial on the delta, false failures and iteration counts included. Merge when both READY.
 - 2026-12-24 C1: #1439 delta dcdb63b6: H1 parallel READY (both findings fixed, failed step restores bit for bit on every rank). H6 serial outstanding, then merge.
 - 2026-12-24 C1: row 253 (Elasticity_Mixed 3-D penalty) CLOSED by Louis: documentation and the existing warning are enough. #1439: H8 holds dcdb63b6 for H6.
+- 2026-12-24 LOUIS on #1432: "Yes, drop the retry and add the guidance". W1 to review and open the guidance PR (local 88cf030a + dcb63460); C1 merges on green CI. #1432 stays open for the default law.
