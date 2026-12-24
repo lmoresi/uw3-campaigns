@@ -3459,3 +3459,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-24 C1: #1439 delta dcdb63b6: H1 parallel READY (both findings fixed, failed step restores bit for bit on every rank). H6 serial outstanding, then merge.
 - 2026-12-24 C1: row 253 (Elasticity_Mixed 3-D penalty) CLOSED by Louis: documentation and the existing warning are enough. #1439: H8 holds dcdb63b6 for H6.
 - 2026-12-24 LOUIS on #1432: "Yes, drop the retry and add the guidance". W1 to review and open the guidance PR (local 88cf030a + dcb63460); C1 merges on green CI. #1432 stays open for the default law.
+- 2026-12-24 LOUIS on row 252: "Yes, make FMG automatic for rotated free-slip". W1 after the #1432 guidance PR: design note first, Python only (a .pyx change needs a separate yes), benchmarks (annulus, shell, box; contrasts to 1e6; plastic; after deform), H1 for parallel and 3-D.
