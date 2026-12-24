@@ -1,4 +1,4 @@
-"""#1439 dcdb63b6: past the apex with no hardening, a second step at the same strain (H6's M-B), per rank."""
+"""#1439 dcdb63b6: past the apex with no hardening, a second step at the same strain, per rank."""
 import sys, os, warnings, sympy
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "treeh", "tests"))
 import underworld3 as uw

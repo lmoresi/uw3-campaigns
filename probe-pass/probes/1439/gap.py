@@ -1,4 +1,4 @@
-"""H8's repeat gap at efc4b6cb, per rank: displacement form, cell 0.25, DP phi 0.4, H 0, all walls imposed;
+"""The repeat-past-the-apex gap at efc4b6cb, per rank: displacement form, cell 0.25, DP phi 0.4, H 0, all walls imposed;
 strain A, then B, then B again."""
 import sys, os, warnings, numpy as np, sympy
 import underworld3 as uw
