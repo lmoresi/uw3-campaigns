@@ -105,3 +105,4 @@ list, rename it, and update the roster above. Model, effort and permission mode 
 | H8 | ~/+Underworld | d0e320c2-edab-5229-8298-654a8831accd |
 | K1 | ~/+Claude | e3446c11-8a60-5399-92bd-7b0f7abea948 |
 | K2 | ~/+Claude | 3ca31fa8-bb8b-58b2-b11e-b06330304879 |
+| K3 | ~/+Claude | 7efe76fd-6035-57f2-80c6-2fb72c8ef39a |
