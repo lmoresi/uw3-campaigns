@@ -84,3 +84,20 @@ Retired (do not message): `session_01HxWvn8uLiybpyPgjwGunRf` (empty fork of K2),
 `session_01HxWvn65HBbkFbSxnYfNuxR`, `session_01HxWvnAXb5n85uEcw711tJC`,
 `session_01HxWvn92dmiWUj5FX68AZc7`, `session_01QZvR7SZKsjcFnzx2aLxn1j` (earlier dev-runner and
 hyperion sessions).
+
+## Bringing a desk back after its machine drops out (2026-12-25)
+
+All Hyperion desks stopped together at 16:31 AEDT on 2026-12-24. Conversations are kept on the machine
+under `~/.claude/projects/`. Start tmux, `cd` to the folder, run `claude --resume <conversation>`,
+then `/remote-control` if it doesn't connect by itself. Never open one conversation twice.
+
+| Desk | Folder | Conversation |
+|---|---|---|
+| H1 | ~/+Underworld | 6c0d916d-d5e7-5eea-b671-7a101499a8c1 |
+| H3 | ~/+Underworld | ac4f4ec0-7447-5116-882c-9446c3453d8d |
+| H4 | ~/+Underworld | 754c3ea7-9822-5c92-baf2-84fb3030c3eb |
+| H5 | ~/+Underworld | e8e7a6b1-ffb9-5d37-9802-f32dc579590d (by elimination) |
+| H6 | ~/+Underworld | bd81ca0c-2082-53f4-b0b2-bbcb71895f36 |
+| H7 | ~/+Underworld | 094a1975-e4d5-522c-8a39-17880e4fe33c |
+| H8 | ~/+Underworld | d0e320c2-edab-5229-8298-654a8831accd |
+| K2 | ~/+Claude | 3ca31fa8-bb8b-58b2-b11e-b06330304879 |
