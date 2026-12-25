@@ -71,7 +71,7 @@ Every session reads this file when it starts and when it meets a session ID it d
 | H3 | **units** | `session_01HxWvn7YfEseX8cKRcgzW9Z` | hyperion, 8 cores | C1 | units: the dimensional / non-dimensional boundary (issue-sweep cluster C6, #763, #765); second review desk from 2026-11-12 until Louis rules on units | |
 | H4 | **adjoint and ThinSheet; UWTN micromorphic length scale (Louis 2026-12-13)** | `session_01HxWvn8tRQRV627A5SasDdq` | hyperion, 6 cores | C1 | adjoint re-verification and fixes (C13), then ThinSheet and manifold meshes (C4); from 2026-11-12 whole curved-wall units handed over by H6 | |
 | H5 | **restart** | `session_01HxWvn6CL6S3R1ELzJHJEay` | hyperion, 8 cores | C1 | parallel checkpoint reload of refined meshes and FMG hierarchy restart (#690); then uw.visualisation for higher-order fields (#1057), then the per-step diagnostics log (#1060) | |
-| H6 | **curved walls** | `session_01HxWvn9MVb36F3u3GyKv8pV` | hyperion, 8 cores | C1 | review and corrections of gthyagi's curved-wall boundary work (#1033, #857, #855), for a publication (Louis 2026-11-12) | |
+| H6 | **curved walls** | `session_01HxWvn5oF2iYCKc62ADiFaG` (from 2026-12-25; before that `session_01HxWvn9MVb36F3u3GyKv8pV`) | hyperion, 8 cores | C1 | review and corrections of gthyagi's curved-wall boundary work (#1033, #857, #855), for a publication (Louis 2026-11-12) | |
 | H7 | **stress history** | `session_01HxWvn6uhzsAXhTV4PGsPvi` | hyperion, 4 cores | C1 | recommendations on the viscoelastic stress-history schemes and defaults, from issues, PRs #800/#795, campaigns and the journal; note at `stress-history/RECOMMENDATIONS.md`; from 2026-11-19 writes the fixes (Louis: "Fixes, land them. OK to change defaults, this is not widely used yet."): B1 #1231, A2 #1232, docs #1233; A1 default awaits Louis's choice | |
 | H8 | **elastic solver** | `session_01HxWvn8GpmHb1Vdkuin4Pi3` | hyperion, 8 cores (40-47; Louis direct grant 2026-12-10) | C1 | displacement-form elastic / VE / plastic solver for earthquake rupture, quasi-static to dynamic (Louis 2026-12-09); brief planning/elastic-displacement-solver.md, kickoff planning/H8-elastic-solver-kickoff.md; branch feature/elastic-displacement-solver | |
 | K1 | **science** | `session_01HX67HY6xwuJivHKLLXrR3H` | kaiju (Slurm) | C2 | science campaigns (zg95), renders; owns the campaign drivers | library runs |
@@ -90,6 +90,8 @@ hyperion sessions).
 All Hyperion desks stopped together at 16:31 AEDT on 2026-12-24. Conversations are kept on the machine
 under `~/.claude/projects/`. Start tmux, `cd` to the folder, run `claude --resume <conversation>`,
 then `/remote-control` if it doesn't connect by itself. Never open one conversation twice.
+A resumed desk comes back under a NEW session ID and an auto-made title (H6 did): find it in the session
+list, rename it, and update the roster above.
 
 | Desk | Folder | Conversation |
 |---|---|---|
