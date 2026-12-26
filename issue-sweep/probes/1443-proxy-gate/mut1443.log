@@ -1,0 +1,27 @@
+=== base
+31 passed in 11.52s
+=== M1
+[mut1443] mutant M1 active
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:58: AssertionError: (np.float64(0.49999999999990685), np.float64(1339.9174659681316), np.float64(0.500000000000002), np.floa
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:74: AssertionError: np.float64(98457.57389721347)
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:101: AssertionError: (0, np.float64(-2473.6136461247293), np.float64(1.4937115339224152))
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:133: AssertionError: (np.float64(-999.4999999989117), np.float64(1000.5000000001063))
+4 failed, 27 passed in 11.20s
+=== M2
+[mut1443] mutant M2 active
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:74: AssertionError: np.float64(22.199236992382573)
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:101: AssertionError: (2, np.float64(-0.5263137856738639), np.float64(6.172838771073057))
+2 failed, 29 passed in 11.50s
+=== M3
+[mut1443] mutant M3 active
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:73: AssertionError: np.int64(1)
+1 failed, 30 passed in 11.47s
+=== M6
+[mut1443] mutant M6 active
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:101: AssertionError: (0, np.float64(-1.1130328564912095e-15), np.float64(1.4937115339224152))
+$HYPERION_WORK/wt-h7-b90/tests/test_1403_swarm_proxy_empty.py:187: AssertionError: array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+2 failed, 29 passed in 11.21s
+=== M4_empty_path_ungated
+$HYPERION_WORK/wt-h7-b90/tests/test_1443_proxy_amplification_gate.py:133: AssertionError: (np.float64(-999.4999999989117), np.float64(1000.5000000001063))
+1 failed, 30 passed in 11.50s
+RESTORED

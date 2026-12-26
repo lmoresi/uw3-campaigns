@@ -1,0 +1,5 @@
+{"case": "cache", "after": "populate", "shape_eq": true, "equal": true, "A_max": 2.0187289523308283, "past_plain": 0}
+{"case": "cache", "after": "advection", "shape_eq": true, "equal": true, "A_max": 9.070191355292073, "past_plain": 46}
+{"case": "cache", "after": "repopulate", "shape_eq": true, "equal": true, "A_max": 7.0820378866825004, "past_plain": 0}
+{"case": "cache", "after": "deform", "shape_eq": true, "equal": true, "A_max": 6.830907616345598, "past_plain": 3}
+{"case": "cache", "after": "limit-change", "reused": false, "A3": 2.969189775049236}

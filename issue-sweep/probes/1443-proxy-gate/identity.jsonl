@@ -1,0 +1,8 @@
+{"case": "identity", "dim": 2, "var": "S", "ncomp": 1, "rows": 525, "past": 46, "within_bit_identical": true, "changed_within": 0, "max_out_gated": 0.31748831315344517, "max_out_plain": 3180.9472633446444}
+{"case": "identity", "dim": 2, "var": "V", "ncomp": 2, "rows": 525, "past": 46, "within_bit_identical": true, "changed_within": 0, "max_out_gated": 0.3005777094529649, "max_out_plain": 9892.96461812895}
+{"case": "identity", "dim": 2, "var": "T", "ncomp": 4, "rows": 142, "past": 20, "within_bit_identical": true, "changed_within": 0, "max_out_gated": 0.4171571405182959, "max_out_plain": 12220.076842751138}
+{"case": "identity", "dim": 2, "var": "Ts", "ncomp": 3, "rows": 142, "past": 20, "within_bit_identical": true, "changed_within": 0, "max_out_gated": -0.08013180247359716, "max_out_plain": 8587.453667138212}
+{"case": "identity", "dim": 3, "var": "S", "ncomp": 1, "rows": 780, "past": 375, "within_bit_identical": true, "changed_within": 0, "max_out_gated": 0.5701868466476061, "max_out_plain": 36.129170767494635}
+{"case": "identity", "dim": 3, "var": "V", "ncomp": 3, "rows": 780, "past": 375, "within_bit_identical": true, "changed_within": 0, "max_out_gated": 0.3990052420807282, "max_out_plain": 56.366486593206645}
+{"case": "identity", "dim": 3, "var": "T", "ncomp": 9, "rows": 140, "past": 77, "within_bit_identical": true, "changed_within": 0, "max_out_gated": 0.05419468775057775, "max_out_plain": 35.62504651464977}
+{"case": "identity", "dim": 3, "var": "Ts", "ncomp": 6, "rows": 140, "past": 77, "within_bit_identical": true, "changed_within": 0, "max_out_gated": 0.08266794296855634, "max_out_plain": 34.42985909181012}

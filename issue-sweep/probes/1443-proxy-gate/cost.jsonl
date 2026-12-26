@@ -1,0 +1,2 @@
+{"case": "cost", "dim": 2, "particles": 58240, "nodes": 11849, "t_plain": 0.09359478298574686, "t_gated": 0.12602063734084368, "past": 215}
+{"case": "cost", "dim": 3, "particles": 201900, "nodes": 15870, "t_plain": 0.898020975291729, "t_gated": 1.4545443886891007, "past": 3337}
