@@ -1,0 +1,6 @@
+rotated  viscosity x     1.1: today err 2.6e-07  0.20s Fx0/F0 4.3e-02   proposal err 2.6e-07  0.14s Fx0/F0 4.3e-02
+rotated  viscosity x     100: today err 2.5e-04  0.20s Fx0/F0 4.3e+01   proposal err 4.0e-06  0.19s Fx0/F0 4.3e+01
+rotated  viscosity x   1e+04: today err 2.7e-02  0.21s Fx0/F0 4.3e+03   proposal err 5.5e-06  0.08s Fx0/F0 4.3e+03
+standard viscosity x     1.1: today err 5.3e-08  0.21s Fx0/F0 3.6e-02   proposal err 5.3e-08  0.21s Fx0/F0 3.6e-02
+standard viscosity x     100: today err 5.2e-05  0.21s Fx0/F0 3.6e+01   proposal err 2.8e-06  0.25s Fx0/F0 3.6e+01
+standard viscosity x   1e+04: today err 5.3e-03  0.21s Fx0/F0 3.6e+03   proposal err 3.8e-06  1.93s Fx0/F0 3.6e+03
