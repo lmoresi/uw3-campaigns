@@ -3583,3 +3583,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: #1446 at d20fa9fe, H1: CHANGES. In parallel an undeformed box loses its exact clamp after one step (the coordinate vector state is bumped), and the cost per call climbs without limit (0.2 to 1.9 s over 12 calls). All particles and counts are right. Back to H5.
 - 2026-12-27 C1: #1447 at e278dbe0: H1 READY at np 2 (634 passed). Both reviews done; PR next.
 - 2026-12-27 C1: #1447 is PR #1465 (e40a2cf7 after updating with development), CI running; merge on green. #1446 head f94001f3 is text only; the parallel regression is still open with H5. #1460 local: 5-10 times faster restore, bit-identical.
+- 2026-12-27 C1: #798 at 344bef2b: H1 parallel READY (values bitwise unchanged, warnings gone, a mutant caught). H4 serial to come. The kelvin branch also touches petsc_generic_snes_solvers.pyx: needs Louis.
