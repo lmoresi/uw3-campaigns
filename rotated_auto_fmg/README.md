@@ -23,7 +23,7 @@ mpirun -np 4 python benchmark.py -uw_geom shell -uw_cell 0.3 -uw_refine 1 ...
 | `eta`, `contrast` | number; smooth or jump | viscosity contrast across mid-depth (curved) or mid-width (box) |
 | `law`, `tauy` | viscous or vp | viscoplastic adds a yield stress and runs Newton |
 | `deform` | 0 or 1 | move the mesh and solve again with the same solvers |
-| `tol` | default 1e-8 | solver tolerance |
+| `tol` | default 1e-8 | solver tolerance; 0 keeps the library default |
 | `arms` | gamg, auto, manual, lu | the first is the reference for dv and dp |
 | `warm` | 1 or 0 | an untimed solve first, so the JIT compile is not timed; 0 for memory runs |
 

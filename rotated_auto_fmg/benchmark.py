@@ -63,7 +63,7 @@ params = uw.Params(
     uw_law=uw.Param("viscous", "viscous | vp"),
     uw_tauy=uw.Param(1.0, "yield stress for law=vp"),
     uw_deform=uw.Param(0, "move the mesh and solve again"),
-    uw_tol=uw.Param(1.0e-8, "solver tolerance"),
+    uw_tol=uw.Param(1.0e-8, "solver tolerance (0 = the library default)"),
     uw_arms=uw.Param("gamg,auto", "arms, the first is the reference"),
     uw_warm=uw.Param(1, "an untimed warm-up solve first (0 for memory runs)"),
 )
@@ -150,7 +150,8 @@ def stokes(arm):
         for b in names:
             s.add_rotated_freeslip_bc(0, b)
     s.petsc_use_pressure_nullspace = True
-    s.tolerance = tol
+    if tol > 0:                      # tol=0 keeps the library default
+        s.tolerance = tol
     if arm == "gamg":
         s.preconditioner = "gamg"
     elif arm == "manual":
@@ -230,7 +231,7 @@ def solve(s, label):
         for blk in ("vel", "pres"):
             opts[f"rotfs{n}_fieldsplit_{blk}_ksp_converged_reason"] = None
     stage = PETSc.Log.Stage(label)
-    path = f"_reason_{label}_{uw.mpi.rank}.txt"
+    path = f"_reason_{label}_{os.getpid()}_{uw.mpi.rank}.txt"   # pid: runs share a directory
     restore = _petsc_stdout_to(path)
     stage.push()
     t0 = time.time()
