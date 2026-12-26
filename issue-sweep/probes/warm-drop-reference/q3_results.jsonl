@@ -1,0 +1,14 @@
+{"case": "pl3", "what": "fresh user L=0.1 max_it=50", "conv": false, "newton": 50, "fn_over_F0": 0.00010774654769651662, "reason": -5, "t": 4.77}
+{"case": "pl3", "what": "fresh user L=0.1 max_it=200", "conv": true, "newton": 51, "fn_over_F0": 9.590581554241473e-05, "reason": 2, "t": 5.32}
+{"case": "pl3", "what": "tight via continuation", "conv": true, "newton": 62, "fn_over_F0": 7.866961751060855e-09, "reason": 2, "t": 5.73}
+{"case": "pl3", "what": "tight cold", "conv": false, "newton": 200, "fn_over_F0": 6.283219571674539e-08, "reason": -5, "t": 23.02}
+{"case": "pl3", "what": "tight refs agree", "du": 0.06911440033477098, "dp": 0.017823098965445528}
+{"case": "pl3", "what": "today warm", "err_u_vs_cont": 1.1290552801856537, "err_p_vs_cont": 0.2768620539365626, "err_u_vs_cold": 1.2013446447983984, "conv": true, "newton": 16, "fn_over_F0": 0.0005544015075287375, "reason": 2, "t": 1.77}
+{"case": "pl3", "what": "fresh user max_it=200 vs tight", "conv": true, "err_u_vs_cont": 0.6255379907972397, "err_p_vs_cont": 0.13442795005674757}
+{"case": "pl3-cap", "what": "fresh user L=0.1 max_it=50", "conv": true, "newton": 43, "fn_over_F0": 9.78403242433458e-05, "reason": 2, "t": 4.37}
+{"case": "pl3-cap", "what": "fresh user L=0.1 max_it=200", "conv": true, "newton": 43, "fn_over_F0": 9.78403242433458e-05, "reason": 2, "t": 4.79}
+{"case": "pl3-cap", "what": "tight via continuation", "conv": true, "newton": 147, "fn_over_F0": 6.688974613093755e-09, "reason": 2, "t": 17.07}
+{"case": "pl3-cap", "what": "tight cold", "conv": false, "newton": 200, "fn_over_F0": 1.0952110818138843e-06, "reason": -5, "t": 26.28}
+{"case": "pl3-cap", "what": "tight refs agree", "du": 0.045540498874798954, "dp": 0.01174726241914161}
+{"case": "pl3-cap", "what": "today warm", "err_u_vs_cont": 1.3697215072158213, "err_p_vs_cont": 0.3380320507353933, "err_u_vs_cold": 1.4188158149538286, "conv": true, "newton": 14, "fn_over_F0": 0.000609012524009414, "reason": 2, "t": 1.56}
+{"case": "pl3-cap", "what": "fresh user max_it=200 vs tight", "conv": true, "err_u_vs_cont": 0.7371747931133452, "err_p_vs_cont": 0.15385213556436944}
