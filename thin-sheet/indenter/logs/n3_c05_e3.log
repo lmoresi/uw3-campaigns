@@ -1,0 +1,21 @@
+step 0 t 0.0250 mean S 1.00844 |u| max 1.000 in 0.05000 out 0.02511 imbalance +8.88e-03 newton 15 linear 1229 reason 2
+step 1 t 0.0500 mean S 1.01682 |u| max 1.000 in 0.10000 out 0.05037 imbalance +8.21e-03 newton 2 linear 100 reason 2
+step 2 t 0.0750 mean S 1.02514 |u| max 1.000 in 0.15000 out 0.07580 imbalance +8.19e-03 newton 2 linear 100 reason 2
+step 3 t 0.1000 mean S 1.03340 |u| max 1.000 in 0.20000 out 0.10139 imbalance +7.93e-03 newton 2 linear 99 reason 2
+step 4 t 0.1250 mean S 1.04161 |u| max 1.000 in 0.25000 out 0.12714 imbalance +7.85e-03 newton 2 linear 99 reason 2
+step 5 t 0.1500 mean S 1.04974 |u| max 1.000 in 0.30000 out 0.15307 imbalance +7.67e-03 newton 2 linear 98 reason 2
+step 6 t 0.1750 mean S 1.05783 |u| max 1.000 in 0.35000 out 0.17917 imbalance +7.58e-03 newton 2 linear 97 reason 2
+step 7 t 0.2000 mean S 1.06584 |u| max 1.000 in 0.40000 out 0.20544 imbalance +7.43e-03 newton 2 linear 96 reason 2
+step 8 t 0.2250 mean S 1.07380 |u| max 1.000 in 0.45000 out 0.23190 imbalance +7.34e-03 newton 2 linear 95 reason 2
+step 9 t 0.2500 mean S 1.08169 |u| max 1.000 in 0.50000 out 0.25853 imbalance +7.21e-03 newton 2 linear 94 reason 2
+step 10 t 0.2750 mean S 1.08952 |u| max 1.000 in 0.55000 out 0.28535 imbalance +7.11e-03 newton 2 linear 93 reason 2
+step 11 t 0.3000 mean S 1.09728 |u| max 1.000 in 0.60000 out 0.31236 imbalance +6.99e-03 newton 2 linear 92 reason 2
+step 12 t 0.3250 mean S 1.10498 |u| max 1.000 in 0.65000 out 0.33955 imbalance +6.90e-03 newton 2 linear 91 reason 2
+step 13 t 0.3500 mean S 1.11261 |u| max 1.000 in 0.70000 out 0.36693 imbalance +6.79e-03 newton 2 linear 91 reason 2
+step 14 t 0.3750 mean S 1.12017 |u| max 1.000 in 0.75000 out 0.39450 imbalance +6.69e-03 newton 2 linear 89 reason 2
+step 15 t 0.4000 mean S 1.12767 |u| max 1.000 in 0.80000 out 0.42226 imbalance +6.59e-03 newton 2 linear 89 reason 2
+step 16 t 0.4250 mean S 1.13510 |u| max 1.000 in 0.85000 out 0.45022 imbalance +6.50e-03 newton 2 linear 89 reason 2
+step 17 t 0.4500 mean S 1.14247 |u| max 1.000 in 0.90000 out 0.47836 imbalance +6.40e-03 newton 2 linear 89 reason 2
+step 18 t 0.4750 mean S 1.14977 |u| max 1.000 in 0.95000 out 0.50670 imbalance +6.31e-03 newton 2 linear 89 reason 2
+step 19 t 0.5000 mean S 1.15700 |u| max 1.000 in 1.00000 out 0.53523 imbalance +6.22e-03 newton 2 linear 88 reason 2
+PEAK S 1.6768 at x 0.750 y 0.005; grid min 1.0019; t 0.5000; imbalance +6.22e-03

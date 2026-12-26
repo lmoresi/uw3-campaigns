@@ -1,0 +1,21 @@
+step 0 t 0.0250 mean S 1.00838 |u| max 1.000 in 0.05000 out 0.02502 imbalance +3.19e-03
+step 1 t 0.0500 mean S 1.01673 |u| max 1.000 in 0.10000 out 0.05001 imbalance +2.12e-03
+step 2 t 0.0750 mean S 1.02512 |u| max 1.000 in 0.15000 out 0.07500 imbalance +2.34e-03
+step 3 t 0.1000 mean S 1.03347 |u| max 1.000 in 0.20000 out 0.10000 imbalance +2.06e-03
+step 4 t 0.1250 mean S 1.04183 |u| max 1.000 in 0.25000 out 0.12504 imbalance +2.15e-03
+step 5 t 0.1500 mean S 1.05016 |u| max 1.000 in 0.30000 out 0.15012 imbalance +2.03e-03
+step 6 t 0.1750 mean S 1.05849 |u| max 1.000 in 0.35000 out 0.17526 imbalance +2.07e-03
+step 7 t 0.2000 mean S 1.06678 |u| max 1.000 in 0.40000 out 0.20047 imbalance +1.99e-03
+step 8 t 0.2250 mean S 1.07504 |u| max 1.000 in 0.45000 out 0.22577 imbalance +2.01e-03
+step 9 t 0.2500 mean S 1.08327 |u| max 1.000 in 0.50000 out 0.25117 imbalance +1.95e-03
+step 10 t 0.2750 mean S 1.09146 |u| max 1.000 in 0.55000 out 0.27668 imbalance +1.95e-03
+step 11 t 0.3000 mean S 1.09962 |u| max 1.000 in 0.60000 out 0.30230 imbalance +1.91e-03
+step 12 t 0.3250 mean S 1.10773 |u| max 1.000 in 0.65000 out 0.32805 imbalance +1.90e-03
+step 13 t 0.3500 mean S 1.11579 |u| max 1.000 in 0.70000 out 0.35393 imbalance +1.87e-03
+step 14 t 0.3750 mean S 1.12381 |u| max 1.000 in 0.75000 out 0.37996 imbalance +1.84e-03
+step 15 t 0.4000 mean S 1.13177 |u| max 1.000 in 0.80000 out 0.40613 imbalance +1.82e-03
+step 16 t 0.4250 mean S 1.13969 |u| max 1.000 in 0.85000 out 0.43246 imbalance +1.80e-03
+step 17 t 0.4500 mean S 1.14755 |u| max 1.000 in 0.90000 out 0.45896 imbalance +1.77e-03
+step 18 t 0.4750 mean S 1.15535 |u| max 1.000 in 0.95000 out 0.48562 imbalance +1.75e-03
+step 19 t 0.5000 mean S 1.16309 |u| max 1.000 in 1.00000 out 0.51245 imbalance +1.72e-03
+PEAK S 1.4867 at x 1.230 y 0.005; grid min 1.0026; t 0.5000; imbalance +1.72e-03

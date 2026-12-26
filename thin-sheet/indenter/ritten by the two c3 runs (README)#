@@ -1,0 +1,1 @@
+a, b = np.load("c3_wall_u0.npz"), np.load("c3_short_u0.npz")  
