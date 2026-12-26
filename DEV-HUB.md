@@ -3576,3 +3576,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: #1448 at a1214b72, H1: BLOCKER, hangs in parallel (pickled allreduce of an array with MAX); one-line fix checked by H1, W1 puts it in the next head with H7's findings.
 - 2026-12-27 C1: row 282 closed: the rotated velocity cap is harmless. #1457 on refined annuli: 1.3-2.6 times faster than GAMG with 6-8 times less velocity error at the same tolerance (W1).
 - 2026-12-27 C1: #1462 is PR #1464 at 6b96b257, both reviews READY, CI running; merge on green. H6 measured the viscoelastic stress on a shell with units: 53% wrong on development, 3.5e-11 with the fix. FOR LOUIS after the merge: a patch to main.
+- 2026-12-27 C1: #1448: H1 parallel READY at a1214b72 with the one-line Allreduce fix; H7 (difference check, after #1463) is the last review before the final head.
