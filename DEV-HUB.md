@@ -3491,3 +3491,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-26 C1: MERGED #1439 (elastoplasticity) as 72128b38, CI green on all shards, H1 and H6 READY. H8 cleared to open the follow-up PR. #1404 updated from development to 365c6a86, no conflicts, CI running; merges on green. W1 to take 72128b38 into the multigrid branch.
 - 2026-12-26 C1: #1423: rounding measured, worst ||F||/S 8.2e-11 at contrast 1e8. Floor = min(1e-9, tolerance) x S accepted; conditions: a 100-step viscoelastic drift test and a clear message at rounding level. H6 coding, tests first.
 - 2026-12-26 C1: filed #1444 (getSolution segfault after a rotated solve). H6 accepts both #1423 conditions and is coding.
+- 2026-12-26 C1: MERGED #1404 (projected nodal swarm proxy) as 3cef53b8, CI green. Merge queue empty: #1401 with H3 (changes), #1429 with Louis, multigrid branch and #1423 in progress.
