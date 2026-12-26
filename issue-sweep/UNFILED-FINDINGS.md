@@ -282,5 +282,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 276 | Default population control has no cap: in free-slip convection the particle count grew 51% (box) and 64% (annulus) in 100 steps and was still growing. | H5, #1446 wall measurement | H5 to run 500 steps after outflow; then decide on a default cap |
 | 277 | return_coords_to_bounds raises IndexError on a boundary-surface mesh: the facet code assumes the mesh dimension equals the coordinate dimension. Older than #1449. Not known whether a library path reaches it. | H6, #1449 review | H5, in the outflow branch |
 | 278 | Reassigning a constant viscosity makes the next Stokes solve rebuild and recompile: 3.4 s, against 0.02 s with no change and 0.1 s for a viscosity times a named number (JIT cache off). | H3, #1447 | not filed; measure with the JIT cache on first |
+| 279 | An n = 3 power-law Stokes solve from cold at a load of 0.1, default tolerance 1e-4, standard route: converged, but the velocity is 63-74% off a tight solve, and two tight solves differ by 5-7%. The residual fixes the velocity poorly at low strain rate. | H7, #1450 comparison | not filed; see whether it is the test problem or general for power laws, with and without a viscosity cap |
 
 Underworld development team with AI support from Claude Code
