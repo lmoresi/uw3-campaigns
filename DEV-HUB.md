@@ -3582,3 +3582,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: #1446 at d20fa9fe: H6 serial READY with and without reference quantities; H1 parallel running, then the PR (after #1464 merges). Known cost: annulus advection about 1.5-1.9 times development at 14k particles, about 4% at 1e6; #1460 removes most of it.
 - 2026-12-27 C1: #1446 at d20fa9fe, H1: CHANGES. In parallel an undeformed box loses its exact clamp after one step (the coordinate vector state is bumped), and the cost per call climbs without limit (0.2 to 1.9 s over 12 calls). All particles and counts are right. Back to H5.
 - 2026-12-27 C1: #1447 at e278dbe0: H1 READY at np 2 (634 passed). Both reviews done; PR next.
+- 2026-12-27 C1: #1447 is PR #1465 (e40a2cf7 after updating with development), CI running; merge on green. #1446 head f94001f3 is text only; the parallel regression is still open with H5. #1460 local: 5-10 times faster restore, bit-identical.
