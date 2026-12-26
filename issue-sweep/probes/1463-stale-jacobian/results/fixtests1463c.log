@@ -1,0 +1,34 @@
+59970343
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+set 2: 32 files
+=== form 3 emulated, set 1
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+4 failed, 1255 passed, 5 skipped, 7 xfailed, 1 xpassed in 1635.80s (0:27:15)
+rc=1
+=== baseline, set 2
+486 passed, 4 skipped, 3 xfailed in 900.05s (0:15:00)
+rc=0
+=== form 3 emulated, set 2
+test_0850_units_propagation.py:89: AssertionError: assert (False or False)
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/discretisation/discretisation_mesh_variables.py:3814: ValueError: Cannot assign plain array to 'psi_star_sl_3550
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/discretisation/discretisation_mesh_variables.py:3814: ValueError: Cannot assign plain array to 'psi_star_sl_6447
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/sympy/core/expr.py:375: TypeError: Cannot convert expression to float
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/discretisation/discretisation_mesh_variables.py:3814: ValueError: Cannot assign plain array to 'psi_star_sl_8783
+16 failed, 470 passed, 4 skipped, 3 xfailed in 687.80s (0:11:27)
+rc=1
+done

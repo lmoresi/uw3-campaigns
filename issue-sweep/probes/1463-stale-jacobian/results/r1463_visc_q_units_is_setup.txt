@@ -1,0 +1,3 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+RESULT {"case": "visc_q", "units": true, "changed": "eta", "factor": 2.0, "first": [1, 2], "workaround": "is_setup", "after_change": [1, 2], "frozen_constants_after_change": [["(1*\\eta)", 1.0], ["(1*\\eta)", 1.0], ["(1/\\eta)", 1.000000000000008]], "fresh_cold": [1, 2], "velocity_old_over_fresh": 2.0, "state_rel_diff_old_vs_fresh": 0.01230170207863875, "amat_rel_diff": 0.4999963211839635, "pmat_rel_diff": 0.49999632963679813}

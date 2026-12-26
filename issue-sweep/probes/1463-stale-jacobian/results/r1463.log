@@ -1,0 +1,10 @@
+rc=0 visc units
+rc=0 visc nd
+rc=0 buoy units
+rc=0 buoy nd
+rc=1 adjoint units
+rc=1 adjoint nd
+rc=0 ve_dt units
+rc=0 ve_dt nd
+rc=0 yield units
+rc=0 yield nd

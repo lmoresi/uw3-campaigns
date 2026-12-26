@@ -1,0 +1,3 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+RESULT {"mode": "is_setup", "rows": [{"F": 1, "its": 1, "reason": 2}, {"F": 2.0, "its": 1, "reason": 2, "state_vs_fresh": 0.0, "fresh_its": 1, "amat": 0.0, "pmat": 0.0, "frozen": [["(1*\\eta)", 2.0], ["(1*\\eta)", 2.0], ["(1/\\eta)", 0.500000000000004]]}, {"F": 3.0, "its": 1, "reason": 2, "state_vs_fresh": 0.0, "fresh_its": 1, "amat": 0.0, "pmat": 0.0, "frozen": [["(1*\\eta)", 3.0], ["(1*\\eta)", 3.0], ["(1/\\eta)", 0.333333333333336]]}]}

@@ -1,0 +1,12 @@
+  0 SNES Function norm 3.152324130611e+03
+  1 SNES Function norm 1.216776596029e+03
+  2 SNES Function norm 3.787898393195e+02
+  3 SNES Function norm 1.330139464027e+02
+  4 SNES Function norm 8.299504158819e+01
+  5 SNES Function norm 7.894448461906e+01
+  6 SNES Function norm 1.797651321720e+01
+  7 SNES Function norm 1.465948386301e+01
+  8 SNES Function norm 1.391246220494e+01
+  9 SNES Function norm 2.471958116127e+00
+ 10 SNES Function norm 6.082671490602e-01
+ 11 SNES Function norm 1.611150470996e-01

@@ -1,0 +1,9 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+PHASE cold-done
+PHASE test-after-change
+  Testing hand-coded Jacobian, if (for double precision runs) ||J - Jfd||_F/||J||_F is
+  ||J - Jfd||_F/||J||_F = 5.03204e-11, ||J - Jfd||_F = 3.95558e-09
+  ||J - Jfd||_F/||J||_F = 0.00169654, ||J - Jfd||_F = 0.133362
+PHASE fresh-cold-test
+  ||J - Jfd||_F/||J||_F = 1.9471e-11, ||J - Jfd||_F = 1.53057e-09
+  ||J - Jfd||_F/||J||_F = 0.00169654, ||J - Jfd||_F = 0.133362

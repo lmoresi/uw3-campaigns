@@ -1,0 +1,14 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+SNES solve diverged after 60 iterations: DIVERGED_MAX_IT The solution vector may not have been updated. Use <solver>.petsc_options.setValue('snes_converged_reason', None) and <solver>.petsc_options.setValue('snes_monitor', None) to investigate.
+Traceback (most recent call last):
+  File "$HYPERION_WORK/h7-stress/r1423/r1463.py", line 124, in <module>
+    g_old = st.gradient(J, parameters=(P["eta"], P["rho"]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/underworld3/cython/petsc_generic_snes_solvers.pyx", line 2984, in underworld3.cython.generic_solvers.SolverBaseClass.gradient
+  File "$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/adjoint.py", line 621, in gradient
+    _, reason = solver.adjoint_solve((rhs, None), target=(mu, lam))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/underworld3/cython/petsc_generic_snes_solvers.pyx", line 14448, in underworld3.cython.generic_solvers.SNES_Stokes_SaddlePt.adjoint_solve
+  File "src/underworld3/cython/petsc_generic_snes_solvers.pyx", line 2647, in underworld3.cython.generic_solvers.SolverBaseClass._refuse_adjoint_of_unconverged_solve
+RuntimeError: adjoint_solve: the last solve of SNES_Stokes(V) did not converge (DIVERGED_MAX_IT). The adjoint is taken about the state the solve ended in, and that state is not a solution, so its adjoint is not the adjoint of the problem. Converge the forward solve first.

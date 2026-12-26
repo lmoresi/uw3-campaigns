@@ -1,0 +1,6 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+SNES solve diverged after 11 iterations: DIVERGED_LINE_SEARCH The solution vector may not have been updated. Use <solver>.petsc_options.setValue('snes_converged_reason', None) and <solver>.petsc_options.setValue('snes_monitor', None) to investigate.
+SNES solve diverged after 23 iterations: DIVERGED_LINE_SEARCH The solution vector may not have been updated. Use <solver>.petsc_options.setValue('snes_converged_reason', None) and <solver>.petsc_options.setValue('snes_monitor', None) to investigate.
+SNES solve diverged after 14 iterations: DIVERGED_LINE_SEARCH The solution vector may not have been updated. Use <solver>.petsc_options.setValue('snes_converged_reason', None) and <solver>.petsc_options.setValue('snes_monitor', None) to investigate.
+RESULT {"case": "yield", "units": true, "changed": "tau", "factor": 0.5, "first": [11, -6], "after_change": [23, -6], "frozen_constants_after_change": [], "fresh_cold": [14, -6], "state_rel_diff_old_vs_fresh": 9.644387822138915e-06, "amat_rel_diff": 0.0, "pmat_rel_diff": 0.0}

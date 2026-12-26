@@ -1,0 +1,34 @@
+59970343
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== form 1 (scalar only), set 2
+FAILED tests/test_0850_units_propagation.py::TestExpressionWrappingQuantity::test_expression_as_symbol
+1 failed, 485 passed, 4 skipped, 3 xfailed in 873.98s (0:14:33)
+rc=1
+=== form 3, set 2, named
+FAILED tests/test_0850_units_propagation.py::TestExpressionWrappingQuantity::test_expression_as_symbol
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_far_below_the_yield_stress_is_inert[None]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_far_below_the_yield_stress_is_inert[nondimensional_float]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_far_below_the_yield_stress_is_inert[quantity_Pa]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_far_below_the_yield_stress_is_inert[quantity_MPa]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_far_below_the_yield_stress_is_inert[product_with_expression]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_above_the_yield_stress_is_honoured[nondimensional_float]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_above_the_yield_stress_is_honoured[quantity_Pa]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_above_the_yield_stress_is_honoured[quantity_MPa]
+FAILED tests/test_1059_yield_stress_min_units.py::test_floor_above_the_yield_stress_is_honoured[product_with_expression]
+FAILED tests/test_1064_stress_history_units.py::test_units_model_history_is_the_nondimensional_history[semi_lagrangian-1]
+FAILED tests/test_1064_stress_history_units.py::test_units_model_history_is_the_nondimensional_history[integration_point-1]
+FAILED tests/test_1064_stress_history_units.py::test_units_model_history_is_the_nondimensional_history[lagrangian-1]
+FAILED tests/test_1064_stress_history_units.py::test_units_model_history_is_the_nondimensional_history[semi_lagrangian-2]
+FAILED tests/test_1064_stress_history_units.py::test_units_model_history_is_the_nondimensional_history[integration_point-2]
+FAILED tests/test_1064_stress_history_units.py::test_units_model_log_conformation_history[semi_lagrangian]
+16 failed, 470 passed, 4 skipped, 3 xfailed in 671.63s (0:11:11)
+rc=1
+=== form 3, set 1, named
+FAILED tests/test_0759_unit_conversion_composite_expressions.py::TestUnitConversionCompositeExpressions::test_to_base_units_composite_expression
+FAILED tests/test_0759_unit_conversion_composite_expressions.py::TestUnitConversionCompositeExpressions::test_to_reduced_units_composite_expression
+FAILED tests/test_0759_unit_conversion_composite_expressions.py::TestUnitConversionCompositeExpressions::test_to_compact_still_works
+FAILED tests/test_0775_unreferenced_dimension_scales.py::test_the_normalised_arrhenius_factor_evaluates_to_its_value[named ratio]
+4 failed, 1255 passed, 5 skipped, 7 xfailed, 1 xpassed in 1562.92s (0:26:02)
+rc=1
+done

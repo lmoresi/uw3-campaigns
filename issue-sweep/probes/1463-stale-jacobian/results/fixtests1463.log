@@ -1,0 +1,7 @@
+59970343
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== baseline
+1259 passed, 5 skipped, 7 xfailed, 1 xpassed in 1724.91s (0:28:44)
+=== lazy fix emulated
+1259 passed, 5 skipped, 7 xfailed, 1 xpassed in 1569.70s (0:26:09)

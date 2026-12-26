@@ -1,0 +1,3 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+RESULT {"case": "adjoint", "units": false, "old_after_change": [1, 2], "fresh": [1, 2], "state_rel_diff": 0.0, "grad_old": {"eta_{1}": -2.640133327978546e-07, "rho_{2}": 5.280266734565682e-07}, "grad_fresh": {"eta_{6}": -2.6401333204536995e-07, "rho_{7}": 5.280266729870473e-07}, "grad_rel_diff": [2.8501766774155952e-09, 8.891991043552803e-10], "J_rel_diff": 1.7610774480496714e-09}

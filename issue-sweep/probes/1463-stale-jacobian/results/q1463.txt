@@ -1,0 +1,11 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+2*eta    type=UWexpression   refs_eta=False name=(2*\eta)
+eta*2    type=UWexpression   refs_eta=False name=(\eta*2)
+1/eta    type=UWexpression   refs_eta=False name=(1/\eta)
+eta/2    type=UWexpression   refs_eta=False name=(\eta/2)
+eta*q    type=UWexpression   refs_eta=False name=(9.81 [meter / second ** 2]*\eta)
+q*eta    type=UWexpression   refs_eta=False name=(9.81 [meter / second ** 2]*\eta)
+eta/q    type=UWexpression   refs_eta=False name=(\eta/9.81 [meter / second ** 2])
+q/eta    type=UWexpression   refs_eta=False name=(9.81 [meter / second ** 2]/\eta)
+eta*eta  type=Pow            refs_eta=True name=\eta**2

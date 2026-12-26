@@ -1,0 +1,14 @@
+59970343
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== wider fix emulated, set 1
+test_0741_expression_arithmetic_units.py:68: AssertionError: assert False
+test_0750_unit_aware_interface_contract.py:82: AttributeError: 'Mul' object has no attribute 'units'
+test_0750_unit_aware_interface_contract.py:162: AssertionError: Arithmetic result should preserve symbolic structure
+test_0750_unit_aware_interface_contract.py:192: AssertionError: Arithmetic result must preserve symbolic structure for lazy evaluation
+test_0750_unit_aware_interface_contract.py:242: AssertionError: UWQuantity * UWexpression result should have .to_base_units()
+test_0750_unit_aware_interface_contract.py:359: AssertionError: distance1 should remain symbolic
+6 failed, 1253 passed, 5 skipped, 7 xfailed, 1 xpassed in 1551.13s (0:25:51)
+=== baseline, set 2
+=== wider fix emulated, set 2
+done
