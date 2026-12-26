@@ -273,5 +273,8 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 267 | mesh._boundary_facet_geometry caches on (shape, sum of coordinates), so a deform that keeps the sum (an antisymmetric displacement, say) reuses the old boundary facets, and points are restored to the old wall. | H4 by reading; C1 confirmed the key in the code; not run | H4 to test; the same kind of key as in #1429; CONFIRMED by H4 through _deform_mesh, latent (no library path seen to keep the sum); H5 to fix |
 | 268 | tests/test_1403_swarm_proxy_empty.py is serial only by its docstring and fails at np 2 (its parallel file passes). | H8 | minor; skip it above np 1 with the next swarm change |
 | 269 | Point plus point is refused only when a sum is built: build T + dT, then reassign dT to a temperature, and it evaluates to 576.3 K with no refusal. | H1, #1401 delta | goes with the offset-temperature rule (H3) |
+| 270 | Rotated solve, warm start after the load drops: judged against the old field's residual, so the new answer can be far off and accepted (load 1 to 1e-12: 7e8 relative). Same on development. | H7, #1423 review | H7 measuring ordinary drops and the standard route, then file |
+| 271 | Rotated solve with a wall datum: the reference includes the lifted datum, so the default tolerance is looser (3.5% velocity error at contrast 1e4, 0.34% without a datum). | H7, #1423 review | with row 270 |
+| 272 | solve_with_fault ignores the user's snes_rtol, snes_atol and snes_stol. | H7, #1423 review | short script requested, then file |
 
 Underworld development team with AI support from Claude Code
