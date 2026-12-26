@@ -1,0 +1,185 @@
+MARK default step0
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 47
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 47
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 38
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 36
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 36
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 4
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 45
+ENDMARK default step0 time=1.8194 snes=1 ksp=1 reason=2
+MARK explicit step0
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 49
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 49
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 40
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 40
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 43
+      Linear Solver_44_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 5
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 49
+ENDMARK explicit step0 time=1.7797 snes=1 ksp=1 reason=2
+MARK ref step0
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 82
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 82
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 81
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 78
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+      Linear Solver_81_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 11
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 83
+ENDMARK ref step0 time=2.2877 snes=1 ksp=1 reason=2
+RESULT viscoelastic default step0 p_err=3.969e-04 u_err=1.096e-04 (accumulated)
+RESULT viscoelastic explicit step0 p_err=4.218e-05 u_err=2.009e-05 (accumulated)
+MARK default step1
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 40
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 37
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 43
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 31
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 33
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 4
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+ENDMARK default step1 time=1.2863 snes=1 ksp=1 reason=2
+MARK explicit step1
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 46
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 46
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 36
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 39
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 35
+      Linear Solver_44_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 5
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 48
+ENDMARK explicit step1 time=1.3640 snes=1 ksp=1 reason=2
+MARK ref step1
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 82
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 81
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 80
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+      Linear Solver_81_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 11
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 82
+ENDMARK ref step1 time=1.7821 snes=1 ksp=1 reason=2
+RESULT viscoelastic default step1 p_err=2.683e-04 u_err=4.729e-05 (accumulated)
+RESULT viscoelastic explicit step1 p_err=3.149e-05 u_err=1.017e-05 (accumulated)
+MARK default step2
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 34
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 37
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 43
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 30
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 33
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 4
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 37
+ENDMARK default step2 time=1.2801 snes=1 ksp=1 reason=2
+MARK explicit step2
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 38
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 46
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 34
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 38
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+      Linear Solver_44_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 5
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+ENDMARK explicit step2 time=1.3136 snes=1 ksp=1 reason=2
+MARK ref step2
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 79
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 81
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 80
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+      Linear Solver_81_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 11
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 80
+ENDMARK ref step2 time=1.7784 snes=1 ksp=1 reason=2
+RESULT viscoelastic default step2 p_err=2.312e-04 u_err=3.354e-05 (accumulated)
+RESULT viscoelastic explicit step2 p_err=2.894e-05 u_err=7.618e-06 (accumulated)
+MARK default step3
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 34
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 37
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 43
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 31
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 33
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 4
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 37
+ENDMARK default step3 time=1.2704 snes=1 ksp=1 reason=2
+MARK explicit step3
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 39
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 46
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 34
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 39
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 40
+      Linear Solver_44_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 5
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 41
+ENDMARK explicit step3 time=1.3228 snes=1 ksp=1 reason=2
+MARK ref step3
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 79
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 81
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 80
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 74
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+      Linear Solver_81_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 11
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 79
+ENDMARK ref step3 time=1.7761 snes=1 ksp=1 reason=2
+RESULT viscoelastic default step3 p_err=2.130e-04 u_err=2.234e-05 (accumulated)
+RESULT viscoelastic explicit step3 p_err=2.739e-05 u_err=6.285e-06 (accumulated)
+MARK default step4
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 35
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 37
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 43
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 31
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 34
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 4
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 36
+ENDMARK default step4 time=1.2671 snes=1 ksp=1 reason=2
+MARK explicit step4
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 39
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 40
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 46
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 35
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 40
+        Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 37
+      Linear Solver_44_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 5
+      Linear Solver_44_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 40
+ENDMARK explicit step4 time=1.3483 snes=1 ksp=1 reason=2
+MARK ref step4
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 80
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 81
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 80
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 76
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 78
+        Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 77
+      Linear Solver_81_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 11
+      Linear Solver_81_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 79
+ENDMARK ref step4 time=1.8143 snes=1 ksp=1 reason=2
+RESULT viscoelastic default step4 p_err=2.017e-04 u_err=1.615e-05 (accumulated)
+RESULT viscoelastic explicit step4 p_err=2.637e-05 u_err=5.041e-06 (accumulated)

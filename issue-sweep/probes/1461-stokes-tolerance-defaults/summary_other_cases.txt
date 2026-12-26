@@ -1,0 +1,93 @@
+== annulus
+default cold0 time=1.1480 snes=1 ksp=1 reason=2 | pressure: apps=1 its=20 max=20 capped=0 velocity: apps=22 its=517 max=35 capped=0
+explicit cold0 time=1.4429 snes=1 ksp=1 reason=2 | pressure: apps=1 its=29 max=29 capped=0 velocity: apps=31 its=798 max=38 capped=0
+default cold1 time=1.1403 snes=1 ksp=1 reason=2 | pressure: apps=1 its=20 max=20 capped=0 velocity: apps=22 its=517 max=35 capped=0
+explicit cold1 time=1.4386 snes=1 ksp=1 reason=2 | pressure: apps=1 its=29 max=29 capped=0 velocity: apps=31 its=798 max=38 capped=0
+default cold2 time=1.1928 snes=1 ksp=1 reason=2 | pressure: apps=1 its=20 max=20 capped=0 velocity: apps=22 its=517 max=35 capped=0
+explicit cold2 time=1.4578 snes=1 ksp=1 reason=2 | pressure: apps=1 its=29 max=29 capped=0 velocity: apps=31 its=798 max=38 capped=0
+RESULT annulus default p_err=1.225e-02 u_err=1.114e-03
+RESULT annulus explicit p_err=1.175e-03 u_err=1.028e-04
+== penalty
+default cold0 time=0.7430 snes=1 ksp=1 reason=2 | pressure: apps=1 its=9 max=9 capped=0 velocity: apps=11 its=727 max=85 capped=0
+explicit cold0 time=0.9083 snes=1 ksp=1 reason=2 | pressure: apps=1 its=12 max=12 capped=0 velocity: apps=14 its=1002 max=91 capped=0
+default cold1 time=0.7291 snes=1 ksp=1 reason=2 | pressure: apps=1 its=9 max=9 capped=0 velocity: apps=11 its=727 max=85 capped=0
+explicit cold1 time=0.8963 snes=1 ksp=1 reason=2 | pressure: apps=1 its=12 max=12 capped=0 velocity: apps=14 its=1002 max=91 capped=0
+default cold2 time=0.7305 snes=1 ksp=1 reason=2 | pressure: apps=1 its=9 max=9 capped=0 velocity: apps=11 its=727 max=85 capped=0
+explicit cold2 time=0.9051 snes=1 ksp=1 reason=2 | pressure: apps=1 its=12 max=12 capped=0 velocity: apps=14 its=1002 max=91 capped=0
+RESULT penalty default p_err=2.697e-01 u_err=1.915e-05
+RESULT penalty explicit p_err=1.427e-01 u_err=9.051e-06
+== rotated
+default cold0 time=3.5629 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0} | 
+explicit cold0 time=3.5376 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0} | 
+default cold1 time=3.5358 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0} | 
+explicit cold1 time=3.5230 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0} | 
+default cold2 time=3.5226 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0} | 
+explicit cold2 time=3.5145 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0} | 
+RESULT rotated default p_err=1.687e-03 u_err=4.011e-04
+RESULT rotated explicit p_err=1.687e-03 u_err=4.011e-04
+== viscoelastic
+default step0 time=1.8194 snes=1 ksp=1 reason=2 | pressure: apps=1 its=4 max=4 capped=0 velocity: apps=6 its=249 max=47 capped=0
+explicit step0 time=1.7797 snes=1 ksp=1 reason=2 | pressure: apps=1 its=5 max=5 capped=0 velocity: apps=7 its=311 max=49 capped=0
+ref step0 time=2.2877 snes=1 ksp=1 reason=2 | pressure: apps=1 its=11 max=11 capped=0 velocity: apps=13 its=1021 max=83 capped=0
+RESULT viscoelastic default step0 p_err=3.969e-04 u_err=1.096e-04 (accumulated)
+RESULT viscoelastic explicit step0 p_err=4.218e-05 u_err=2.009e-05 (accumulated)
+default step1 time=1.2863 snes=1 ksp=1 reason=2 | pressure: apps=1 its=4 max=4 capped=0 velocity: apps=6 its=225 max=43 capped=0
+explicit step1 time=1.3640 snes=1 ksp=1 reason=2 | pressure: apps=1 its=5 max=5 capped=0 velocity: apps=7 its=291 max=48 capped=0
+ref step1 time=1.7821 snes=1 ksp=1 reason=2 | pressure: apps=1 its=11 max=11 capped=0 velocity: apps=13 its=1010 max=82 capped=0
+RESULT viscoelastic default step1 p_err=2.683e-04 u_err=4.729e-05 (accumulated)
+RESULT viscoelastic explicit step1 p_err=3.149e-05 u_err=1.017e-05 (accumulated)
+default step2 time=1.2801 snes=1 ksp=1 reason=2 | pressure: apps=1 its=4 max=4 capped=0 velocity: apps=6 its=214 max=43 capped=0
+explicit step2 time=1.3136 snes=1 ksp=1 reason=2 | pressure: apps=1 its=5 max=5 capped=0 velocity: apps=7 its=279 max=46 capped=0
+ref step2 time=1.7784 snes=1 ksp=1 reason=2 | pressure: apps=1 its=11 max=11 capped=0 velocity: apps=13 its=1006 max=81 capped=0
+RESULT viscoelastic default step2 p_err=2.312e-04 u_err=3.354e-05 (accumulated)
+RESULT viscoelastic explicit step2 p_err=2.894e-05 u_err=7.618e-06 (accumulated)
+default step3 time=1.2704 snes=1 ksp=1 reason=2 | pressure: apps=1 its=4 max=4 capped=0 velocity: apps=6 its=215 max=43 capped=0
+explicit step3 time=1.3228 snes=1 ksp=1 reason=2 | pressure: apps=1 its=5 max=5 capped=0 velocity: apps=7 its=280 max=46 capped=0
+ref step3 time=1.7761 snes=1 ksp=1 reason=2 | pressure: apps=1 its=11 max=11 capped=0 velocity: apps=13 its=1005 max=81 capped=0
+RESULT viscoelastic default step3 p_err=2.130e-04 u_err=2.234e-05 (accumulated)
+RESULT viscoelastic explicit step3 p_err=2.739e-05 u_err=6.285e-06 (accumulated)
+default step4 time=1.2671 snes=1 ksp=1 reason=2 | pressure: apps=1 its=4 max=4 capped=0 velocity: apps=6 its=216 max=43 capped=0
+explicit step4 time=1.3483 snes=1 ksp=1 reason=2 | pressure: apps=1 its=5 max=5 capped=0 velocity: apps=7 its=277 max=46 capped=0
+ref step4 time=1.8143 snes=1 ksp=1 reason=2 | pressure: apps=1 its=11 max=11 capped=0 velocity: apps=13 its=1009 max=81 capped=0
+RESULT viscoelastic default step4 p_err=2.017e-04 u_err=1.615e-05 (accumulated)
+RESULT viscoelastic explicit step4 p_err=2.637e-05 u_err=5.041e-06 (accumulated)
+== free_surface
+default step0 time=1.8581 snes=1 ksp=1 reason=2 | pressure: apps=1 its=10 max=10 capped=0 velocity: apps=12 its=847 max=96 capped=0
+ref step0 time=5.2470 snes=1 ksp=1 reason=2 | pressure: apps=1 its=41 max=41 capped=0 velocity: apps=44 its=7997 max=196 capped=0
+default step1 time=1.0668 snes=1 ksp=1 reason=2 | pressure: apps=1 its=19 max=19 capped=0 velocity: apps=21 its=1231 max=91 capped=0
+ref step1 time=4.9470 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7456 max=193 capped=0
+default step2 time=0.9416 snes=1 ksp=1 reason=2 | pressure: apps=1 its=11 max=11 capped=0 velocity: apps=13 its=986 max=90 capped=0
+ref step2 time=4.8750 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7452 max=193 capped=0
+default step3 time=0.6903 snes=1 ksp=1 reason=2 | pressure: apps=1 its=5 max=5 capped=0 velocity: apps=7 its=562 max=93 capped=0
+ref step3 time=4.8193 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7389 max=193 capped=0
+default step4 time=0.6450 snes=1 ksp=1 reason=2 | pressure: apps=1 its=4 max=4 capped=0 velocity: apps=6 its=484 max=93 capped=0
+ref step4 time=4.8412 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7423 max=193 capped=0
+RESULT free_surface default step0 p_err=4.905e-02 u_err=1.889e-04
+RESULT free_surface default step1 p_err=1.173e-04 u_err=2.524e-04
+RESULT free_surface default step2 p_err=4.262e-06 u_err=7.066e-07
+RESULT free_surface default step3 p_err=3.065e-06 u_err=7.111e-08
+RESULT free_surface default step4 p_err=4.480e-06 u_err=7.049e-08
+explicit step0 time=1.1935 snes=1 ksp=1 reason=2 | pressure: apps=1 its=16 max=16 capped=0 velocity: apps=18 its=1345 max=98 capped=0
+ref step0 time=5.2366 snes=1 ksp=1 reason=2 | pressure: apps=1 its=41 max=41 capped=0 velocity: apps=44 its=7997 max=196 capped=0
+explicit step1 time=1.2197 snes=1 ksp=1 reason=2 | pressure: apps=1 its=19 max=19 capped=0 velocity: apps=21 its=1476 max=94 capped=0
+ref step1 time=4.8579 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7416 max=193 capped=0
+explicit step2 time=0.9583 snes=1 ksp=1 reason=2 | pressure: apps=1 its=10 max=10 capped=0 velocity: apps=12 its=1008 max=95 capped=0
+ref step2 time=4.8614 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7439 max=193 capped=0
+explicit step3 time=0.8336 snes=1 ksp=1 reason=2 | pressure: apps=1 its=8 max=8 capped=0 velocity: apps=10 its=798 max=95 capped=0
+ref step3 time=4.8135 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7386 max=193 capped=0
+explicit step4 time=0.8806 snes=1 ksp=1 reason=2 | pressure: apps=1 its=9 max=9 capped=0 velocity: apps=11 its=877 max=95 capped=0
+ref step4 time=4.8269 snes=1 ksp=1 reason=2 | pressure: apps=1 its=38 max=38 capped=0 velocity: apps=41 its=7419 max=193 capped=0
+RESULT free_surface explicit step0 p_err=6.527e-03 u_err=7.422e-04
+RESULT free_surface explicit step1 p_err=4.063e-06 u_err=1.253e-05
+RESULT free_surface explicit step2 p_err=1.188e-06 u_err=1.082e-08
+RESULT free_surface explicit step3 p_err=7.902e-07 u_err=1.251e-08
+RESULT free_surface explicit step4 p_err=7.924e-07 u_err=1.443e-08
+== box3d
+default cold0 time=8.7175 snes=1 ksp=1 reason=2 | pressure: apps=1 its=20 max=20 capped=0 velocity: apps=22 its=628 max=32 capped=0
+explicit cold0 time=9.8128 snes=1 ksp=1 reason=2 | pressure: apps=1 its=28 max=28 capped=0 velocity: apps=30 its=934 max=36 capped=0
+default cold1 time=8.6783 snes=1 ksp=1 reason=2 | pressure: apps=1 its=20 max=20 capped=0 velocity: apps=22 its=628 max=32 capped=0
+explicit cold1 time=9.7855 snes=1 ksp=1 reason=2 | pressure: apps=1 its=28 max=28 capped=0 velocity: apps=30 its=934 max=36 capped=0
+default cold2 time=8.6679 snes=1 ksp=1 reason=2 | pressure: apps=1 its=20 max=20 capped=0 velocity: apps=22 its=628 max=32 capped=0
+explicit cold2 time=9.8598 snes=1 ksp=1 reason=2 | pressure: apps=1 its=28 max=28 capped=0 velocity: apps=30 its=934 max=36 capped=0
+RESULT box3d default p_err=1.855e-02 u_err=1.237e-04
+RESULT box3d explicit p_err=1.769e-03 u_err=1.865e-05

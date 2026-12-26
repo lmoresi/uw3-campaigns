@@ -1,0 +1,24 @@
+MARK default setup
+ENDMARK default setup time=4.7592 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+MARK explicit setup
+ENDMARK explicit setup time=4.1330 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+MARK ref setup
+ENDMARK ref setup time=85.9525 rot nl=1 ksp=[3] vel_last=[200] pres_last=[200] sub_capped={'velocity': 514, 'pressure': 2}
+MARK default cold0
+ENDMARK default cold0 time=3.5629 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+MARK explicit cold0
+ENDMARK explicit cold0 time=3.5376 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+MARK default cold1
+ENDMARK default cold1 time=3.5358 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+MARK explicit cold1
+ENDMARK explicit cold1 time=3.5230 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+MARK default cold2
+ENDMARK default cold2 time=3.5226 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+MARK explicit cold2
+ENDMARK explicit cold2 time=3.5145 rot nl=1 ksp=[1] vel_last=[139] pres_last=[32] sub_capped={'velocity': 3, 'pressure': 0}
+RESULT rotated default p_err=1.687e-03 u_err=4.011e-04
+RESULT rotated explicit p_err=1.687e-03 u_err=4.011e-04
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+[rotated_bc] WARNING: rotated fieldsplit velocity sub-solve KSP did NOT converge (reason=-3, iterations=200, |r|=1.634e-03); proceeding with the last iterate.

@@ -1,0 +1,174 @@
+MARK default setup
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 83
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 79
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 66
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 62
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 59
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 9
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 85
+ENDMARK default setup time=0.9424 snes=1 ksp=1 reason=2
+MARK explicit setup
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 91
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 84
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 73
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 65
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 65
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 64
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+      Linear Solver_15_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 12
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 92
+ENDMARK explicit setup time=1.0588 snes=1 ksp=1 reason=2
+MARK ref setup
+      Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 195
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 189
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 174
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 178
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 170
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 165
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 160
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 173
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 169
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 167
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 163
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 164
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 175
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 173
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 175
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 170
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 176
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 173
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 168
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 175
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 161
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 171
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 174
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 173
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 196
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 164
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 174
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 178
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 174
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 172
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 178
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 164
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 174
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 174
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 173
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 174
+        Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 176
+      Linear Solver_23_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 42
+      Linear Solver_23_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 198
+ENDMARK ref setup time=5.3273 snes=1 ksp=1 reason=2
+MARK default cold0
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 83
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 78
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 66
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 62
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 59
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 9
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 85
+ENDMARK default cold0 time=0.7430 snes=1 ksp=1 reason=2
+MARK explicit cold0
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 91
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 84
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 73
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 64
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 65
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+      Linear Solver_15_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 12
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 91
+ENDMARK explicit cold0 time=0.9083 snes=1 ksp=1 reason=2
+MARK default cold1
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 83
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 78
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 66
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 62
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 59
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 9
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 85
+ENDMARK default cold1 time=0.7291 snes=1 ksp=1 reason=2
+MARK explicit cold1
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 91
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 84
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 73
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 64
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 65
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+      Linear Solver_15_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 12
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 91
+ENDMARK explicit cold1 time=0.8963 snes=1 ksp=1 reason=2
+MARK default cold2
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 83
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 78
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 66
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 62
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 52
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 61
+        Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 59
+      Linear Solver_7_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 9
+      Linear Solver_7_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 85
+ENDMARK default cold2 time=0.7305 snes=1 ksp=1 reason=2
+MARK explicit cold2
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 91
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 84
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 75
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 73
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 68
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 64
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 65
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 63
+        Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 67
+      Linear Solver_15_fieldsplit_pressure_ solve converged due to CONVERGED_RTOL iterations 12
+      Linear Solver_15_fieldsplit_velocity_ solve converged due to CONVERGED_RTOL iterations 91
+ENDMARK explicit cold2 time=0.9051 snes=1 ksp=1 reason=2
+RESULT penalty default p_err=2.697e-01 u_err=1.915e-05
+RESULT penalty explicit p_err=1.427e-01 u_err=9.051e-06

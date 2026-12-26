@@ -1,0 +1,11 @@
+ENDMARK default setup time=0.8784 snes=1 ksp=1 reason=2 | pressure: apps=1 its=14 max=14 capped=0 velocity: apps=16 its=693 max=50 capped=0
+ENDMARK explicit setup time=1.0595 snes=1 ksp=1 reason=2 | pressure: apps=1 its=22 max=22 capped=0 velocity: apps=24 its=1059 max=55 capped=0
+ENDMARK ref setup time=4.7331 snes=1 ksp=1 reason=2 | pressure: apps=1 its=84 max=84 capped=0 velocity: apps=88 its=6948 max=92 capped=0
+ENDMARK default cold0 time=0.7227 snes=1 ksp=1 reason=2 | pressure: apps=1 its=14 max=14 capped=0 velocity: apps=16 its=717 max=51 capped=0
+ENDMARK explicit cold0 time=0.9360 snes=1 ksp=1 reason=2 | pressure: apps=1 its=22 max=22 capped=0 velocity: apps=24 its=1092 max=56 capped=0
+ENDMARK default cold1 time=0.7138 snes=1 ksp=1 reason=2 | pressure: apps=1 its=14 max=14 capped=0 velocity: apps=16 its=717 max=51 capped=0
+ENDMARK explicit cold1 time=0.9360 snes=1 ksp=1 reason=2 | pressure: apps=1 its=22 max=22 capped=0 velocity: apps=24 its=1092 max=56 capped=0
+ENDMARK default cold2 time=0.7101 snes=1 ksp=1 reason=2 | pressure: apps=1 its=14 max=14 capped=0 velocity: apps=16 its=717 max=51 capped=0
+ENDMARK explicit cold2 time=0.9282 snes=1 ksp=1 reason=2 | pressure: apps=1 its=22 max=22 capped=0 velocity: apps=24 its=1092 max=56 capped=0
+RESULT box default p_err=4.934e-01 u_err=1.681e-04
+RESULT box explicit p_err=7.264e-02 u_err=4.247e-05
