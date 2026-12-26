@@ -276,5 +276,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 270 | Rotated solve, warm start after the load drops: judged against the old field's residual, so the new answer can be far off and accepted (load 1 to 1e-12: 7e8 relative). Same on development. | H7, #1423 review | FILED as #1450: both routes, 6% after a drop of 100 on the standard route; fix is Louis's |
 | 271 | Rotated solve with a wall datum: the reference includes the lifted datum, so the default tolerance is looser (3.5% velocity error at contrast 1e4, 0.34% without a datum). | H7, #1423 review | a different question (H7): the lifted datum's boundary layer sets the reference; a design of its own, later |
 | 272 | solve_with_fault ignores the user's snes_rtol, snes_atol and snes_stol. | H7, #1423 review | FILED as #1451 |
+| 273 | Viscoplastic convection in an annulus (Ra 1e6, yield 1e4) with rotated free-slip stops converging from step 5, with LU and iterative solves; the no-slip standard route converges, but the boundary conditions differ. | H7 | H7 to compare like for like on a box |
 
 Underworld development team with AI support from Claude Code
