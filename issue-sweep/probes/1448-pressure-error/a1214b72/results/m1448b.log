@@ -1,0 +1,25 @@
+a1214b72
+=== baseline
+28 passed in 91.90s (0:01:31)
+=== mutant no_tangent
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[ti_power_law_plane]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[ti_yield_plane]
+2 failed, 26 passed in 67.28s (0:01:07)
+=== mutant missing_tangent_estimates
+28 passed in 68.92s (0:01:08)
+=== mutant reuse_always
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_the_residual_of_the_solve_is_reused_only_when_current[newtonls]
+1 failed, 27 passed in 66.52s (0:01:06)
+=== mutant reuse_any_type
+FFFF....F..........FFFF...FFatal Python error: Segmentation fault
+  File "$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/pressure_error.py", line 284 in estimate_pressure_error
+  File "$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/pressure_error.py", line 414 in report_pressure_error
+  File "$HYPERION_WORK/wt-h7-b90/tests/test_1448_stokes_pressure_error_estimate.py", line 65 in _solve
+  File "$HYPERION_WORK/wt-h7-b90/tests/test_1448_stokes_pressure_error_estimate.py", line 553 in test_the_rotated_route_estimates_too
+Extension modules: gmpy2.gmpy2, mpi4py.MPI, petsc4py.PETSc, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, 
+=== mutant mass_never_rebuilt
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_deform_between_solves_is_followed
+1 failed, 27 passed in 65.84s (0:01:05)
+=== mutant mass_key_topology_only
+28 passed in 64.94s (0:01:04)
+done

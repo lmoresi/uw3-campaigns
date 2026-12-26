@@ -1,0 +1,21 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+ROW {"label": "linear viscous", "skipped": null, "estimate": 0.00029758667578215356, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. This mesh was refined and carries its coarse levels: register them with custom_mg.set_custom_fmg(solver, mesh.multigrid_levels[:-1], field_id=0).
+ROW {"label": "linear viscous, rotated walls", "skipped": null, "estimate": 0.0002778345478008117, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "linear viscous, penalty 10", "skipped": null, "estimate": 0.0011724585514805066, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "linear transversely isotropic", "skipped": null, "estimate": 4.3750965096198595e-05, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "linear viscoelastic order 1", "skipped": null, "estimate": 4.158891649314978e-06, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "linear viscoelastic order 2", "skipped": null, "estimate": 4.158891649314978e-06, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "linear viscoelastic order 2, second step", "skipped": null, "estimate": 4.156788691913285e-06, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "viscosity of a temperature field", "skipped": null, "estimate": 1.4682431327987786e-05, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "viscosity of the velocity (not its gradient)", "skipped": null, "estimate": 4.158899160600077e-06, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "picard 2 then newton, linear", "skipped": null, "estimate": 0.00029758667578215356, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "power law (should skip)", "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "estimate": null, "G3_present": true, "G3_gradient": true, "K_gradient": true}
+ROW {"label": "same solver, back to linear (should estimate)", "skipped": null, "estimate": 0.00029758667578215356, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "adjoint case, forward", "skipped": null, "estimate": 0.00029758667578215356, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "adjoint case 2, forward", "skipped": null, "estimate": 0.00029758667578215356, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+gradient done; G3 holds a gradient: False
+ROW {"label": "after gradient(), solve again", "skipped": null, "estimate": 0.00029758667578215356}
+ROW {"label": "tangent present, linear", "skipped": null, "estimate": 0.00029758667578215356, "G3_present": true, "G3_gradient": false, "K_gradient": false}
+ROW {"label": "tangent set to None by hand", "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead"}
