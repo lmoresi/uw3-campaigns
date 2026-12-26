@@ -1,0 +1,39 @@
+# Raw output of bench.py at a1214b72, one process per case (-uw_case NAME).
+# BENCH: medians of 3 (s); est = the estimate timed directly; its = (off, on) as SNES/KSP or nonlinear its on the rotated route.
+# BENCHE: estimate against the true error, per solve or per step.
+
+BENCH box cold pnodes=790 off=0.7123 on=0.7086 est=0.0017 est_pct=0.2 its=[('1/1', '1/1')]
+BENCH box warm pnodes=790 off=0.0785 on=0.0804 est=0.0016 est_pct=2.0 its=[('0/0', '0/0')]
+BENCHE box 0 est=4.831e-01 true=4.934e-01 ratio=0.98 rel=dynamic pressure warn=True
+BENCH annulus cold pnodes=1797 off=1.1389 on=1.1505 est=0.0040 est_pct=0.4 its=[('1/1', '1/1')]
+BENCH annulus warm pnodes=1797 off=0.1850 on=0.1915 est=0.0040 est_pct=2.2 its=[('0/0', '0/0')]
+BENCHE annulus 0 est=1.688e-02 true=1.225e-02 ratio=1.38 rel=dynamic pressure warn=True
+BENCH penalty cold pnodes=790 off=0.7338 on=0.7464 est=0.0019 est_pct=0.3 its=[('1/1', '1/1')]
+BENCH penalty warm pnodes=790 off=0.0790 on=0.0797 est=0.0016 est_pct=2.0 its=[('0/0', '0/0')]
+BENCHE penalty 0 est=8.708e-01 true=2.697e-01 ratio=3.23 rel=dynamic pressure warn=True
+BENCH rotated cold pnodes=1797 off=3.5249 on=3.5727 est=0.0562 est_pct=1.6 its=[('1nl', '1nl')]
+BENCH rotated warm pnodes=1797 off=0.1216 on=0.1761 est=0.0566 est_pct=46.5 its=[('0nl', '0nl')]
+BENCHE rotated 0 est=2.597e-03 true=1.687e-03 ratio=1.54 rel=dynamic pressure warn=False
+BENCH viscoelastic step pnodes=790 off=1.2647 on=1.2801 est=0.0045 est_pct=0.4 its=[('1/1', '1/1')]
+BENCHE viscoelastic 0 est=2.079e-04 true=3.969e-04 ratio=0.52 rel=dynamic pressure warn=False
+BENCHE viscoelastic 1 est=7.042e-06 true=2.683e-04 ratio=0.03 rel=dynamic pressure warn=False
+BENCHE viscoelastic 2 est=3.676e-06 true=2.312e-04 ratio=0.02 rel=dynamic pressure warn=False
+BENCHE viscoelastic 3 est=3.033e-06 true=2.130e-04 ratio=0.01 rel=dynamic pressure warn=False
+BENCHE viscoelastic 4 est=2.361e-06 true=2.017e-04 ratio=0.01 rel=dynamic pressure warn=False
+BENCH free_surface step pnodes=790 off=0.8157 on=0.8183 est=0.0073 est_pct=0.9 its=[("{'1/1'}", "{'1/1'}")]
+BENCHE free_surface 0 est=5.882e-02 true=4.905e-02 ratio=1.20 rel=dynamic pressure warn=True
+BENCHE free_surface 1 est=1.116e-04 true=1.173e-04 ratio=0.95 rel=dynamic pressure warn=False
+BENCHE free_surface 2 est=4.915e-06 true=4.262e-06 ratio=1.15 rel=dynamic pressure warn=False
+BENCHE free_surface 3 est=4.180e-06 true=3.065e-06 ratio=1.36 rel=dynamic pressure warn=False
+BENCHE free_surface 4 est=6.317e-06 true=4.480e-06 ratio=1.41 rel=dynamic pressure warn=False
+BENCH box3d cold pnodes=884 off=8.7322 on=8.6914 est=0.0022 est_pct=0.0 its=[('1/1', '1/1')]
+BENCH box3d warm pnodes=884 off=0.9612 on=0.9538 est=0.0021 est_pct=0.2 its=[('0/0', '0/0')]
+BENCHE box3d 0 est=2.087e-02 true=1.855e-02 ratio=1.12 rel=dynamic pressure warn=True
+
+# viscoelastic with step 1 solved at 1e-10 in every run (-uw_first_tight 1): later steps then compare matched histories
+BENCH viscoelastic step pnodes=790 off=1.3186 on=1.3281 est=0.0040 est_pct=0.3 its=[('1/1', '1/1')]
+BENCHE viscoelastic 0 est=3.531e-11 true=0.000e+00 ratio=nan rel=dynamic pressure warn=False
+BENCHE viscoelastic 1 est=1.341e-06 true=6.366e-06 ratio=0.21 rel=dynamic pressure warn=False
+BENCHE viscoelastic 2 est=2.029e-06 true=2.181e-06 ratio=0.93 rel=dynamic pressure warn=False
+BENCHE viscoelastic 3 est=1.597e-06 true=3.357e-06 ratio=0.48 rel=dynamic pressure warn=False
+BENCHE viscoelastic 4 est=1.204e-06 true=4.110e-06 ratio=0.29 rel=dynamic pressure warn=False
