@@ -1,0 +1,49 @@
+## p1448b_key_on.txt
+RESULT {"key": [["deform", 0.07346563297382767, 0.06017654051610681, true], ["new variable", 0.07346563297382767, 0.06017654051610681, true], ["same-coords deform", 0.07346563297382767, 0.06017654051610681, null], ["two solvers", 0.07346563297382767, 0.06017654051610681, null], ["adapt child", 0.17416357935503973, 0.17416357935503973, null], ["adapt parent again", 0.037661717526451824, 0.037661717526451824, null], ["remesh", "unavailable: Mesh.remesh() missing 1 required positional argument: 'metric_field'", null, null]]}
+## p1448b_numbering_off.txt
+RESULT {"user_names": ["Solver_7_", "Solver_18_", "Solver_29_", "Solver_40_", "Solver_171_", 180, 181], "counter": 182, "n_private": 0, "private_unique_numbers": true, "private_unique_prefixes": true, "private_min": null, "private_next": 1099511627776, "all_prefixes_unique": true, "register_has_private": null}
+## p1448b_numbering_on.txt
+RESULT {"user_names": ["Solver_7_", "Solver_18_", "Solver_29_", "Solver_40_", "Solver_171_", 180, 181], "counter": 182, "n_private": 10, "private_unique_numbers": true, "private_unique_prefixes": true, "private_min": 1099511627776, "private_next": 1099511627816, "all_prefixes_unique": true, "register_has_private": false}
+## p1448b_pstate_on.txt
+RESULT {"changed_first": {}, "changed_after_rebuild": {}, "resolve": "cfc5587893344e21"}
+## p1448b_raise_on.txt
+RESULT {"solve_raised": "h7 injected failure", "counter_restored": 3, "u_after_failed": "3a00fa7a984a5806", "mass_after": "None", "next_solve": ["ok", 0.05283098949826166], "late_name": "Solver_18_"}
+{"model": "transverse-isotropic", "solve": "ok", "est": 0.00021882502621378198, "conv": true}
+{"model": "viscoplastic", "solve": "ok", "est": 1.0187673041522394e-08, "conv": true}
+{"model": "multimaterial", "solve": "ok", "est": 0.054347813352037075, "conv": true}
+=== base
+11 passed in 62.57s (0:01:02)
+=== E2_no_demean
+11 passed in 58.95s
+=== E5_no_refresh
+11 passed in 58.77s
+RESTORED
+=== N1_numbered_inside
+test_1448_stokes_pressure_error_estimate.py:308: AssertionError: ('load', 'off', 'BEFORE 0.05304984624216721
+1 failed, 10 passed in 34.06s
+=== N2_left_in_register
+11 passed in 57.76s
+=== N3_no_move_key
+11 passed in 57.13s
+RESTORED
+== linear: DIFFERS  options on/off 72/46  warnings on 3
+    transcript on={"n": 4, "kinds": [{"label": "cold", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "59cb7698fab68c45"}, {"label": "warm-same", "n_events": 2, "parts": [null, "SNES_Stokes#7
+== nonlinear: IDENTICAL  options on/off 72/46  warnings on 0
+== ve: IDENTICAL  options on/off 102/76  warnings on 0
+== rotated: IDENTICAL  options on/off 70/42  warnings on 0
+== adjoint: IDENTICAL  options on/off 72/46  warnings on 0
+== two: DIFFERS  options on/off 162/110  warnings on 3
+    transcript on={"n": 6, "kinds": [{"label": "poisson-before", "n_events": 1, "parts": ["SNES_Poisson#15"], "sha": "0e512029888dbd51"}, {"label": "stokes1", "n_events": 2, "parts": [null, "SNES_Stok
+== levels: DIFFERS  options on/off 87/61  warnings on 2
+    transcript on={"n": 3, "kinds": [{"label": "cold", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "77fb6b76fb92d4bc"}, {"label": "warm", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "
+== deform: DIFFERS  options on/off 72/46  warnings on 3
+    transcript on={"n": 3, "kinds": [{"label": "before", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "b8138e915f571bb7"}, {"label": "after-deform", "n_events": 2, "parts": [null, "SNES_Sto
+== adapt: DIFFERS  options on/off 138/84  warnings on 3
+    transcript on={"n": 3, "kinds": [{"label": "parent", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "a88b8af7be174a1e"}, {"label": "child", "n_events": 2, "parts": [null, "SNES_Stokes#28"
+== delete: DIFFERS  options on/off 72/46  warnings on 2
+    deleted.mass_alive: on=False off=None
+    transcript on={"n": 2, "kinds": [{"label": "first", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "7fbaa5d4edeb149c"}, {"label": "second", "n_events": 2, "parts": [null, "SNES_Stokes#19"
+== many: DIFFERS  options on/off 72/46  warnings on 1
+    growth.n_options: on=72 off=46
+    growth.rss_kb_added: on=2304 off=1536
+    transcript on={"n": 2, "kinds": [{"label": "first", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "14a23bd09468379e"}, {"label": "last", "n_events": 1, "parts": ["SNES_Stokes#7"], "sha":
