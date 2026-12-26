@@ -1,0 +1,6 @@
+=== mutant M1_no_rest_scale
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:3301: SyntaxWarning: invalid escape sequence '\p'
+  ``_pp_P_G0``: ``_pp_G0``, plus :math:`|\partial h_0/\partial p|` when the
+7 passed in 70.55s (0:01:10)
+RESTORED

@@ -1,0 +1,6 @@
+{"case": "datum", "phase": "cold", "scale": 1.0, "run": {"conv": true, "its": 1, "rnorm": 0.08841289577936706, "ref": 27450.773988067493, "floor": null, "S": null}, "err": 0.03544358796062369}
+{"case": "datum", "phase": "warm", "scale": 1.0, "run": {"conv": true, "its": 1, "rnorm": 0.007181688174158847, "ref": 2639.694753788883, "floor": null, "S": null}, "err": 0.036400021995227835}
+{"case": "datum", "phase": "cold", "scale": 1e-06, "run": {"conv": true, "its": 1, "rnorm": 8.841289577904255e-08, "ref": 0.02745077398806749, "floor": null, "S": null}, "err": 0.035443587961262166}
+{"case": "datum", "phase": "warm", "scale": 1e-06, "run": {"conv": true, "its": 1, "rnorm": 7.18168817418559e-09, "ref": 0.0026396947537888848, "floor": null, "S": null}, "err": 0.03640002199231452}
+{"case": "datum", "phase": "cold", "scale": 1e-12, "run": {"conv": true, "its": 1, "rnorm": 8.841289577939671e-14, "ref": 2.745077398806749e-08, "floor": null, "S": null}, "err": 0.03544358796116244}
+{"case": "datum", "phase": "warm", "scale": 1e-12, "run": {"conv": true, "its": 1, "rnorm": 3.020395980835059e-14, "ref": 2.6396947537888845e-09, "floor": null, "S": null}, "err": 0.03642299849600649}

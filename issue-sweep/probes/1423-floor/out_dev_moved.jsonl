@@ -1,0 +1,2 @@
+{"case": "moved", "load": 1.0, "run": {"conv": true, "its": 1, "rnorm": 7.970536485342598e-08, "ref": 0.05450974102286158, "floor": null, "S": null}, "err": 0.002178867534634599}
+{"case": "moved", "load": 1e-10, "run": {"conv": true, "its": 0, "rnorm": 5.450974102286159e-12, "ref": 5.450974102286159e-12, "floor": null, "S": null}, "err": 1.0}

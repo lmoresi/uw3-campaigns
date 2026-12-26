@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError: ('        s_rest = rest_scale()\n', 2)
+=== mutant M1_no_rest_scale
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:3301: SyntaxWarning: invalid escape sequence '\p'
+  ``_pp_P_G0``: ``_pp_G0``, plus :math:`|\partial h_0/\partial p|` when the
+7 passed in 74.37s (0:01:14)
+=== mutant M2_ignore_rtol
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:3301: SyntaxWarning: invalid escape sequence '\p'
+  ``_pp_P_G0``: ``_pp_G0``, plus :math:`|\partial h_0/\partial p|` when the
+$HYPERION_WORK/wt-h7-b90/tests/test_1423_rotated_load_scaled_floor.py:132: assert 7.729551136933116e-11 == 7.72955113693...e-12 ± 1.0e-12
+1 failed, 6 passed in 72.48s (0:01:12)
+=== mutant M3_ignore_user_atol
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:3301: SyntaxWarning: invalid escape sequence '\p'
+  ``_pp_P_G0``: ``_pp_G0``, plus :math:`|\partial h_0/\partial p|` when the
+$HYPERION_WORK/wt-h7-b90/tests/test_1423_rotated_load_scaled_floor.py:98: assert (True and 1 == 0)
+1 failed, 6 passed in 73.13s (0:01:13)
+=== mutant M4_no_datum_in_S
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:3299: SyntaxWarning: invalid escape sequence '\p'
+  ``_pp_P_G0``: ``_pp_G0``, plus :math:`|\partial h_0/\partial p|` when the
+7 passed in 73.49s (0:01:13)
+=== mutant M5_floor_c_1e7
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:3301: SyntaxWarning: invalid escape sequence '\p'
+  ``_pp_P_G0``: ``_pp_G0``, plus :math:`|\partial h_0/\partial p|` when the
+7 passed in 73.27s (0:01:13)
+RESTORED
