@@ -277,5 +277,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 271 | Rotated solve with a wall datum: the reference includes the lifted datum, so the default tolerance is looser (3.5% velocity error at contrast 1e4, 0.34% without a datum). | H7, #1423 review | a different question (H7): the lifted datum's boundary layer sets the reference; a design of its own, later |
 | 272 | solve_with_fault ignores the user's snes_rtol, snes_atol and snes_stol. | H7, #1423 review | FILED as #1451 |
 | 273 | Viscoplastic convection in an annulus (Ra 1e6, yield 1e4) with rotated free-slip stops converging from step 5, with LU and iterative solves; the no-slip standard route converges, but the boundary conditions differ. | H7 | CLOSED: component and rotated free-slip both fail from step 2 on the same box; it is the yield problem |
+| 274 | The wall rotation of the coarse multigrid levels (f42ca30e) shows no measured benefit: with it removed, velocity iterations are within 2% on annulus and shell. Its comment says it avoids a zero pivot on a Cartesian coarse level, which no case hit. | W1, auto-FMG review | left in place; not filed |
 
 Underworld development team with AI support from Claude Code
