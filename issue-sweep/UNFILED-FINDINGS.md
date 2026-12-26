@@ -269,5 +269,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 263 | A named temperature plus a bare quantity (T + q) is folded when built, so a later reassignment of T is silently ignored (298.15 K where 318.15 is right). | H1, #1401 review | on development; H3 asked to fix it with #1401 if the change is the same, else file |
 | 264 | Offset-temperature arithmetic is inconsistent between named and bare forms: named delta less named point gives -288.15 K where the bare form refuses; named point less a kelvin temperature is accepted where bare-first refuses; 0.5*(T1+T2) refused but 0.3*T1+0.7*T2 accepted. | H1, #1401 review | on development; H3 to propose one rule, not blocking |
 | 265 | Box meshes put particles that leave through an open boundary back on the wall (return_coords_to_bounds), silently, so a swarm model with outflow keeps material that should have gone: 391 of 391 in a one-cell check, a 2% mass error in the thin sheet that does not fall with h. With a bounds function that lets them leave: -3.9e-3 and -2.6e-3. | H4, thin sheet | minimal script requested, then file; related: #1176, #783 |
+| 266 | solver.snes.getSolution() segfaults after a rotated free-slip solve. | H6, #1423 measurements | short script requested, then file |
 
 Underworld development team with AI support from Claude Code
