@@ -1,0 +1,34 @@
+=== warning count over 6 solves, default filters
+6
+=== base
+11 passed in 43.02s
+=== E1_no_viscosity_weight
+test_1448_stokes_pressure_error_estimate.py:90: AssertionError: []
+test_1448_stokes_pressure_error_estimate.py:134: AssertionError: (5.875555531738163e-05, 0.3552615826189059)
+test_1448_stokes_pressure_error_estimate.py:153: AssertionError: (5.694410742758078e-05, 0.03381359837967997)
+test_1448_stokes_pressure_error_estimate.py:174: assert 0 == 1
+test_1448_stokes_pressure_error_estimate.py:187: AssertionError: []
+5 failed, 6 passed in 30.04s
+=== E2_no_demean
+11 passed in 34.44s
+=== E3_estimate_writes_pressure
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+test_1448_stokes_pressure_error_estimate.py:280: AssertionError: ('save', '', 'Traceback (most recent call last):
+site-packages/underworld3/utilities/pressure_error.py:257: TypeError: unsupported operand type(s) for *: 'SimpleMeshArrayView' and 'float'
+11 failed in 18.42s
+=== E4_total_reference_only
+test_1448_stokes_pressure_error_estimate.py:95: AssertionError: assert 'dynamic pressure' in 'SNES_Stokes: the solve converged, but the estimate of its pressure error is 9.4e-02 of the total pressure, above 0.01... The v
+test_1448_stokes_pressure_error_estimate.py:130: AssertionError: assert 'total pressure' == 'dynamic pressure'
+test_1448_stokes_pressure_error_estimate.py:153: AssertionError: (0.06425350442621992, 0.03381359837967997)
+3 failed, 8 passed in 34.92s
+=== E5_no_refresh
+11 passed in 36.64s
+RESTORED

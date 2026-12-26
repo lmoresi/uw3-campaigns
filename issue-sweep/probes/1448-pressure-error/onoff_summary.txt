@@ -1,0 +1,42 @@
+== linear: DIFFERS  options on/off 72/46  warnings on 3
+   est: [('cold', 0.05283098949826166), ('warm-same', 0.05283098949826166), ('warm-halved', 0.053895821795635394), ('warm-tight', 3.4360159989120825e-10)]
+    transcript on={"n": 4, "kinds": [{"label": "cold", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "59cb7698fab68c45"}, {"label": "warm-same", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "77e3c8b913661f1f"}, {"label": "warm-halved", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "4fd3 off={"n": 4, "kinds": [{"label": "cold", "n_events": 1, "parts": ["SNES_Stokes#7"], "
+== nonlinear: IDENTICAL  options on/off 72/46  warnings on 0
+   est: [('cold', 9.810834246167074e-09), ('warm-drop', 1.4428221195574258e-07), ('warm-again', 1.4428221195574258e-07)]
+== ve: IDENTICAL  options on/off 102/76  warnings on 0
+   est: [('step0', 5.550220852473433e-05), ('step1', 2.9112008730700516e-07), ('step2', 9.64252378538616e-08), ('step3', 3.697237575505429e-09), ('step4', 3.162452899453106e-09)]
+== rotated: IDENTICAL  options on/off 70/42  warnings on 0
+   est: [('cold', 9.923439828400465e-05), ('warm', 9.923439828400646e-05), ('warm-drop', 0.009635594410250236)]
+== adjoint: IDENTICAL  options on/off 72/46  warnings on 0
+   est: [('solve', 4.3507471636993534e-07), ('after-adjoint', 4.3507471636993534e-07)]
+== two: DIFFERS  options on/off 162/110  warnings on 3
+   est: [('stokes1', 0.05283098949826166), ('stokes2-made-after', 0.05283098949826166), ('stokes1-again', 0.05283098949826166)]
+    stokes2-made-after.name: on=Solver_37_ off=Solver_27_
+    poisson2-made-after.name: on=Solver_58_ off=Solver_38_
+    names.counter: on=64 off=44
+    names.n_vars: on=11 off=7
+    names.vars: on=['Pt1', 'Pt2', 'Tt1', 'Tt2', 'Vt1', 'Vt2', '_pressure_error_eta_37', '_pressure_error_eta_7', '_pressure_error_mass_37', '_pressure_error_mass_7', 'extra'] off=['Pt1', 'Pt2', 'Tt1', 'Tt2', 'Vt1', 'Vt2', 'extra']
+    transcript on={"n": 6, "kinds": [{"label": "poisson-before", "n_events": 1, "parts": ["SNES_Poisson#15"], "sha": "0e512029888dbd51"}, {"label": "stokes1", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "b8dbf89ae841d282"}, {"label": "poisson-after", "n_events": 1, "parts": ["SNES_Poisson#15"], "sha": "c7 off={"n": 6, "kinds": [{"label": "poisson-before", "n_events": 1, "parts": ["SNES_Poi
+== levels: DIFFERS  options on/off 87/61  warnings on 2
+   est: [('cold', 0.06278840766754447), ('warm', 0.06278840766754447)]
+    poisson-mg.name: on=Solver_28_ off=Solver_18_
+    transcript on={"n": 3, "kinds": [{"label": "cold", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "77fb6b76fb92d4bc"}, {"label": "warm", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "16339bc52e12a89a"}, {"label": "poisson-mg", "n_events": 2, "parts": [null, "SNES_Poisson#28"], "sha": "09e14a2c off={"n": 3, "kinds": [{"label": "cold", "n_events": 1, "parts": ["SNES_Stokes#7"], "
+== deform: DIFFERS  options on/off 72/46  warnings on 3
+   est: [('before', 0.05283098949826166), ('after-deform', 0.05042938272565427), ('after-deform-cold', 0.05042938272565427)]
+    transcript on={"n": 3, "kinds": [{"label": "before", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "b8138e915f571bb7"}, {"label": "after-deform", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "aecebc80b3594658"}, {"label": "after-deform-cold", "n_events": 2, "parts": [null, "SNES_Stokes#7"], " off={"n": 3, "kinds": [{"label": "before", "n_events": 1, "parts": ["SNES_Stokes#7"],
+== adapt: DIFFERS  options on/off 138/84  warnings on 3
+   est: [('parent', 0.037661717526451824), ('child', 0.17416357935503973), ('parent-again', 0.037661717526451824)]
+    child.name: on=Solver_38_ off=Solver_28_
+    transcript on={"n": 3, "kinds": [{"label": "parent", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "a88b8af7be174a1e"}, {"label": "child", "n_events": 2, "parts": [null, "SNES_Stokes#38"], "sha": "ab918840dc2694e1"}, {"label": "parent-again", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "a8d3 off={"n": 3, "kinds": [{"label": "parent", "n_events": 1, "parts": ["SNES_Stokes#7"],
+== delete: DIFFERS  options on/off 72/46  warnings on 2
+   est: [('first', 0.05283098949826166), ('second', 0.05283098949826166)]
+    deleted.mass_alive: on=False off=None
+    deleted.n_vars: on=4 off=2
+    second.name: on=Solver_29_ off=Solver_19_
+    transcript on={"n": 2, "kinds": [{"label": "first", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "7fbaa5d4edeb149c"}, {"label": "second", "n_events": 2, "parts": [null, "SNES_Stokes#29"], "sha": "b91624669fbee089"}], "file_lines": 5} off={"n": 2, "kinds": [{"label": "first", "n_events": 1, "parts": ["SNES_Stokes#7"], "sha": "c7a03b72cebe0839"}, {"label": "second", "n_events": 1, "parts"
+== many: DIFFERS  options on/off 72/46  warnings on 1
+   est: [('first', 0.05283098949826166), ('last', 0.0003293998623538775)]
+    growth.n_options: on=72 off=46
+    growth.n_vars: on=4 off=2
+    growth.rss_kb_added: on=2304 off=1536
+    transcript on={"n": 2, "kinds": [{"label": "first", "n_events": 2, "parts": [null, "SNES_Stokes#7"], "sha": "14a23bd09468379e"}, {"label": "last", "n_events": 1, "parts": ["SNES_Stokes#7"], "sha": "e9a6b3403a16bc96"}], "file_lines": 5} off={"n": 2, "kinds": [{"label": "first", "n_events": 1, "parts": ["SNES_Stokes#7"], "sha": "72619013f4bfe71c"}, {"label": "last", "n_events": 1, "parts": ["SNES_St
