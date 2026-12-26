@@ -1,0 +1,12 @@
+rotated  drop    0.909: today err 2.7e-06 ksp   1  0.19s   proposal err 2.7e-06 ksp   1  0.12s
+rotated  drop       10: today err 2.7e-04 ksp   1  0.18s   proposal err 1.6e-05 ksp   1  0.15s
+rotated  drop      100: today err 2.9e-03 ksp   1  0.19s   proposal err 4.9e-06 ksp   1  0.20s
+rotated  drop    1e+03: today err 3.0e-02 ksp   1  0.19s   proposal err 8.2e-06 ksp   1  0.23s
+rotated  drop    1e+04: today err 3.0e-01 ksp   1  0.19s   proposal err 9.3e-06 ksp   1  0.28s
+rotated  drop      inf: today err 3.0e-05 ksp   1  0.19s   proposal err 2.1e-10 ksp   1  0.30s
+standard drop    0.909: today err 6.1e-06 ksp   1  0.16s   proposal err 6.1e-06 ksp   1  0.17s
+standard drop       10: today err 6.1e-04 ksp   1  0.17s   proposal err 3.9e-05 ksp   1  0.20s
+standard drop      100: today err 6.7e-03 ksp   1  0.16s   proposal err 1.2e-05 ksp   1  0.22s
+standard drop    1e+03: today err 6.7e-02 ksp   1  0.17s   proposal err 1.5e-05 ksp   1  0.24s
+standard drop    1e+04: today err 6.8e-01 ksp   1  0.18s   proposal err 2.4e-05 ksp   1  0.27s
+standard drop      inf: today err 6.8e-05 ksp   1  0.17s   proposal err 1.2e-10 ksp   1  0.30s
