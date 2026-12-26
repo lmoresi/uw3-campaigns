@@ -1,0 +1,423 @@
+# #1448 at 3ce31e32: raw results (serial, own build; installed pressure_error.py matched the head)
+
+## Hidden-gradient attack (p1448c.py; corrected variants in p1448c2)
+ROW {"variant": "powerlaw", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "piecewise", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "piecewise-condition-only", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "min", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "user-expression", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "nested-expression", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "expression-changed-after-first-solve", "expect": "skip on 2nd", "solve1": {"escaped": null, "skipped": null, "est": 0.0002816275630250711, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": "RuntimeError: constants[] slot 0 ('\\\\eta') no longer reduces to a number, so the compiled kernel \u2014 which treats it as a scalar constant \u2014 is out of date.\n  current content: (({V7}_{ 0,1}(N.x, N.y)/2 +", "skipped": null, "est": 0.0002816275630250711, "inside_delta": null, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "UWDerivativeExpression", "expect": "skip", "setup": "failed TypeError: name should be a string, not {V8}_{ 0 }"}
+ROW {"variant": "sympy-Derivative-unevaluated", "expect": "skip", "solve1": {"escaped": "PrintMethodNotImplementedError: Unsupported by <class 'sympy.printing.c.C99CodePrinter'>: <class 'sympy.core.function.Derivative'>\nPrinter has no method: _print_Derivative__CName\nSet the printer optio", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}, "solve2": {"escaped": "PrintMethodNotImplementedError: Unsupported by <class 'sympy.printing.c.C99CodePrinter'>: <class 'sympy.core.function.Derivative'>\nPrinter has no method: _print_Derivative__CName\nSet the printer optio", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}}
+ROW {"variant": "jacobian-explicit", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "temperature-gradient", "expect": "skip (conservative)", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "projected-strainrate-field", "expect": "estimate", "solve1": {"escaped": null, "skipped": null, "est": 0.0002816275630251766, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": null, "est": 2.0092210210412083e-08, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "velocity-magnitude", "expect": "estimate", "solve1": {"escaped": null, "skipped": null, "est": 0.0002816343418236772, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": null, "est": 0.0002816343418236772, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "pressure-dependent", "expect": "estimate", "solve1": {"escaped": null, "skipped": null, "est": 5.913105018937475e-05, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": null, "est": 5.913105018937475e-05, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "TI-eta0-powerlaw", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "TI-eta1-powerlaw", "expect": "skip?", "solve1": {"escaped": null, "skipped": null, "est": 5.692408011186377e-07, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": null, "est": 5.692408011186377e-07, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "TI-VEP-fault-yield", "expect": "skip?", "solve1": {"escaped": null, "skipped": null, "est": 6.07943526545313e-09, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": null, "est": 8.517603964988036e-13, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "viscoplastic-p-and-edot", "expect": "skip", "solve1": {"escaped": "ValueError: ViscoPlasticFlowModel: the yield stress reads P18, so the yield stress can fall to the floor yield_stress_min = 0, where the plastic viscosity is zero or negative and the operator singular", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}, "solve2": {"escaped": "ValueError: ViscoPlasticFlowModel: the yield stress reads P18, so the yield stress can fall to the floor yield_stress_min = 0, where the plastic viscosity is zero or negative and the operator singular", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}}
+ROW {"variant": "VEP-yield", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "VEP-no-yield", "expect": "estimate", "solve1": {"escaped": null, "skipped": null, "est": 6.265377212571904e-09, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": null, "est": 5.643667768465551e-07, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "multimaterial-one-powerlaw", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "swarm-variable-viscosity", "expect": "estimate", "solve1": {"escaped": "RuntimeError: reading the proxy proxy_eta22 of a swarm variable that, or whose swarm, has been garbage collected while the proxy was not up to date: it can never be refreshed, and its values do not ma", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}, "solve2": {"escaped": "RuntimeError: reading the proxy proxy_eta22 of a swarm variable that, or whose swarm, has been garbage collected while the proxy was not up to date: it can never be refreshed, and its values do not ma", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}}
+ROW {"variant": "undefined-function", "expect": "estimate fails, said once", "solve1": {"escaped": "RuntimeError: \n======================================================================\nJIT COMPILATION ERROR: Expression contains unconvertible symbols\n=================================================", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}, "solve2": {"escaped": "RuntimeError: \n======================================================================\nJIT COMPILATION ERROR: Expression contains unconvertible symbols\n=================================================", "skipped": null, "est": null, "inside_delta": null, "inside_raised": null, "report": false, "pe_warn": []}}
+ROW {"variant": "matrix-1x1", "expect": "?", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "expression-changed-after-first-solve", "expect": "skip on 2nd", "solve1": {"escaped": null, "skipped": null, "est": 0.0002816275630250711, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "viscoplastic-p-and-edot", "expect": "skip", "solve1": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": "the viscosity depends on the velocity gradient; set the tolerance from the viscosity ratio instead", "est": null, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+ROW {"variant": "swarm-variable-viscosity", "expect": "estimate", "solve1": {"escaped": null, "skipped": null, "est": 0.009271795706564483, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}, "solve2": {"escaped": null, "skipped": null, "est": 0.009271795706564483, "inside_delta": {}, "inside_raised": null, "report": true, "pe_warn": []}}
+
+## On/off (p1448.py, cmp1448.py prefix l1448)
+== nonlinear: IDENTICAL  options on/off 46/46  warnings on 0
+   est: [('cold', None), ('warm-drop', None), ('warm-again', None)]
+== ve: IDENTICAL  options on/off 76/76  warnings on 0
+   est: [('step0', 4.250065493973511e-05), ('step1', 2.2207362801031033e-07), ('step2', 7.363623232511959e-08), ('step3', 2.8243562780194243e-09), ('step4', 2.3530043052463076e-09)]
+== adjoint: IDENTICAL  options on/off 46/46  warnings on 0
+   est: [('solve', 4.885192174028813e-07), ('after-adjoint', 4.885192174028813e-07)]
+== snap: IDENTICAL  options on/off 76/76  warnings on 0
+   est: [('step0', 4.250065493973511e-05), ('step1', 2.2207362801031033e-07), ('step2', 7.363623232511959e-08), ('step2-again', 7.363623232511959e-08)]
+   transcript identical once warning events are removed
+== linear: IDENTICAL  options on/off 46/46  warnings on 1
+   est: [('cold', 0.049797928558497344), ('warm-same', 0.049797928558497344), ('warm-halved', 0.051103692624430284), ('warm-tight', 3.5151368049031277e-10)]
+   transcript identical once warning events are removed
+== rotated: IDENTICAL  options on/off 42/42  warnings on 1
+   est: [('cold', 0.00014076596550167478), ('warm', 0.00014076596550167766), ('warm-drop', 0.013441418660608809)]
+   transcript identical once warning events are removed
+== two: IDENTICAL  options on/off 110/110  warnings on 2
+   est: [('stokes1', 0.049797928558497344), ('stokes2-made-after', 0.049797928558497344), ('stokes1-again', 0.049797928558497344)]
+   transcript identical once warning events are removed
+== levels: IDENTICAL  options on/off 61/61  warnings on 1
+   est: [('cold', 0.06584422550958946), ('warm', 0.06584422550958946)]
+   transcript identical once warning events are removed
+== deform: IDENTICAL  options on/off 46/46  warnings on 1
+   est: [('before', 0.049797928558497344), ('after-deform', 0.06443127493874869), ('after-deform-cold', 0.06443127493874869)]
+   transcript identical once warning events are removed
+== deform2: DIFFERS  options on/off 84/84  warnings on 2
+   est: [('before', 0.049797928558497344), ('old-solver-cold-after', 0.03280413364263164), ('new-solver-cold-after', 0.03280413364263164)]
+    compare.est_new: on=0.03280413364263164 off=None
+    compare.est_old: on=0.03280413364263164 off=None
+   transcript identical once warning events are removed
+== adapt: IDENTICAL  options on/off 84/84  warnings on 2
+   est: [('parent', 0.04652797506631995), ('child', 0.1510757011594515), ('parent-again', 0.04652797506631995)]
+   transcript identical once warning events are removed
+== delete: IDENTICAL  options on/off 46/46  warnings on 2
+   est: [('first', 0.049797928558497344), ('second', 0.049797928558497344)]
+   transcript identical once warning events are removed
+== many: IDENTICAL  options on/off 46/46  warnings on 1
+   est: [('first', 0.049797928558497344), ('last', 0.000309664951338536)]
+   transcript identical once warning events are removed
+== difficulty: DIFFERS  options on/off 46/46  warnings on 1
+   est: [('cold', 0.049797928558497344), ('after-probe', 0.049797928558497344)]
+    probe.current_pe: on={'estimate': 0.049797928558497344, 'relative_to': 'dynamic pressure', 'skipped': None} off={'estimate': None, 'relative_to': None, 'skipped': 'switched off (check_pressure_error = False)'}
+    probe.returned_pe: on={'estimate': 0.049797928558497344, 'relative_to': 'dynamic pressure', 'skipped': None} off={'estimate': None, 'relative_to': None, 'skipped': 'switched off (check_pressure_error = False)'}
+   transcript identical once warning events are removed
+== snapw: IDENTICAL  options on/off 76/76  warnings on 0
+   est: [('step0', 4.250065493973511e-05), ('step1', 2.2207362801031033e-07), ('step2', 7.363623232511959e-08), ('step2-again', 7.363623232511959e-08)]
+   transcript identical once warning events are removed
+== snapr: IDENTICAL  options on/off 76/76  warnings on 0
+   est: [('pre0', 4.250065493973511e-05), ('pre1', 2.2207362801031033e-07), ('pre-other', 2.8334751157018263e-05), ('after-read0', 7.363623232511959e-08), ('after-read1', 2.8243548311406393e-09)]
+ROW {"tag": "probe", "returned_is_current": true, "returned_pe": "{'estimate': 0.049797928558497344, 'relative_to': 'dynamic pressure', 'skipped': None}", "current_pe": "{'estimate': 0.049797928558497344, 'relative_to': 'dynamic pressure', 'skipped': None}", "hist_last_is_current": true}
+
+## Numbering inside the estimate (nm1448.sh)
+rc=0 ve
+== ve: DIFFERS  options on/off 76/76  warnings on 0
+   est: [('step0', 4.250065493973511e-05), ('step1', 2.2207362801031033e-07), ('step2', 7.363623232511959e-08), ('step3', 2.8243562780194243e-09), ('step4', 2.3530043052463076e-09)]
+    transcript on={"n": 5, "kinds": [{"label": "step0", "n_events": 4, "parts": ["SNES_MultiComponent_Projection#37", "SNES_MultiComponent_Projection#52", "SNES_Stokes#7", "SemiLagrangian#29"], "sha": "de73289488224b16", "sha_without_warnings": "de73289488224b16"}, {"label": "step1", "n_events": 3, "parts": ["SNES_Mu off={"n": 5, "kinds": [{"label": "step0", "n_events": 4, "parts": ["SNES_MultiCompone
+rc=0 snap
+== snap: DIFFERS  options on/off 76/76  warnings on 0
+   est: [('step0', 4.250065493973511e-05), ('step1', 2.2207362801031033e-07), ('step2', 7.363623232511959e-08), ('step2-again', 7.363623232511959e-08)]
+    transcript on={"n": 4, "kinds": [{"label": "step0", "n_events": 4, "parts": ["SNES_MultiComponent_Projection#37", "SNES_MultiComponent_Projection#52", "SNES_Stokes#7", "SemiLagrangian#29"], "sha": "7576624fcee62195", "sha_without_warnings": "7576624fcee62195"}, {"label": "step1", "n_events": 3, "parts": ["SNES_Mu off={"n": 4, "kinds": [{"label": "step0", "n_events": 4, "parts": ["SNES_MultiCompone
+RESTORED
+
+## Tests and mutants (t1448d.sh)
+installed copy matches head
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== BASE
+18 passed in 60.01s (0:01:00)
+=== M_demean
+test_1448_stokes_pressure_error_estimate.py:364: assert 243057.12869074818 == 242479.452485 ± 0.00242479
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_the_estimate_of_fixed_fields_and_its_null_space
+1 failed, 17 passed in 48.64s
+=== M_refresh
+test_1448_stokes_pressure_error_estimate.py:314: assert 0.6065256699657916 == 0.6056683635199652 ± 6.1e-11
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_deform_between_solves_is_followed
+1 failed, 17 passed in 48.34s
+=== M_key_no_coords
+18 passed in 48.90s
+=== M_grad_skip_off
+test_1448_stokes_pressure_error_estimate.py:230: assert 3.9037069064834906e-08 is None
+test_1448_stokes_pressure_error_estimate.py:230: assert 1.6921931988232594e-08 is None
+test_1448_stokes_pressure_error_estimate.py:230: assert 1.6564418055788352e-08 is None
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[power_law]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[yield]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[viscoelastic_plastic]
+3 failed, 15 passed in 52.21s
+=== M_no_deriv_check
+test_1448_stokes_pressure_error_estimate.py:230: assert 3.9037069064834906e-08 is None
+test_1448_stokes_pressure_error_estimate.py:230: assert 1.6921931988232594e-08 is None
+test_1448_stokes_pressure_error_estimate.py:230: assert 1.6564418055788352e-08 is None
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[power_law]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[yield]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[viscoelastic_plastic]
+3 failed, 15 passed in 48.71s
+=== M_expr_not_followed
+test_1448_stokes_pressure_error_estimate.py:230: assert 3.9037069064834906e-08 is None
+test_1448_stokes_pressure_error_estimate.py:230: assert 1.6921931988232594e-08 is None
+test_1448_stokes_pressure_error_estimate.py:230: assert 1.6564418055788352e-08 is None
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[power_law]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[yield]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_viscosity_with_a_velocity_gradient_is_skipped_and_nothing_is_built[viscoelastic_plastic]
+3 failed, 15 passed in 50.10s
+=== M_doubt_reads_clean
+18 passed in 49.71s
+=== M_scale_1
+test_1448_stokes_pressure_error_estimate.py:364: assert 121239.72624259711 == 242479.452485 ± 0.00242479
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_the_estimate_of_fixed_fields_and_its_null_space
+1 failed, 17 passed in 49.91s
+=== M_scale_4
+test_1448_stokes_pressure_error_estimate.py:142: AssertionError: (0.713935311430271, 0.3552615826189059)
+test_1448_stokes_pressure_error_estimate.py:281: AssertionError: (1.4326533889404496, 0.1832378097342684)
+test_1448_stokes_pressure_error_estimate.py:364: assert 484958.90497038845 == 242479.452485 ± 0.00242479
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_the_estimate_tracks_the_true_pressure_error
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_with_a_penalty_the_estimate_reads_high_within_its_bound
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_the_estimate_of_fixed_fields_and_its_null_space
+3 failed, 15 passed in 50.11s
+=== M_no_penalty
+test_1448_stokes_pressure_error_estimate.py:281: AssertionError: (0.06512060858820225, 0.1832378097342684)
+test_1448_stokes_pressure_error_estimate.py:293: AssertionError: assert 0.0001238166796369652 > (2.0 * 0.0001238166796369652)
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_with_a_penalty_the_estimate_reads_high_within_its_bound
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_penalty_changed_between_solves_is_followed
+2 failed, 16 passed in 48.95s
+=== M_no_constraint
+18 passed in 49.41s
+=== M_history_stale
+test_1448_stokes_pressure_error_estimate.py:110: AssertionError: assert SolveReport(reason=5, reason_str='CONVERGED_ITS', converged=True, nl_its=1, ksp_its=1, fnorm=0.0, fnorm0=None, reducti...attached': True, 'pressure_
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_converged_solve_with_a_wrong_pressure_warns_once
+1 failed, 17 passed in 47.95s
+=== M_report_not_attached
+test_1448_stokes_pressure_error_estimate.py:108: AssertionError: assert None == {'estimate': 0.3569676557151355, 'relative_to': 'dynamic pressure', 'skipped': None}
+test_1448_stokes_pressure_error_estimate.py:159: TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_converged_solve_with_a_wrong_pressure_warns_once
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_switched_off_there_is_no_estimate_and_no_warning
+2 failed, 16 passed in 48.57s
+=== M_rewarn_every
+test_1448_stokes_pressure_error_estimate.py:111: AssertionError: assert ['SNES_Stokes...or_estimate.'] == []
+test_1448_stokes_pressure_error_estimate.py:125: AssertionError: [0, 1, 1, 1, 1]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_converged_solve_with_a_wrong_pressure_warns_once
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_it_warns_again_only_when_three_times_worse
+2 failed, 16 passed in 49.41s
+=== M_warn_unconverged
+18 passed in 47.74s
+=== M_dgp_not_skipped
+test_1448_stokes_pressure_error_estimate.py:170: AssertionError: assert ['SNES_Stokes...or_estimate.'] == []
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_discontinuous_linear_pressure_on_simplices_is_skipped_and_p0_is_not
+1 failed, 17 passed in 49.07s
+=== M_inertia_not_skipped
+18 passed in 48.88s
+=== M_dynamic_always
+18 passed in 49.01s
+=== M_total_always
+test_1448_stokes_pressure_error_estimate.py:105: AssertionError: assert 'total pressure' == 'dynamic pressure'
+test_1448_stokes_pressure_error_estimate.py:142: AssertionError: (0.10969666174856826, 0.3552615826189059)
+test_1448_stokes_pressure_error_estimate.py:281: AssertionError: (0.21665774028622173, 0.1832378097342684)
+test_1448_stokes_pressure_error_estimate.py:363: AssertionError: assert 'total pressure' == 'dynamic pressure'
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_a_converged_solve_with_a_wrong_pressure_warns_once
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_the_estimate_tracks_the_true_pressure_error
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_with_a_penalty_the_estimate_reads_high_within_its_bound
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_the_estimate_of_fixed_fields_and_its_null_space
+4 failed, 14 passed in 48.23s
+=== M_numbered_inside
+18 passed in 49.16s
+=== M_failure_escapes
+test_1448_stokes_pressure_error_estimate.py:374: RuntimeError: broken on purpose
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_an_error_inside_the_estimate_never_escapes_a_converged_solve
+1 failed, 17 passed in 46.93s
+=== M_failure_said_every
+test_1448_stokes_pressure_error_estimate.py:382: AssertionError: assert ['SNES_Stokes... to skip it.'] == []
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_an_error_inside_the_estimate_never_escapes_a_converged_solve
+1 failed, 17 passed in 48.44s
+=== M_off_switch_ignored
+test_1448_stokes_pressure_error_estimate.py:156: AssertionError: assert ['SNES_Stokes...or_estimate.'] == []
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_switched_off_there_is_no_estimate_and_no_warning
+1 failed, 17 passed in 49.56s
+=== M_threshold_10x
+test_1448_stokes_pressure_error_estimate.py:125: AssertionError: [0, 0, 0, 1, 0]
+FAILED tests/test_1448_stokes_pressure_error_estimate.py::test_it_warns_again_only_when_three_times_worse
+1 failed, 17 passed in 48.93s
+RESTORED
+
+## Accuracy (acc1448l.py)
+{"cfg": "cut", "contrast": 100.0, "ref_check_1e11_vs_1e12": 8.139022640388677e-11, "ref_converged": true}
+{"cfg": "cut", "contrast": 100.0, "tol": 0.001, "true": 0.003182124662826501, "est": 0.004781764638984782, "skipped": null, "ratio": 1.5026955715611128, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 100.0, "tol": 0.0001, "true": 0.00031365443194308516, "est": 0.00029758667578215356, "skipped": null, "ratio": 0.9487724242842925, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 100.0, "tol": 1e-05, "true": 5.495615892454286e-05, "est": 7.021726504434244e-05, "skipped": null, "ratio": 1.2776960111195859, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 100.0, "tol": 1e-06, "true": 6.578034522663715e-06, "est": 5.447224220673154e-06, "skipped": null, "ratio": 0.8280929815593839, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 100.0, "tol": 1e-07, "true": 4.3713328831567977e-07, "est": 4.4175258173393593e-07, "skipped": null, "ratio": 1.0105672423988912, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 3.4950098627913777e-09, "ref_converged": true}
+{"cfg": "cut", "contrast": 10000.0, "tol": 0.001, "true": 0.3552759688821339, "est": 0.3571324878047911, "skipped": null, "ratio": 1.005225568530567, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 10000.0, "tol": 0.0001, "true": 0.05192627372383695, "est": 0.048364388029532274, "skipped": null, "ratio": 0.9314049432229993, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 10000.0, "tol": 1e-05, "true": 0.0054873582411420155, "est": 0.004469983055369984, "skipped": null, "ratio": 0.8145965433522894, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 10000.0, "tol": 1e-06, "true": 0.0005589925711103735, "est": 0.0006837538775339273, "skipped": null, "ratio": 1.2231895607766843, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 10000.0, "tol": 1e-07, "true": 6.026643827362894e-05, "est": 6.967347963341176e-05, "skipped": null, "ratio": 1.1560908795882683, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 1000000.0, "ref_check_1e11_vs_1e12": 5.424071393914094e-07, "ref_converged": true}
+{"cfg": "cut", "contrast": 1000000.0, "tol": 0.001, "true": 22.249015828901445, "est": 2.0003039673881684, "skipped": null, "ratio": 0.08990527863213509, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 1000000.0, "tol": 0.0001, "true": 2.659286075980117, "est": 1.7862509071225388, "skipped": null, "ratio": 0.6717031775019507, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 1000000.0, "tol": 1e-05, "true": 0.3991276176642351, "est": 0.5155331322372155, "skipped": null, "ratio": 1.2916498619018297, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 1000000.0, "tol": 1e-06, "true": 0.05036911663794944, "est": 0.04808609176951275, "skipped": null, "ratio": 0.9546741134086795, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "cut", "contrast": 1000000.0, "tol": 1e-07, "true": 0.00832164165117894, "est": 0.006646189433895218, "skipped": null, "ratio": 0.7986632581028819, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 100.0, "ref_check_1e11_vs_1e12": 3.703637976427999e-11, "ref_converged": true}
+{"cfg": "edge", "contrast": 100.0, "tol": 0.001, "true": 0.0033816695936952834, "est": 0.007764167850948572, "skipped": null, "ratio": 2.295956963218385, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 100.0, "tol": 0.0001, "true": 0.0003273925922796219, "est": 0.0009108600683708691, "skipped": null, "ratio": 2.7821645628222242, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 100.0, "tol": 1e-05, "true": 1.940529775381198e-05, "est": 6.138838544615376e-05, "skipped": null, "ratio": 3.163485880246007, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 100.0, "tol": 1e-06, "true": 3.6794077064143495e-06, "est": 5.5765151456021855e-06, "skipped": null, "ratio": 1.515601311559083, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 100.0, "tol": 1e-07, "true": 2.439106266542424e-07, "est": 3.807818646458797e-07, "skipped": null, "ratio": 1.561153238254192, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 7.81737995030335e-09, "ref_converged": true}
+{"cfg": "edge", "contrast": 10000.0, "tol": 0.001, "true": 0.0338136014884463, "est": 0.2909653418184774, "skipped": null, "ratio": 8.604979328152806, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 10000.0, "tol": 0.0001, "true": 0.04118773381460479, "est": 0.07467559517533913, "skipped": null, "ratio": 1.8130542338520177, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 10000.0, "tol": 1e-05, "true": 0.0020463389234576254, "est": 0.00740753048434903, "skipped": null, "ratio": 3.619894241093158, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 10000.0, "tol": 1e-06, "true": 0.00016715524843612104, "est": 0.0007737005718182567, "skipped": null, "ratio": 4.628634631917819, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 10000.0, "tol": 1e-07, "true": 2.8211934950691087e-05, "est": 7.939091777951284e-05, "skipped": null, "ratio": 2.8140897786086825, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 1000000.0, "ref_check_1e11_vs_1e12": 1.7798306995357564e-07, "ref_converged": true}
+{"cfg": "edge", "contrast": 1000000.0, "tol": 0.001, "true": 4.57604177616899, "est": 10.328380907172722, "skipped": null, "ratio": 2.257055641616, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 1000000.0, "tol": 0.0001, "true": 2.4192871075106557, "est": 1.6280286392013057, "skipped": null, "ratio": 0.6729373434625039, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 1000000.0, "tol": 1e-05, "true": 0.07904069328474765, "est": 0.9737051468998857, "skipped": null, "ratio": 12.319036010882005, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 1000000.0, "tol": 1e-06, "true": 0.044190527365609654, "est": 0.10181765186794417, "skipped": null, "ratio": 2.304060574465595, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "edge", "contrast": 1000000.0, "tol": 1e-07, "true": 0.0028406801490020272, "est": 0.008304478804766861, "skipped": null, "ratio": 2.9234121299028852, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 100.0, "ref_check_1e11_vs_1e12": 8.780393190230343e-12, "ref_converged": true}
+{"cfg": "smooth", "contrast": 100.0, "tol": 0.001, "true": 0.0011283285773143548, "est": 0.0013802187952837448, "skipped": null, "ratio": 1.2232419022559355, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 100.0, "tol": 0.0001, "true": 0.0001302424860506935, "est": 0.0001735922994249289, "skipped": null, "ratio": 1.332839265348195, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 100.0, "tol": 1e-05, "true": 1.7905206291909702e-06, "est": 1.2606445729242662e-06, "skipped": null, "ratio": 0.7040659305298685, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 100.0, "tol": 1e-06, "true": 2.4169376225030197e-07, "est": 1.8610697331563925e-07, "skipped": null, "ratio": 0.7700114871930532, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 100.0, "tol": 1e-07, "true": 3.884785587804822e-08, "est": 3.1023552185297586e-08, "skipped": null, "ratio": 0.7985911058434523, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 5.735860323641268e-10, "ref_converged": true}
+{"cfg": "smooth", "contrast": 10000.0, "tol": 0.001, "true": 0.013128054103398292, "est": 0.02015835312059765, "skipped": null, "ratio": 1.535517218456581, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 10000.0, "tol": 0.0001, "true": 0.0004515272184352719, "est": 0.0007063406925083573, "skipped": null, "ratio": 1.5643369074318911, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 10000.0, "tol": 1e-05, "true": 0.00019504419053944177, "est": 0.00029121438863022027, "skipped": null, "ratio": 1.4930687646978698, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 10000.0, "tol": 1e-06, "true": 8.70555277841669e-06, "est": 1.2735784024381525e-05, "skipped": null, "ratio": 1.4629494931047706, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "smooth", "contrast": 10000.0, "tol": 1e-07, "true": 1.5729010147590572e-06, "est": 2.1363039216922465e-06, "skipped": null, "ratio": 1.3581934919277125, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "incl", "contrast": 1000.0, "ref_check_1e11_vs_1e12": 3.330901442955671e-10, "ref_converged": true}
+{"cfg": "incl", "contrast": 1000.0, "tol": 0.001, "true": 0.07933151790370202, "est": 0.07961269158811267, "skipped": null, "ratio": 1.0035442872119498, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "incl", "contrast": 1000.0, "tol": 0.0001, "true": 0.007329145542260247, "est": 0.010168542529820718, "skipped": null, "ratio": 1.3874117345860244, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "incl", "contrast": 1000.0, "tol": 1e-05, "true": 0.0003320483949985822, "est": 0.0004322801519644374, "skipped": null, "ratio": 1.301858881041371, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "incl", "contrast": 1000.0, "tol": 1e-06, "true": 4.988365601244994e-05, "est": 8.656707469556011e-05, "skipped": null, "ratio": 1.7353795133611445, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "incl", "contrast": 1000.0, "tol": 1e-07, "true": 6.606009213306188e-06, "est": 7.254597866330314e-06, "skipped": null, "ratio": 1.0981816149631918, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 100.0, "ref_check_1e11_vs_1e12": 2.545176897094e-11, "ref_converged": true}
+{"cfg": "free", "contrast": 100.0, "tol": 0.001, "true": 0.002335239698489813, "est": 0.0030529317164348395, "skipped": null, "ratio": 1.3073311996233852, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 100.0, "tol": 0.0001, "true": 0.00040721562592314057, "est": 0.0004221758760538099, "skipped": null, "ratio": 1.0367379078264864, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 100.0, "tol": 1e-05, "true": 5.003118610630734e-05, "est": 5.068587467505099e-05, "skipped": null, "ratio": 1.013085609590637, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 100.0, "tol": 1e-06, "true": 5.081293012592165e-06, "est": 6.808364931833237e-06, "skipped": null, "ratio": 1.339888275476565, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 100.0, "tol": 1e-07, "true": 4.31337019583655e-07, "est": 4.965376017598148e-07, "skipped": null, "ratio": 1.1511592541699625, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 3.629588261791892e-09, "ref_converged": true}
+{"cfg": "free", "contrast": 10000.0, "tol": 0.001, "true": 0.2719384422240904, "est": 0.5454847205075581, "skipped": null, "ratio": 2.0059125000725437, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 10000.0, "tol": 0.0001, "true": 0.04853048873911034, "est": 0.05249587975361439, "skipped": null, "ratio": 1.0817092742630545, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 10000.0, "tol": 1e-05, "true": 0.005374738319663758, "est": 0.006424895009420815, "skipped": null, "ratio": 1.1953875011765698, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 10000.0, "tol": 1e-06, "true": 0.0005008581727457515, "est": 0.0005454548704220336, "skipped": null, "ratio": 1.089040570970019, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "free", "contrast": 10000.0, "tol": 1e-07, "true": 3.635496816318745e-05, "est": 5.3786486077942365e-05, "skipped": null, "ratio": 1.479481039194138, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 100.0, "ref_check_1e11_vs_1e12": 2.9722585140867184e-13, "ref_converged": true}
+{"cfg": "dgp", "contrast": 100.0, "tol": 0.001, "true": 0.050560664282657125, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": true}
+{"cfg": "dgp", "contrast": 100.0, "tol": 0.0001, "true": 0.00878105012620568, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 100.0, "tol": 1e-05, "true": 4.005662083190774e-05, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 100.0, "tol": 1e-06, "true": 6.012070734565082e-08, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 100.0, "tol": 1e-07, "true": 5.26455505494571e-09, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 3.5176600826153356e-10, "ref_converged": true}
+{"cfg": "dgp", "contrast": 10000.0, "tol": 0.001, "true": 0.5430069890994269, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": true}
+{"cfg": "dgp", "contrast": 10000.0, "tol": 0.0001, "true": 0.001407139634906283, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 10000.0, "tol": 1e-05, "true": 7.672751717705514e-05, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 10000.0, "tol": 1e-06, "true": 4.659661795279663e-06, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "dgp", "contrast": 10000.0, "tol": 1e-07, "true": 1.6226776337572752e-06, "est": null, "skipped": "a discontinuous pressure of degree 1 or more on simplices is not inf-sup stable, and its error is in the slopes within each element", "ratio": null, "rel_to": null, "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 100.0, "ref_check_1e11_vs_1e12": 2.9093795475704484e-11, "ref_converged": true}
+{"cfg": "penalty", "contrast": 100.0, "tol": 0.001, "true": 0.008794235097489809, "est": 0.012938473763436016, "skipped": null, "ratio": 1.471244925795664, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 100.0, "tol": 0.0001, "true": 0.0004713799113084558, "est": 0.0011724585514805066, "skipped": null, "ratio": 2.4872900252070513, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 100.0, "tol": 1e-05, "true": 7.817527005734543e-05, "est": 0.00011507762730619014, "skipped": null, "ratio": 1.4720464313302022, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 100.0, "tol": 1e-06, "true": 6.0546388779430085e-06, "est": 8.98141231611963e-06, "skipped": null, "ratio": 1.4833935594142251, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 100.0, "tol": 1e-07, "true": 2.5150112921429575e-07, "est": 5.759227878510619e-07, "skipped": null, "ratio": 2.2899411611004625, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 1.2493911152896343e-08, "ref_converged": true}
+{"cfg": "penalty", "contrast": 10000.0, "tol": 0.001, "true": 0.18323457325266, "est": 0.7169494139505407, "skipped": null, "ratio": 3.9127409266915345, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 10000.0, "tol": 0.0001, "true": 0.05066572810365311, "est": 0.1085860832964441, "skipped": null, "ratio": 2.1431860818085195, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 10000.0, "tol": 1e-05, "true": 0.009375637107825172, "est": 0.013386864280689472, "skipped": null, "ratio": 1.4278351568787166, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 10000.0, "tol": 1e-06, "true": 0.0006012042582383173, "est": 0.0010506340716849923, "skipped": null, "ratio": 1.74754928510257, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty", "contrast": 10000.0, "tol": 1e-07, "true": 4.936409175027804e-05, "est": 6.149955764815977e-05, "skipped": null, "ratio": 1.2458358994888907, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 100.0, "ref_check_1e11_vs_1e12": 3.255331191082352e-11, "ref_converged": true}
+{"cfg": "penalty1", "contrast": 100.0, "tol": 0.001, "true": 0.0054619671300785745, "est": 0.008207374672291308, "skipped": null, "ratio": 1.5026408026320799, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 100.0, "tol": 0.0001, "true": 0.0009159224754345923, "est": 0.001337140523471099, "skipped": null, "ratio": 1.4598839523362988, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 100.0, "tol": 1e-05, "true": 4.2148431220933585e-05, "est": 5.404610754417798e-05, "skipped": null, "ratio": 1.282280407089867, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 100.0, "tol": 1e-06, "true": 4.960960181113695e-06, "est": 6.5151654873268e-06, "skipped": null, "ratio": 1.3132871963233939, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 100.0, "tol": 1e-07, "true": 3.305256030465454e-07, "est": 3.933706016966608e-07, "skipped": null, "ratio": 1.1901365524209193, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 2.9362697808176305e-09, "ref_converged": true}
+{"cfg": "penalty1", "contrast": 10000.0, "tol": 0.001, "true": 0.6394836193895015, "est": 0.6958844639217444, "skipped": null, "ratio": 1.0881974812522757, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 10000.0, "tol": 0.0001, "true": 0.03432546113577758, "est": 0.042200115413612585, "skipped": null, "ratio": 1.2294114635980002, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 10000.0, "tol": 1e-05, "true": 0.003945776558488366, "est": 0.005472349725905413, "skipped": null, "ratio": 1.3868878900740087, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 10000.0, "tol": 1e-06, "true": 0.00039748102086144743, "est": 0.0006361347409243342, "skipped": null, "ratio": 1.6004153847287108, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty1", "contrast": 10000.0, "tol": 1e-07, "true": 4.45169583758157e-05, "est": 6.266365282423202e-05, "skipped": null, "ratio": 1.4076355418360007, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 100.0, "ref_check_1e11_vs_1e12": 2.1963062333873422e-11, "ref_converged": true}
+{"cfg": "penalty100", "contrast": 100.0, "tol": 0.001, "true": 0.006251702854228755, "est": 0.012465224859812565, "skipped": null, "ratio": 1.993892728183791, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 100.0, "tol": 0.0001, "true": 0.00031787657594071117, "est": 0.0005090230480817252, "skipped": null, "ratio": 1.601322924079394, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 100.0, "tol": 1e-05, "true": 2.6486362345206144e-05, "est": 4.6298262375198624e-05, "skipped": null, "ratio": 1.7480038131237867, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 100.0, "tol": 1e-06, "true": 8.327611474253268e-06, "est": 1.5718157150791974e-05, "skipped": null, "ratio": 1.8874748419025411, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 100.0, "tol": 1e-07, "true": 2.1947928766930094e-07, "est": 6.591659449528532e-07, "skipped": null, "ratio": 3.003317315053653, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 3.394228037191109e-09, "ref_converged": true}
+{"cfg": "penalty100", "contrast": 10000.0, "tol": 0.001, "true": 0.16794903261495886, "est": 0.48907865631467257, "skipped": null, "ratio": 2.9120659327400698, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 10000.0, "tol": 0.0001, "true": 0.024693332178824575, "est": 0.06889065417146753, "skipped": null, "ratio": 2.7898484365161442, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 10000.0, "tol": 1e-05, "true": 0.005734138345468383, "est": 0.009451365990201174, "skipped": null, "ratio": 1.6482626369959263, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 10000.0, "tol": 1e-06, "true": 0.00040773450185920576, "est": 0.0006138906346467143, "skipped": null, "ratio": 1.5056136575331955, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "penalty100", "contrast": 10000.0, "tol": 1e-07, "true": 2.476442384455288e-05, "est": 6.682054038884725e-05, "skipped": null, "ratio": 2.6982473248027907, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 100.0, "ref_check_1e11_vs_1e12": 2.617410488485298e-11, "ref_converged": true}
+{"cfg": "compr", "contrast": 100.0, "tol": 0.001, "true": 0.0030774281876609177, "est": 0.0020500840055415214, "skipped": null, "ratio": 0.6661679430120977, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 100.0, "tol": 0.0001, "true": 0.0004231080792029774, "est": 0.0003022682742124962, "skipped": null, "ratio": 0.7143996748582274, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 100.0, "tol": 1e-05, "true": 5.475633520631617e-05, "est": 3.7808327577026195e-05, "skipped": null, "ratio": 0.6904831639036534, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 100.0, "tol": 1e-06, "true": 1.922657782315619e-06, "est": 1.7062811477727964e-06, "skipped": null, "ratio": 0.8874596215025734, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 100.0, "tol": 1e-07, "true": 2.746340098422395e-07, "est": 2.673564630862205e-07, "skipped": null, "ratio": 0.9735009267053287, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 2.022161503765554e-11, "ref_converged": true}
+{"cfg": "compr", "contrast": 10000.0, "tol": 0.001, "true": 0.004467270524977457, "est": 0.002262199604364975, "skipped": null, "ratio": 0.5063941374753415, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 10000.0, "tol": 0.0001, "true": 0.0003095213566113449, "est": 0.0003537402808702323, "skipped": null, "ratio": 1.1428622720674217, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 10000.0, "tol": 1e-05, "true": 4.650217331350705e-05, "est": 4.278922326117172e-05, "skipped": null, "ratio": 0.9201553435512904, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 10000.0, "tol": 1e-06, "true": 3.3482633558510868e-06, "est": 3.227188809268853e-06, "skipped": null, "ratio": 0.9638395987069965, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "compr", "contrast": 10000.0, "tol": 1e-07, "true": 3.875386987291044e-07, "est": 4.22685728655072e-07, "skipped": null, "ratio": 1.090692955416398, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 100.0, "ref_check_1e11_vs_1e12": 2.5682364990370993e-07, "ref_converged": true}
+{"cfg": "hydro", "contrast": 100.0, "tol": 0.001, "true": 0.0015304297995765244, "est": 1.1011444349965103, "skipped": null, "ratio": 719.5001268932433, "rel_to": "dynamic pressure", "ref_kind": "total", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "hydro", "contrast": 100.0, "tol": 0.0001, "true": 0.00011797890828855102, "est": 0.8690366357170707, "skipped": null, "ratio": 7366.03388117132, "rel_to": "dynamic pressure", "ref_kind": "total", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "hydro", "contrast": 100.0, "tol": 1e-05, "true": 0.24309028369998437, "est": 0.31826726810101286, "skipped": null, "ratio": 1.3092554060852961, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 100.0, "tol": 1e-06, "true": 0.023524987709799883, "est": 0.02666834687229092, "skipped": null, "ratio": 1.1336178875528848, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 100.0, "tol": 1e-07, "true": 0.0015623868147073563, "est": 0.0022939042558116534, "skipped": null, "ratio": 1.468205078421194, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 1.7635353327002584e-05, "ref_converged": true}
+{"cfg": "hydro", "contrast": 10000.0, "tol": 0.001, "true": 0.07052810889648939, "est": 1.189199877800927, "skipped": null, "ratio": 16.86136061788154, "rel_to": "dynamic pressure", "ref_kind": "total", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 10000.0, "tol": 0.0001, "true": 0.009773619124171153, "est": 1.2783071757198017, "skipped": null, "ratio": 130.7915890193038, "rel_to": "dynamic pressure", "ref_kind": "total", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 10000.0, "tol": 1e-05, "true": 15.181741069739104, "est": 1.1097840666463539, "skipped": null, "ratio": 0.07309992059200791, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 10000.0, "tol": 1e-06, "true": 1.8450967678531631, "est": 1.072918589439222, "skipped": null, "ratio": 0.5814971919806686, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "hydro", "contrast": 10000.0, "tol": 1e-07, "true": 0.30379531850005564, "est": 0.25594752771802165, "skipped": null, "ratio": 0.8424999074433557, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 100.0, "ref_check_1e11_vs_1e12": 1.1769174384718563e-10, "ref_converged": true}
+{"cfg": "quad", "contrast": 100.0, "tol": 0.001, "true": 0.002754496471755385, "est": 0.002979584558788355, "skipped": null, "ratio": 1.0817166002356597, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 100.0, "tol": 0.0001, "true": 0.00018470915793511642, "est": 0.00040936616073973726, "skipped": null, "ratio": 2.2162743055952703, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 100.0, "tol": 1e-05, "true": 5.07012776121398e-05, "est": 7.193140768045988e-05, "skipped": null, "ratio": 1.4187296862759289, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 100.0, "tol": 1e-06, "true": 5.337812106993304e-06, "est": 1.0984254541650712e-05, "skipped": null, "ratio": 2.0578196312417503, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 100.0, "tol": 1e-07, "true": 1.8040114880566509e-07, "est": 2.521735961198459e-07, "skipped": null, "ratio": 1.397849169971178, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 7.293095632316352e-09, "ref_converged": true}
+{"cfg": "quad", "contrast": 10000.0, "tol": 0.001, "true": 0.07225755223827225, "est": 0.16766022870315278, "skipped": null, "ratio": 2.3203142579516984, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 10000.0, "tol": 0.0001, "true": 0.033892923684155564, "est": 0.058474371228923586, "skipped": null, "ratio": 1.7252678397957, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 10000.0, "tol": 1e-05, "true": 0.001632110503777879, "est": 0.007019587343903997, "skipped": null, "ratio": 4.300926516712941, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 10000.0, "tol": 1e-06, "true": 8.691242030358925e-05, "est": 0.0001620879158605198, "skipped": null, "ratio": 1.864956876063731, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quad", "contrast": 10000.0, "tol": 1e-07, "true": 3.325038746748516e-05, "est": 3.4530997706688286e-05, "skipped": null, "ratio": 1.0385141448488504, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 100.0, "ref_check_1e11_vs_1e12": 1.3660076058170823e-09, "ref_converged": true}
+{"cfg": "quaddgp", "contrast": 100.0, "tol": 0.001, "true": 0.0046961866127265125, "est": 0.008708460041873497, "skipped": null, "ratio": 1.8543683971743914, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 100.0, "tol": 0.0001, "true": 0.0003139455662751537, "est": 0.00036396545508052107, "skipped": null, "ratio": 1.1593266291313955, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 100.0, "tol": 1e-05, "true": 7.493561699711846e-05, "est": 4.1293253401012114e-05, "skipped": null, "ratio": 0.5510497551865088, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 100.0, "tol": 1e-06, "true": 4.243751428603364e-06, "est": 4.8411985741038645e-06, "skipped": null, "ratio": 1.1407827851258299, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 100.0, "tol": 1e-07, "true": 1.0826336054148988e-06, "est": 5.432465311050245e-07, "skipped": null, "ratio": 0.5017824390337815, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 5.749269119679296e-09, "ref_converged": true}
+{"cfg": "quaddgp", "contrast": 10000.0, "tol": 0.001, "true": 0.019980877831014453, "est": 0.040291485497011156, "skipped": null, "ratio": 2.0165022697086132, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 10000.0, "tol": 0.0001, "true": 0.0396319922806316, "est": 0.07640407793283703, "skipped": null, "ratio": 1.9278384339556953, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 10000.0, "tol": 1e-05, "true": 0.0028601061638873658, "est": 0.004937183812753102, "skipped": null, "ratio": 1.7262239685685787, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 10000.0, "tol": 1e-06, "true": 0.00034476645866782967, "est": 0.0005522995446078294, "skipped": null, "ratio": 1.6019526572912668, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "quaddgp", "contrast": 10000.0, "tol": 1e-07, "true": 2.927607095887114e-05, "est": 4.4091037540319034e-05, "skipped": null, "ratio": 1.5060435398677947, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": false, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "p2", "contrast": 100.0, "ref_check_1e11_vs_1e12": 5.379223230968339e-11, "ref_converged": true}
+{"cfg": "p2", "contrast": 100.0, "tol": 0.001, "true": 0.007819269375529774, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "p2", "contrast": 100.0, "tol": 0.0001, "true": 0.0004494259533986201, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "p2", "contrast": 100.0, "tol": 1e-05, "true": 6.127345706520072e-05, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "p2", "contrast": 100.0, "tol": 1e-06, "true": 4.2141370513838455e-06, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "p2", "contrast": 100.0, "tol": 1e-07, "true": 3.8352329796610056e-07, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "p2", "contrast": 10000.0, "ref_check_1e11_vs_1e12": 2.490522814233047e-11, "ref_converged": true}
+{"cfg": "p2", "contrast": 10000.0, "tol": 0.001, "true": 0.12069066035735611, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "p2", "contrast": 10000.0, "tol": 0.0001, "true": 0.022172637765028962, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": false, "missed": false}
+{"cfg": "p2", "contrast": 10000.0, "tol": 1e-05, "true": 0.0015009812939128554, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "p2", "contrast": 10000.0, "tol": 1e-06, "true": 0.0001666393111246486, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "p2", "contrast": 10000.0, "tol": 1e-07, "true": 1.296796360485714e-05, "est": NaN, "skipped": null, "ratio": NaN, "rel_to": "dynamic pressure", "ref_kind": "dynamic", "warned": true, "converged": true, "its": 1, "false_alarm": true, "missed": false}
+{"cfg": "cost", "mesh": "2d cell .05 ref 1", "n_p": 1969, "solve_s": 3.79, "warm_solve_s": 0.287, "first_estimate_s": 0.12, "later_estimate_s": 0.089, "est": 0.10290682936195046}
+{"cfg": "cost", "mesh": "3d cell .15", "n_p": 464, "solve_s": 10.03, "warm_solve_s": 0.579, "first_estimate_s": 0.23, "later_estimate_s": 0.185, "est": 0.07515125988164656}
+
+## P3/P2 (p2nan.py)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+tri solve 0 est inf conv True warnings: ['SNES_Stokes: the solve converged, but the estimate of its pressure error is inf of the dynamic pressure (the linear solve only; an unfinished nonlinear iteration adds to it). It can read a few times high, most where a viscosity jump follows element edges or a ']
+tri solve 1 est inf conv True warnings: ['SNES_Stokes: the solve converged, but the estimate of its pressure error is inf of the dynamic pressure (the linear solve only; an unfinished nonlinear iteration adds to it). It can read a few times high, most where a viscosity jump follows element edges or a ']
+tri solve 2 est inf conv True warnings: ['SNES_Stokes: the solve converged, but the estimate of its pressure error is inf of the dynamic pressure (the linear solve only; an unfinished nonlinear iteration adds to it). It can read a few times high, most where a viscosity jump follows element edges or a ']
+  mass row sums: min -5.692061405548898e-19 max 0.006731994189777969 n<=1e-14*max 75 neg 29 of 269
+Structured box element resolution 8 8
+quad solve 0 est 7.608461666173726e-08 conv True warnings: []
+quad solve 1 est 7.608461666173726e-08 conv True warnings: []
+quad solve 2 est 7.608461666173726e-08 conv True warnings: []
+  mass row sums: min 0.000434027777778135 max 0.006944444444497879 n<=1e-14*max 0 neg 0 of 289
+
+## Kernels (k1448.py on both builds)
+### 3ce31e32
+ROW {"solver": "stokes", "penalty": 0.0, "modules": ["6d640074d6eb09ba"], "F0": "68193119cd59b7b3", "F1": "4b305825f963bfc9", "PF0": "85880f685c929c26", "stress": "4b305825f963bfc9", "u": "2e19a37a7f20f9ac"}
+ROW {"solver": "stokes", "penalty": 10.0, "modules": ["6d640074d6eb09ba"], "F0": "68193119cd59b7b3", "F1": "b47caa90ba2f82ee", "PF0": "9060b600f45bb4c2", "stress": "b47caa90ba2f82ee", "u": "eaa5d075db226946"}
+ROW {"solver": "ve_stokes", "penalty": 0.0, "modules": ["d1385c66aa30c906", "aa138b58351bcb8a", "438526a685e792a2"], "F0": "68193119cd59b7b3", "F1": "fd263162e467ccb1", "PF0": "6d831bfd6f708664", "stress": "fd263162e467ccb1", "u": "c79c0636f274cfb7"}
+ROW {"solver": "ve_stokes", "penalty": 10.0, "modules": ["5eb708f5b2626274", "4e0cb530881ad537", "62f7825f2235c98e"], "F0": "68193119cd59b7b3", "F1": "91734bf93599927b", "PF0": "b532e9e1b9835e0b", "stress": "91734bf93599927b", "u": "b5930662344fda49"}
+ROW {"solver": "navier_stokes", "penalty": 0.0, "modules": ["1222ec7aa51d7b07"], "F0": "4ef1958a73e68e51", "F1": "34de772b7931e163", "PF0": "dfddaedc992d951d", "_u_f1": "34de772b7931e163", "stress": "59bdc0a12347f943", "u": "01cb202a6ff447ae"}
+ROW {"solver": "navier_stokes", "penalty": 10.0, "modules": ["c165a3c69b979045"], "F0": "32d8f7189fd47726", "F1": "82f6a252ad12558b", "PF0": "859be8814c01b477", "_u_f1": "82f6a252ad12558b", "stress": "d94e9022c1643089", "u": "5df9072e9a44c210"}
+ROW {"solver": "navier_stokes_swarm", "penalty": 0.0, "modules": ["8cb75f32adc6631c", "2b5a92430196e8e5", "2b5a92430196e8e5"], "F0": "0dd2713a4980411f", "F1": "39644561320cd69b", "PF0": "6eae187032aded4e", "_u_f1": "39644561320cd69b", "u": "01cb202a6ff447ae"}
+ROW {"solver": "navier_stokes_swarm", "penalty": 10.0, "modules": ["95e5211d55dce865", "94f854c78598ac0e", "94f854c78598ac0e"], "F0": "91465213f69b2b71", "F1": "6e594ddcd1826fa4", "PF0": "efb6112336333311", "_u_f1": "6e594ddcd1826fa4", "u": "651d9c6b5eae91c2"}
+ROW {"solver": "stokes_constrained", "penalty": 0.0, "modules": ["695235f65f8726c2"], "F0": "68193119cd59b7b3", "F1": "821924852dc85f17", "PF0": "e20bf562c1ff4c69", "stress": "821924852dc85f17", "u": "ac1254df9dc034d1"}
+ROW {"solver": "stokes_constrained", "penalty": 10.0, "modules": ["695235f65f8726c2"], "F0": "68193119cd59b7b3", "F1": "c24cce72f02e1691", "PF0": "cca061585a9bbdff", "stress": "c24cce72f02e1691", "u": "251a8aa710734fa3"}
+### 59970343
+ROW {"solver": "stokes", "penalty": 0.0, "modules": ["6d640074d6eb09ba"], "F0": "68193119cd59b7b3", "F1": "4b305825f963bfc9", "PF0": "85880f685c929c26", "stress": "4b305825f963bfc9", "u": "2e19a37a7f20f9ac"}
+ROW {"solver": "stokes", "penalty": 10.0, "modules": ["6d640074d6eb09ba"], "F0": "68193119cd59b7b3", "F1": "b47caa90ba2f82ee", "PF0": "9060b600f45bb4c2", "stress": "b47caa90ba2f82ee", "u": "eaa5d075db226946"}
+ROW {"solver": "ve_stokes", "penalty": 0.0, "modules": ["d1385c66aa30c906", "aa138b58351bcb8a", "438526a685e792a2"], "F0": "68193119cd59b7b3", "F1": "fd263162e467ccb1", "PF0": "6d831bfd6f708664", "stress": "fd263162e467ccb1", "u": "c79c0636f274cfb7"}
+ROW {"solver": "ve_stokes", "penalty": 10.0, "modules": ["5eb708f5b2626274", "4e0cb530881ad537", "62f7825f2235c98e"], "F0": "68193119cd59b7b3", "F1": "91734bf93599927b", "PF0": "b532e9e1b9835e0b", "stress": "91734bf93599927b", "u": "b5930662344fda49"}
+ROW {"solver": "navier_stokes", "penalty": 0.0, "modules": ["1222ec7aa51d7b07"], "F0": "4ef1958a73e68e51", "F1": "34de772b7931e163", "PF0": "dfddaedc992d951d", "_u_f1": "34de772b7931e163", "stress": "59bdc0a12347f943", "u": "01cb202a6ff447ae"}
+ROW {"solver": "navier_stokes", "penalty": 10.0, "modules": ["c165a3c69b979045"], "F0": "32d8f7189fd47726", "F1": "82f6a252ad12558b", "PF0": "859be8814c01b477", "_u_f1": "82f6a252ad12558b", "stress": "d94e9022c1643089", "u": "5df9072e9a44c210"}
+ROW {"solver": "navier_stokes_swarm", "penalty": 0.0, "modules": ["8cb75f32adc6631c", "2b5a92430196e8e5", "2b5a92430196e8e5"], "F0": "0dd2713a4980411f", "F1": "39644561320cd69b", "PF0": "6eae187032aded4e", "_u_f1": "39644561320cd69b", "u": "01cb202a6ff447ae"}
+ROW {"solver": "navier_stokes_swarm", "penalty": 10.0, "modules": ["95e5211d55dce865", "94f854c78598ac0e", "94f854c78598ac0e"], "F0": "91465213f69b2b71", "F1": "6e594ddcd1826fa4", "PF0": "efb6112336333311", "_u_f1": "6e594ddcd1826fa4", "u": "651d9c6b5eae91c2"}
+ROW {"solver": "stokes_constrained", "penalty": 0.0, "modules": ["695235f65f8726c2"], "F0": "68193119cd59b7b3", "F1": "821924852dc85f17", "PF0": "e20bf562c1ff4c69", "stress": "821924852dc85f17", "u": "ac1254df9dc034d1"}
+ROW {"solver": "stokes_constrained", "penalty": 10.0, "modules": ["695235f65f8726c2"], "F0": "68193119cd59b7b3", "F1": "c24cce72f02e1691", "PF0": "cca061585a9bbdff", "stress": "c24cce72f02e1691", "u": "251a8aa710734fa3"}
