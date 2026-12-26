@@ -1,0 +1,26 @@
+8465312f55d98f0927cc6f7d9b3bdf33bc272800
+build rc=0
+installed utilities/rotated_bc.py matches head
+8 passed in 96.30s (0:01:36)
+=== mutant M1_no_rest_scale
+test_1423_rotated_load_scaled_floor.py:195: AssertionError: (0.2682133323877441, 2.259293074964814, 0.2682133323877441)
+test_1423_rotated_load_scaled_floor.py:269: AssertionError: (2, 0.001416281157250071, 0.017254142014793625, 0.001416281157250071)
+2 failed, 6 passed in 88.28s (0:01:28)
+=== mutant M4_no_datum_in_S
+test_1423_rotated_load_scaled_floor.py:195: AssertionError: (0.2682133323877441, 2.259293074964814, 0.2682133323877441)
+1 failed, 7 passed in 93.13s (0:01:33)
+=== mutant M5_floor_c_1e7
+test_1423_rotated_load_scaled_floor.py:266: AssertionError: (12, 0, 6.200733965846319e-07)
+2 failed, 6 passed in 91.14s (0:01:31)
+=== mutant M6_dev_fixed_floor
+test_1423_rotated_load_scaled_floor.py:97: AssertionError: 1e-10
+test_1423_rotated_load_scaled_floor.py:193: AssertionError: np.float64(0.00015674404361461087)
+test_1423_rotated_load_scaled_floor.py:251: AssertionError: (1, np.float64(0.0018950454788902059), np.float64(0.0018950453444688297))
+5 failed, 3 passed in 88.95s (0:01:28)
+=== mutant M7_rest_not_reread
+8 passed in 92.37s (0:01:32)
+=== mutant M8_scale_min
+test_1423_rotated_load_scaled_floor.py:195: AssertionError: (0.2682133323877441, 2.259293074964814, 0.2682133323877441)
+test_1423_rotated_load_scaled_floor.py:269: AssertionError: (2, 0.001416281157250071, 0.017254142014793625, 0.001416281157250071)
+2 failed, 6 passed in 93.43s (0:01:33)
+RESTORED
