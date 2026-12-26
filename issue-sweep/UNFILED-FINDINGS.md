@@ -278,5 +278,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 272 | solve_with_fault ignores the user's snes_rtol, snes_atol and snes_stol. | H7, #1423 review | FILED as #1451 |
 | 273 | Viscoplastic convection in an annulus (Ra 1e6, yield 1e4) with rotated free-slip stops converging from step 5, with LU and iterative solves; the no-slip standard route converges, but the boundary conditions differ. | H7 | CLOSED: component and rotated free-slip both fail from step 2 on the same box; it is the yield problem |
 | 274 | The wall rotation of the coarse multigrid levels (f42ca30e) shows no measured benefit: with it removed, velocity iterations are within 2% on annulus and shell. Its comment says it avoids a zero pivot on a Cartesian coarse level, which no case hit. | W1, auto-FMG review | left in place; not filed |
+| 275 | float() of a quantity with units drops them silently: math.exp(uw.quantity(2, "kg")) gives 7.389. pint refuses float() of a dimensional quantity. | C1, checking #1454 | H3 to say whether it is deliberate; decide with #1454 |
 
 Underworld development team with AI support from Claude Code
