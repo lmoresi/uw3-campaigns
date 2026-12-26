@@ -3586,3 +3586,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: #798 at 344bef2b: H1 parallel READY (values bitwise unchanged, warnings gone, a mutant caught). H4 serial to come. The kelvin branch also touches petsc_generic_snes_solvers.pyx: needs Louis.
 - 2026-12-27 C1: population control, fair test (H5): at equal particle counts the fit floor still costs about 10% rms (P1, 2-D), because the default keeps cells evenly filled; in 3-D the default grows 2.68x in 300 steps and the fit floor needs fill 3 (1.14x). FOR LOUIS: growth against a little accuracy.
 - 2026-12-27 C1: MERGED #1464 (#1462, boundary restore in model units) as 4abeafc5 on green CI, both reviews on record. #1465 updated with it, fresh CI. FOR LOUIS: a patch of #1464 to main.
+- 2026-12-27 C1: MERGED #1465 (#1447, named products follow a reassignment) as 0bdf2113 on green CI, both reviews on record. Development head is 0bdf2113.
