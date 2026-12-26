@@ -1,0 +1,50 @@
+a07f0e5fac79b44eb8fe8a178d96fa27e9facd26
+build rc=0
+installed swarm.py matches head
+installed adaptivity.py matches head
+installed utilities/rbf_stencil.py matches head
+site-packages/underworld3/__init__.py
+=== proxy/adaptivity regression set
+229 passed, 5 skipped in 342.50s (0:05:42)
+=== base
+33 passed in 12.67s
+=== M1
+[mut1443] mutant M1 active
+test_1443_proxy_amplification_gate.py:58: AssertionError: (np.float64(0.49999999999990685), np.float64(1339.9174659681316), np.float64(0.500000000000002), np.float64(1.4971264949347334))
+test_1443_proxy_amplification_gate.py:74: AssertionError: np.float64(98457.57389721347)
+test_1443_proxy_amplification_gate.py:105: assert False
+test_1443_proxy_amplification_gate.py:134: assert not True
+test_1443_proxy_amplification_gate.py:155: AssertionError: (0, np.float64(-2473.6136461247293), np.float64(1.4937115339224152))
+test_1443_proxy_amplification_gate.py:187: AssertionError: (np.float64(-999.4999999989117), np.float64(1000.5000000001063))
+6 failed, 27 passed in 12.51s
+=== M2
+[mut1443] mutant M2 active
+test_1443_proxy_amplification_gate.py:74: AssertionError: np.float64(22.199236992382573)
+test_1443_proxy_amplification_gate.py:134: assert not True
+test_1443_proxy_amplification_gate.py:155: AssertionError: (2, np.float64(-0.5263137856738639), np.float64(6.172838771073057))
+3 failed, 30 passed in 12.37s
+=== M3
+[mut1443] mutant M3 active
+test_1443_proxy_amplification_gate.py:73: AssertionError: np.int64(1)
+test_1443_proxy_amplification_gate.py:105: assert False
+2 failed, 31 passed in 13.25s
+=== M6
+[mut1443] mutant M6 active
+test_1443_proxy_amplification_gate.py:105: assert False
+test_1443_proxy_amplification_gate.py:155: AssertionError: (0, np.float64(-1.1130328564912095e-15), np.float64(1.4937115339224152))
+test_1403_swarm_proxy_empty.py:192: AssertionError: array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+3 failed, 30 passed in 12.39s
+=== D1_mesh2mesh_gated
+33 passed in 13.37s
+RESTORED adaptivity.py
+=== D2_operator_ignores_gated
+test_1443_proxy_amplification_gate.py:132: assert False
+1 failed, 32 passed in 12.28s
+RESTORED swarm.py
+=== D3_empty_path_ignores_gated
+33 passed in 13.04s
+RESTORED swarm.py
+=== D4_cache_key_drops_limit
+test_1443_proxy_amplification_gate.py:134: assert not True
+1 failed, 32 passed in 12.99s
+RESTORED swarm.py
