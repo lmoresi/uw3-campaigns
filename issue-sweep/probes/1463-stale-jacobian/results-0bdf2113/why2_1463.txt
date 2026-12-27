@@ -1,0 +1,7 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+alone: _NamedProduct 1e+21 1e-21
+alone after eta x2: 2e+21 5e-22 | a._sym 2e+21 [pascal * second] | recipe True
+Parameter object is the user's eta: False | type UWexpression | name \eta | _sym type UWexpression | held named quantity: False
+user eta held named quantity: True | eta._sym type UWQuantity
+K: UWexpression \eta | _sym: UWexpression | held: False
+1 * Parameter -> UWexpression

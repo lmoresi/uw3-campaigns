@@ -1,0 +1,11 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+alone: _NamedProduct 1e+21 1e-21
+alone after eta x2: 2e+21 5e-22 | a._sym 2e+21 [pascal * second] | recipe True
+before slot 0: (1*\eta)       type=UWexpression   packed=1
+before slot 1: (1*\eta)       type=UWexpression   packed=1
+before slot 2: (1/\eta)       type=UWexpression   packed=1
+before slot 4: \eta           type=UWexpression   packed=1
+after  slot 0: (1*\eta)       type=UWexpression   packed=1
+after  slot 1: (1*\eta)       type=UWexpression   packed=1
+after  slot 2: (1/\eta)       type=UWexpression   packed=1
+after  slot 4: \eta           type=UWexpression   packed=2

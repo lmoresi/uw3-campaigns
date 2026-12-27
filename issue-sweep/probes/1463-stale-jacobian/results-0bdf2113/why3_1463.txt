@@ -1,0 +1,18 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+alone: _NamedProduct 1e+21 1e-21
+alone after eta x2: 2e+21 5e-22 | a._sym 2e+21 [pascal * second] | recipe True
+with chain: 1 * Parameter -> _NamedProduct
+slot 0 (1*\eta) _NamedProduct recipe: ['UWexpression:\\eta', 'int:1']
+slot 1 (1*\eta) _NamedProduct recipe: ['UWexpression:\\eta', 'int:1']
+slot 2 (1/\eta) _NamedProduct recipe: ['UWexpression:\\eta', 'int:1']
+before slot 0: (1*\eta)       type=_NamedProduct  packed=1 recipe=set operands=UWexpression:\eta:not eta,int:1:not eta ._sym=1e+21 [pascal * second] .value=1e+21
+before slot 1: (1*\eta)       type=_NamedProduct  packed=1 recipe=set operands=UWexpression:\eta:not eta,int:1:not eta ._sym=1e+21 [pascal * second] .value=1e+21
+before slot 2: (1/\eta)       type=_NamedProduct  packed=1 recipe=set operands=UWexpression:\eta:not eta,int:1:not eta ._sym=1/\eta .value=1e-21
+before slot 4: \eta           type=UWexpression   packed=1
+slot 0 value 1e+21 | _sym 2e+21 [pascal * second]
+slot 1 value 1e+21 | _sym 2e+21 [pascal * second]
+slot 2 value 1e-21 | _sym 1/\eta
+after  slot 0: (1*\eta)       type=_NamedProduct  packed=1 recipe=set operands=UWexpression:\eta:not eta,int:1:not eta ._sym=2e+21 [pascal * second] .value=1e+21
+after  slot 1: (1*\eta)       type=_NamedProduct  packed=1 recipe=set operands=UWexpression:\eta:not eta,int:1:not eta ._sym=2e+21 [pascal * second] .value=1e+21
+after  slot 2: (1/\eta)       type=_NamedProduct  packed=1 recipe=set operands=UWexpression:\eta:not eta,int:1:not eta ._sym=1/\eta .value=1e-21
+after  slot 4: \eta           type=UWexpression   packed=2

@@ -9,7 +9,7 @@ import sys, json, warnings
 import numpy as np, sympy
 import underworld3 as uw
 if os.environ.get("H7_FIX") == "2":
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "plug")); __import__("h7lazy" + os.environ.get("H7_FORM", "2"))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "plug")); __import__(os.environ.get("H7_PLUG", "h7lazy" + os.environ.get("H7_FORM", "2")))
     print("H7: wider lazy fix emulated", flush=True)
 from underworld3.utilities.rotated_bc import _gather_fields_to_global
 from underworld3.utilities._jitextension import _pack_constants

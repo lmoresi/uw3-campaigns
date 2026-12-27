@@ -1,0 +1,106 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+alone: _NamedProduct 1e+21 1e-21
+alone after eta x2: 2e+21 5e-22 | a._sym 2e+21 [pascal * second] | recipe True
+=== UWexpression '(1*\\eta)' created; args[0] type=UWQuantity
+   underworld3/utilities/memprobe.py:269 wrapper: return func(*args, **kw)
+   underworld3/systems/solvers.py:2911 solve: super().solve(
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   sympy sympy/core/function.py:2511 diff
+   sympy sympy/tensor/array/ndim_array.py:325 diff
+   sympy sympy/tensor/array/array_derivatives.py:19 __new__
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/tensor/array/array_derivatives.py:110 _dispatch_eval_derivative_n_times
+   sympy sympy/tensor/array/array_derivatives.py:72 _call_derive_array_by_scalar
+   sympy sympy/tensor/array/ndim_array.py:353 applyfunc
+   sympy sympy/tensor/array/dense_ndim_array.py:134 __new__
+   sympy sympy/tensor/array/dense_ndim_array.py:141 _new
+   sympy sympy/utilities/iterables.py:112 flatten
+   sympy sympy/tensor/array/array_derivatives.py:72 <lambda>
+   sympy sympy/core/expr.py:3606 diff
+   sympy sympy/core/function.py:1938 _derivative_dispatch
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/core/function.py:1927 _dispatch_eval_derivative_n_times
+   sympy sympy/core/cache.py:72 wrapper
+   sympy sympy/core/mul.py:1006 _eval_derivative_n_times
+   underworld3/function/expressions.py:2172 operator: result = method(self, other)
+   underworld3/function/expressions.py:1581 __rmul__: return UWexpression(
+=== UWexpression '(1*\\eta)' created; args[0] type=UWQuantity
+   underworld3/utilities/memprobe.py:269 wrapper: return func(*args, **kw)
+   underworld3/systems/solvers.py:2911 solve: super().solve(
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   sympy sympy/core/function.py:2511 diff
+   sympy sympy/tensor/array/ndim_array.py:325 diff
+   sympy sympy/tensor/array/array_derivatives.py:19 __new__
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/tensor/array/array_derivatives.py:110 _dispatch_eval_derivative_n_times
+   sympy sympy/tensor/array/array_derivatives.py:72 _call_derive_array_by_scalar
+   sympy sympy/tensor/array/ndim_array.py:353 applyfunc
+   sympy sympy/tensor/array/dense_ndim_array.py:134 __new__
+   sympy sympy/tensor/array/dense_ndim_array.py:141 _new
+   sympy sympy/utilities/iterables.py:112 flatten
+   sympy sympy/tensor/array/array_derivatives.py:72 <lambda>
+   sympy sympy/core/expr.py:3606 diff
+   sympy sympy/core/function.py:1938 _derivative_dispatch
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/core/function.py:1927 _dispatch_eval_derivative_n_times
+   sympy sympy/core/cache.py:72 wrapper
+   sympy sympy/core/mul.py:1006 _eval_derivative_n_times
+   underworld3/function/expressions.py:2172 operator: result = method(self, other)
+   underworld3/function/expressions.py:1581 __rmul__: return UWexpression(
+=== UWexpression '(1*\\eta)' created; args[0] type=UWQuantity
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   sympy sympy/core/function.py:2511 diff
+   sympy sympy/tensor/array/ndim_array.py:325 diff
+   sympy sympy/tensor/array/array_derivatives.py:19 __new__
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/tensor/array/array_derivatives.py:110 _dispatch_eval_derivative_n_times
+   sympy sympy/tensor/array/array_derivatives.py:72 _call_derive_array_by_scalar
+   sympy sympy/tensor/array/ndim_array.py:353 applyfunc
+   sympy sympy/tensor/array/dense_ndim_array.py:134 __new__
+   sympy sympy/tensor/array/dense_ndim_array.py:141 _new
+   sympy sympy/utilities/iterables.py:112 flatten
+   sympy sympy/tensor/array/array_derivatives.py:72 <lambda>
+   sympy sympy/core/expr.py:3606 diff
+   sympy sympy/core/function.py:1938 _derivative_dispatch
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/core/function.py:1927 _dispatch_eval_derivative_n_times
+   sympy sympy/core/cache.py:72 wrapper
+   sympy sympy/core/mul.py:1006 _eval_derivative_n_times
+   underworld3/function/expressions.py:2172 operator: result = method(self, other)
+   underworld3/function/expressions.py:1581 __rmul__: return UWexpression(
+=== UWexpression '(1*\\eta)' created; args[0] type=UWQuantity
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   sympy sympy/core/function.py:2511 diff
+   sympy sympy/tensor/array/ndim_array.py:325 diff
+   sympy sympy/tensor/array/array_derivatives.py:19 __new__
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/tensor/array/array_derivatives.py:110 _dispatch_eval_derivative_n_times
+   sympy sympy/tensor/array/array_derivatives.py:72 _call_derive_array_by_scalar
+   sympy sympy/tensor/array/ndim_array.py:353 applyfunc
+   sympy sympy/tensor/array/dense_ndim_array.py:134 __new__
+   sympy sympy/tensor/array/dense_ndim_array.py:141 _new
+   sympy sympy/utilities/iterables.py:112 flatten
+   sympy sympy/tensor/array/array_derivatives.py:72 <lambda>
+   sympy sympy/core/expr.py:3606 diff
+   sympy sympy/core/function.py:1938 _derivative_dispatch
+   sympy sympy/core/function.py:1466 __new__
+   sympy sympy/core/function.py:1927 _dispatch_eval_derivative_n_times
+   sympy sympy/core/cache.py:72 wrapper
+   sympy sympy/core/mul.py:1006 _eval_derivative_n_times
+   underworld3/function/expressions.py:2172 operator: result = method(self, other)
+   underworld3/function/expressions.py:1581 __rmul__: return UWexpression(
+=== UWexpression '(1/\\eta)' created; args[0] type=UWQuantity
+   $HYPERION_WORK/h7-stress/r1423/tr1463.py:26 <module>: exec(_SB)
+   <string>:16 <module>: 
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/utilities/memprobe.py:269 wrapper: return func(*args, **kw)
+   underworld3/systems/solvers.py:2911 solve: super().solve(
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/timing.py:383 timed: result = routine(*args, **kwargs)
+   underworld3/function/expressions.py:2172 operator: result = method(self, other)
+   underworld3/function/expressions.py:1655 __rtruediv__: return UWexpression(

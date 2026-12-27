@@ -6,6 +6,9 @@ usage: j1463.py <route>   route = standard | lu | rotated | mg"""
 import sys, json, warnings
 import numpy as np, sympy
 import underworld3 as uw
+import os as _os, sys as _sys
+if _os.environ.get("H7_PLUG"):
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "plug")); __import__(_os.environ["H7_PLUG"]); print("H7 plugin", _os.environ["H7_PLUG"], flush=True)
 from underworld3.utilities import _jitextension as J
 from underworld3.utilities.rotated_bc import _gather_fields_to_global
 
