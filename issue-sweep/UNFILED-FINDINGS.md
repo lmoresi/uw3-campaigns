@@ -295,5 +295,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 289 | Tests not parallel-safe at np 4 on tiny meshes, where some ranks own no nodes: test_0744 (3 cases, IndexError) and test_0747 (ravel()[0], then a hang). On development too. | H1, kelvin review | not filed; tests only |
 | 290 | test_0798_si hangs at np 4. Test fault (H6): the 2x2 box leaves two ranks with no cells, evaluate gives NaN there as documented, the assertion fails on those ranks only and the others wait. Use global_evaluate or a bigger mesh; two bitwise checks also need a tolerance at np 4. Passes at np 2. | H1; cause H6 | tests only; fix with row 289 |
 | 291 | main (v3.2.0) only: the boundary restore uses each rank's own facets, so on deformed meshes in parallel particles move or are lost (shell: 30 of 13950 at np 2, 68 at np 4), and a collective call made only by ranks with outside points can hang any parallel advection or semi-Lagrangian step. Development fixed this (#1176). | H1, main patch review | for the release, not a separate port |
+| 292 | With GAMG, the first solve after a modulus change takes 2 Newton steps, not 1, because PETSc reuses the old interpolation by default. Answer right. | H7, #1463 | not filed; low |
 
 Underworld development team with AI support from Claude Code
