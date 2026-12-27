@@ -1,0 +1,3 @@
+underworld3/utilities/mathematical_mixin.py:789: AttributeError: '_NamedProduct' object has no attribute 'value'. Available attributes: ['adjoint', 'apart', 'args', 'args_cnc', 'as_base_exp', 'as_coef
+underworld3/utilities/mathematical_mixin.py:789: AttributeError: '_NamedProduct' object has no attribute 'units'. Available attributes: ['adjoint', 'apart', 'args', 'args_cnc', 'as_base_exp', 'as_coef
+2 failed, 52 deselected in 1.89s

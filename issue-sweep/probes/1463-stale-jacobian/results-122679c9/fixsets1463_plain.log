@@ -1,0 +1,16 @@
+fix/named-chain-follows-reassignment-1463
+473b253b
+ M CHANGES.md
+ M src/underworld3/function/expressions.py
+ M tests/test_1463_named_chain_follows_reassignment.py
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== new tests, branch
+54 passed in 185.38s (0:03:05)
+=== set 1, branch
+1893 passed, 5 skipped, 7 xfailed, 1 xpassed in 1779.61s (0:29:39)
+=== set 2, branch (33 files)
+493 passed, 4 skipped, 3 xfailed in 911.34s (0:15:11)
+=== elastic and solid-law files, branch
+271 passed in 1699.86s (0:28:19)
+done

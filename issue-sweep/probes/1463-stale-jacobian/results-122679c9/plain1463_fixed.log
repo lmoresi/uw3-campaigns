@@ -1,0 +1,9 @@
+fix/named-chain-follows-reassignment-1463
+473b253b
+ M src/underworld3/function/expressions.py
+ M tests/test_1463_named_chain_follows_reassignment.py
+build rc=0
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== plain-number tests, fixedplain
+28 passed, 26 deselected in 16.13s
+done
