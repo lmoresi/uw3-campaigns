@@ -293,6 +293,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 287 | float() of a scaled dimensionless quantity is not reduced (1 km/1 m gives 1.0), and of a dimensioned one drops the unit silently. H3 proposes: reduce the first, refuse the second. | H3 | FOR LOUIS |
 | 288 | units= on uw.expression with a symbolic body, and uw.with_units, are ignored: expr(2*y, km) times 2 s gives 2 s without reference quantities; with them, a declared K/km is reported as km. with_units documents that it honours them. | H6 and H3 | FOR LOUIS: refuse or honour |
 | 289 | Tests not parallel-safe at np 4 on tiny meshes, where some ranks own no nodes: test_0744 (3 cases, IndexError) and test_0747 (ravel()[0], then a hang). On development too. | H1, kelvin review | not filed; tests only |
-| 290 | test_0798_si hangs at np 4 at test_a_quantity_with_a_coordinate_or_a_field_pairs when the whole file runs, but passes alone, so an earlier test leaves state behind. On development too. Cause unknown: could be the library. | H1, kelvin review | not filed; worth a look |
+| 290 | test_0798_si hangs at np 4. Test fault (H6): the 2x2 box leaves two ranks with no cells, evaluate gives NaN there as documented, the assertion fails on those ranks only and the others wait. Use global_evaluate or a bigger mesh; two bitwise checks also need a tolerance at np 4. Passes at np 2. | H1; cause H6 | tests only; fix with row 289 |
 
 Underworld development team with AI support from Claude Code
