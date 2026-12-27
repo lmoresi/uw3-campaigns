@@ -3611,3 +3611,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: kelvin rule 0c08b2e5: old degC files read right at every np, but H1 found two hangs in the new notice (non-dict metadata; warnings as errors). H3 fixes both, one push after H4.
 - 2026-12-27 C1: test/np4-rank-local-asserts 023e8e43: H1 READY, one check to sharpen (owned rows only); H6 adds it, then the PR.
 - 2026-12-27 C1: #1463 fix at 473b253b (function/expressions.py only; Stokes and elastic cases right). Before review H7 adds a fix for a regression from #1465: after L.sym = 5.0, (2*L).value raises AttributeError. Reviews on the next head: H3 serial, H1 parallel, H8 probes. Row 292.
+- 2026-12-27 C1: PR #1470 open at 4fe1de6f (tests only, rows 289-290; H1 READY). Merge line: #1467, #1469, #1470.
