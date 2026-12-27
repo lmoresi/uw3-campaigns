@@ -3607,3 +3607,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: row 290 is a test fault, not the library (H6). H6 next: tests-only branch for rows 289 and 290, then #1460 serial review. W1 offline (laptop) since about 09:47 UTC, holding the unpushed #1448 edits.
 - 2026-12-27 C1: main patch 0c3f27eb: H1 parallel READY (with units equals without units at np 1/2/4; no change without units). main has older parallel faults in the same code (row 291). H4 serial to come, then the PR to main.
 - 2026-12-27 C1: kelvin rule 0c08b2e5: H1 READY (test_0704 and test_0705, 905 passed at np 2 and 4). H4 recheck of the element change to come, then to Louis.
+- 2026-12-27 C1: rows 289 and 290 fixed on test/np4-rank-local-asserts at 023e8e43 (H6, tests only, 111 pass at np 1/2/4); H1 reviews, then a PR. H1 also reruns the old-degC-file probe on the kelvin head, because the swarm read changed.
