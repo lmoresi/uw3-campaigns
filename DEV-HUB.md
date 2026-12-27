@@ -3594,3 +3594,5 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: H3 found that integrals drop the reference length with reference quantities (BdIntegral of 1 over a 500 km side gives 1 km). To be filed.
 - 2026-12-27 C1: filed #1466 (integrals ignore the reference length; H3 fixes after the kelvin rule). Row 288. H7 is running the step-size cases for H8; from the code, a step-size change does not rebuild by itself.
 - 2026-12-27 C1: kelvin rule 7f11d99f: H1 finds the library clean at np 1/2/4; two new tests not parallel-safe. Both reviews in; H3 pushes one head. Rows 289-290.
+- 2026-12-27 C1: #798 is PR #1467 at 27a811ca, CI running (after #1457 and #1458 in the merge line; update when they land).
+- 2026-12-27 C1: #1463 is worse than filed: with units, LinearElastic and ElastoPlastic converge to the OLD shear modulus after a change (H8). Cause (H7): named products follow only one level, and a Parameter holds the user's name. Fix is in function/expressions.py, no .pyx, no ruling needed: H7 builds it ahead of #1450; H3 serial, H1 parallel. H8's cheaper viscoelastic steps go on top (up to 4 times faster for a 2-D power law).
