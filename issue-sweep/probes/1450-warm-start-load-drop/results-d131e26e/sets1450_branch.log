@@ -1,0 +1,11 @@
+fix/warm-start-from-zero-after-load-drop-1450
+a83c1c70
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== named set, branch
+129 passed in 2429.93s (0:40:29)
+=== other rotated files, branch (24 files)
+170 passed, 1 skipped, 3 xfailed in 1690.20s (0:28:10)
+=== elastic and solid-law files, branch
+271 passed in 1600.80s (0:26:40)
+done

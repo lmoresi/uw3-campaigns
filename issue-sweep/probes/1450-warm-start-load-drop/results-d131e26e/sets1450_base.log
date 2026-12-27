@@ -1,0 +1,10 @@
+f0d58ac9
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== named set, base
+117 passed in 2199.97s (0:36:39)
+=== other rotated files, base (24 files)
+170 passed, 1 skipped, 3 xfailed in 1424.68s (0:23:44)
+=== elastic and solid-law files, base
+271 passed in 1692.57s (0:28:12)
+done

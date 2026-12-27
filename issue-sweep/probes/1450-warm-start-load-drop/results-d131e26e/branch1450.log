@@ -1,0 +1,96 @@
+fix/warm-start-from-zero-after-load-drop-1450
+f0d58ac9
+ M src/underworld3/cython/petsc_generic_snes_solvers.pyx
+ M src/underworld3/systems/solvers.py
+ M src/underworld3/utilities/rotated_bc.py
+?? tests/test_1450_a_warm_start_worse_than_zero_starts_from_zero.py
+=== new test, branch
+12 passed in 9.73s
+=== drop standard n=1 d=10
+$HYPERION_WORK/h7-stress/r1450/b1450.py:96: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  ref.solve(zero_init_guess=True)
+$HYPERION_WORK/h7-stress/r1450/b1450.py:100: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  st.solve()
+$HYPERION_WORK/h7-stress/r1450/b1450.py:86: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  st.solve(**kw)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=drop route=standard n=1.0 d=10.0
+ROW "case": "drop", "route": "standard", "n": 1.0, "d": 10.0, "mode": "default", "started_from_zero": true, "steps": 1, "ksp": 1, "time": 0.151, "err_v": 6.755e-05, "err_p": 2.001e-05, "reason": 2
+ROW "case": "drop", "route": "standard", "n": 1.0, "d": 10.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.157, "err_v": 0.0006077, "err_p": 0.0001799, "reason": 2
+=== drop standard n=3 d=10
+$HYPERION_WORK/h7-stress/r1450/b1450.py:96: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  ref.solve(zero_init_guess=True)
+$HYPERION_WORK/h7-stress/r1450/b1450.py:100: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  st.solve()
+$HYPERION_WORK/h7-stress/r1450/b1450.py:86: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  st.solve(**kw)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=drop route=standard n=3.0 d=10.0
+ROW "case": "drop", "route": "standard", "n": 3.0, "d": 10.0, "mode": "default", "started_from_zero": true, "steps": 1, "ksp": 1, "time": 0.307, "err_v": 1.627e-09, "err_p": 4.249e-10, "reason": 2
+ROW "case": "drop", "route": "standard", "n": 3.0, "d": 10.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.292, "err_v": 0.0002236, "err_p": 3.497e-05, "reason": 2
+=== steps standard
+$HYPERION_WORK/h7-stress/r1450/b1450.py:86: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  st.solve(**kw)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=steps route=standard n=1.0 d=10.0
+ROW "case": "steps", "route": "standard", "step": 0, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 1.822, "vnorm": "4.589466393357e-02", "pnorm": "2.208842180909e+00"
+ROW "case": "steps", "route": "standard", "step": 1, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.171, "vnorm": "4.847465173712e-02", "pnorm": "2.301776059177e+00"
+ROW "case": "steps", "route": "standard", "step": 2, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.181, "vnorm": "5.004548155304e-02", "pnorm": "2.309266956517e+00"
+ROW "case": "steps", "route": "standard", "step": 3, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.171, "vnorm": "4.906218421365e-02", "pnorm": "2.224427822390e+00"
+ROW "case": "steps", "route": "standard", "step": 4, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.162, "vnorm": "4.639246531252e-02", "pnorm": "2.125259365306e+00"
+ROW "case": "steps", "route": "standard", "step": 5, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.171, "vnorm": "4.462525632434e-02", "pnorm": "2.102936607249e+00"
+ROW "case": "steps", "route": "standard", "step": 6, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.168, "vnorm": "4.530603608390e-02", "pnorm": "2.177982989463e+00"
+ROW "case": "steps", "route": "standard", "step": 7, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.167, "vnorm": "4.774449751333e-02", "pnorm": "2.281401213734e+00"
+ROW "case": "steps", "route": "standard", "step": 8, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.168, "vnorm": "4.982742002146e-02", "pnorm": "2.318109042181e+00"
+ROW "case": "steps", "route": "standard", "step": 9, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.163, "vnorm": "4.960137300911e-02", "pnorm": "2.254357465997e+00"
+ROW "case": "steps", "route": "standard", "step": 10, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.166, "vnorm": "4.717311442214e-02", "pnorm": "2.148759390920e+00"
+ROW "case": "steps", "route": "standard", "step": 11, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.173, "vnorm": "4.490198712557e-02", "pnorm": "2.098401199627e+00"
+=== cost standard
+$HYPERION_WORK/h7-stress/r1450/b1450.py:154: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  st.solve()
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=cost route=standard n=1.0 d=10.0
+ROW "case": "cost", "route": "standard", "residual_ms": 7.989
+=== drop rotated n=1 d=10
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=drop route=rotated n=1.0 d=10.0
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+ROW "case": "drop", "route": "rotated", "n": 1.0, "d": 10.0, "mode": "default", "started_from_zero": true, "steps": 1, "ksp": 1, "time": 0.186, "err_v": 2.99e-05, "err_p": 1.291e-05, "reason": true
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+ROW "case": "drop", "route": "rotated", "n": 1.0, "d": 10.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.176, "err_v": 0.0002631, "err_p": 0.0001157, "reason": true
+=== drop rotated n=3 d=10
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=drop route=rotated n=3.0 d=10.0
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+[rotated_bc] step-norm at rel |F̂| = 5.10e-09 of the reference residual — stagnation-or-crawl, continuing to iterate.
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+ROW "case": "drop", "route": "rotated", "n": 3.0, "d": 10.0, "mode": "default", "started_from_zero": true, "steps": 2, "ksp": 2, "time": 0.308, "err_v": 1.714e-06, "err_p": 1.656e-07, "reason": true
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+ROW "case": "drop", "route": "rotated", "n": 3.0, "d": 10.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.455, "err_v": 2.131e-05, "err_p": 0.0001078, "reason": true
+=== steps rotated
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=steps route=rotated n=1.0 d=10.0
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+ROW "case": "steps", "route": "rotated", "step": 0, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 1.969, "vnorm": "1.117643986457e-01", "pnorm": "2.026581237288e+00"
+ROW "case": "steps", "route": "rotated", "step": 1, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.202, "vnorm": "1.180472986719e-01", "pnorm": "2.111846450547e+00"
+ROW "case": "steps", "route": "rotated", "step": 2, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.18, "vnorm": "1.218726433689e-01", "pnorm": "2.118719226982e+00"
+ROW "case": "steps", "route": "rotated", "step": 3, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.192, "vnorm": "1.194780814113e-01", "pnorm": "2.040880531297e+00"
+ROW "case": "steps", "route": "rotated", "step": 4, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.186, "vnorm": "1.129766808353e-01", "pnorm": "1.949894896849e+00"
+ROW "case": "steps", "route": "rotated", "step": 5, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.169, "vnorm": "1.086731061645e-01", "pnorm": "1.929414105873e+00"
+ROW "case": "steps", "route": "rotated", "step": 6, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.177, "vnorm": "1.103309665587e-01", "pnorm": "1.998268087770e+00"
+ROW "case": "steps", "route": "rotated", "step": 7, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.195, "vnorm": "1.162691993761e-01", "pnorm": "2.093152824147e+00"
+ROW "case": "steps", "route": "rotated", "step": 8, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.184, "vnorm": "1.213416113577e-01", "pnorm": "2.126831712168e+00"
+ROW "case": "steps", "route": "rotated", "step": 9, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.181, "vnorm": "1.207911349608e-01", "pnorm": "2.068340550076e+00"
+ROW "case": "steps", "route": "rotated", "step": 10, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.174, "vnorm": "1.148777471413e-01", "pnorm": "1.971455831567e+00"
+ROW "case": "steps", "route": "rotated", "step": 11, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.205, "vnorm": "1.093470114811e-01", "pnorm": "1.925252921683e+00"
+=== cost rotated
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=cost route=rotated n=1.0 d=10.0
+[rotated_bc] WARNING: no multigrid hierarchy is registered for this solver (no set_custom_fmg registration, no adapt tail); the velocity block falls back to GAMG. Build the mesh with refinement levels or through adapt() so a coarse tail rides through, and register it with custom_mg.set_custom_fmg(solver, levels, field_id=0).
+ROW "case": "cost", "route": "rotated", "residual_ms": 6.548
+=== ve
+$HYPERION_WORK/h7-stress/r1450/b1450.py:86: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+  st.solve(**kw)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=ve route=standard n=1.0 d=10.0
+ROW "case": "ve", "step": 0, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.798, "vnorm": "2.526303494186e+00", "pnorm": "2.309820306757e+00"
+ROW "case": "ve", "step": 1, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.314, "vnorm": "2.568671533208e-01", "pnorm": "2.307588608086e+00"
+ROW "case": "ve", "step": 2, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.314, "vnorm": "2.330815105381e-01", "pnorm": "2.306662286223e+00"
+ROW "case": "ve", "step": 3, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.316, "vnorm": "2.315444191835e-01", "pnorm": "2.306657614342e+00"
+ROW "case": "ve", "step": 4, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.308, "vnorm": "2.042004691987e+00", "pnorm": "2.303201664518e-01"
+ROW "case": "ve", "step": 5, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.313, "vnorm": "1.919407094695e-02", "pnorm": "2.293619242551e-01"
+ROW "case": "ve", "step": 6, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.324, "vnorm": "2.505861014836e-02", "pnorm": "2.294321482009e-01"
+ROW "case": "ve", "step": 7, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.312, "vnorm": "2.302722410896e-02", "pnorm": "2.294380486825e-01"
+done
