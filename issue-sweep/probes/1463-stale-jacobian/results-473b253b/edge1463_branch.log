@@ -1,0 +1,17 @@
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+one level, 2*L after L 2->3 m                        -> 6.0
+one level, L reassigned to a plain number            -> AttributeError: '_NamedProduct' object has no attribute 'value'. Available attributes: ['adjoint', 'apart', 'args', 
+three deep: type of 2*a                              -> '_NamedProduct'
+three deep: value                                    -> 4.0
+three deep after c 2->3                              -> 6.0
+middle b -> other object d (7 Pa)                    -> 14.0
+middle b -> plain quantity 11 Pa                     -> 22.0
+cycle: x.sym = y                                     -> None
+cycle: x.value                                       -> RecursionError
+cycle: 2*x                                           -> RecursionError
+cycle: (2*x).value                                   -> RecursionError
+depth     1: type _NamedProduct, value 4.0, 1.9 us per .value
+depth    10: type _NamedProduct, value 4.0, 3.9 us per .value
+depth   100: type _NamedProduct, value 4.0, 25.0 us per .value
+depth 1000: RecursionError

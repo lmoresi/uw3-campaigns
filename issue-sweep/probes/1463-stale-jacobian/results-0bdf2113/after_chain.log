@@ -1,0 +1,49 @@
+stopped chain run after baseline set 1
+=== baseline set 1
+1893 passed, 5 skipped, 7 xfailed, 1 xpassed in 2021.40s (0:33:41)
+=== chain set 1
+=== new tests on the unfixed build (0bdf2113 installed)
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+test_1463_named_chain_follows_reassignment.py:54: AssertionError: assert (False)
+test_1463_named_chain_follows_reassignment.py:69: assert 4.0 == 14.0 ± 1.4e-05
+test_1463_named_chain_follows_reassignment.py:84: AttributeError: module 'underworld3.function.expressions' has no attribute '_end_of_names'
+test_1463_named_chain_follows_reassignment.py:97: AttributeError: module 'underworld3.function.expressions' has no attribute '_end_of_names'
+test_1463_named_chain_follows_reassignment.py:176: assert -5 > 0
+test_1463_named_chain_follows_reassignment.py:176: assert -5 > 0
+test_1463_named_chain_follows_reassignment.py:257: AssertionError: assert np.float64(0.391267803169783) <= (1e-07 * np.float64(0.3565776859112878))
+test_1463_named_chain_follows_reassignment.py:258: assert 2 <= 1
+test_1463_named_chain_follows_reassignment.py:257: AssertionError: assert np.float64(0.3915911869640738) <= (1e-07 * np.float64(0.3565795895147168))
+test_1463_named_chain_follows_reassignment.py:257: AssertionError: assert np.float64(0.391267803169783) <= (1e-07 * np.float64(0.3565776859112878))
+test_1463_named_chain_follows_reassignment.py:258: assert 2 <= 1
+test_1463_named_chain_follows_reassignment.py:257: AssertionError: assert np.float64(0.3915911869640738) <= (1e-07 * np.float64(0.3565795895147168))
+test_1463_named_chain_follows_reassignment.py:258: assert 2 <= 1
+test_1463_named_chain_follows_reassignment.py:258: assert 28 <= 2
+test_1463_named_chain_follows_reassignment.py:258: assert 20 <= 1
+test_1463_named_chain_follows_reassignment.py:258: assert 28 <= 1
+test_1463_named_chain_follows_reassignment.py:258: assert 20 <= 1
+test_1463_named_chain_follows_reassignment.py:280: AssertionError: slot 0 (1*K) is a frozen snapshot
+test_1463_named_chain_follows_reassignment.py:280: AssertionError: slot 0 (1*K) is a frozen snapshot
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_product_three_names_deep_follows_the_end_of_the_chain
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_middle_name_reassigned_to_another_object_is_followed
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_long_chain_is_followed_once_per_name
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_cycle_of_names_ends_the_walk
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-displacement-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-displacement-no_units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-no_units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-no_units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-displacement-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-displacement-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-units]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_no_frozen_product_of_a_named_modulus_reaches_a_yielding_law[displacement]
+FAILED tests/test_1463_named_chain_follows_reassignment.py::test_no_frozen_product_of_a_named_modulus_reaches_a_yielding_law[mixed]
+19 failed, 7 passed in 190.10s (0:03:10)
+=== baseline set 2 (33 files)
+493 passed, 4 skipped, 3 xfailed in 1026.64s (0:17:06)
+done
