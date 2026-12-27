@@ -291,5 +291,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 285 | var.array[0:2].fill(q) without reference quantities drops the units of q: fill(2 1/ms) on a 1/s variable stores 2, assignment stores 2000; fill(2 m) is accepted. | H3, float() count | H3 to fix |
 | 286 | Snapshot metadata lists the clock without its unit (4.5 for 4.5 Myr). Restart unaffected. | H3, float() count | goes with the float() change |
 | 287 | float() of a scaled dimensionless quantity is not reduced (1 km/1 m gives 1.0), and of a dimensioned one drops the unit silently. H3 proposes: reduce the first, refuse the second. | H3 | FOR LOUIS |
+| 288 | units= on uw.expression with a symbolic body, and uw.with_units, are ignored: expr(2*y, km) times 2 s gives 2 s without reference quantities; with them, a declared K/km is reported as km. with_units documents that it honours them. | H6 and H3 | FOR LOUIS: refuse or honour |
 
 Underworld development team with AI support from Claude Code
