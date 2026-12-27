@@ -3609,3 +3609,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-27 C1: kelvin rule 0c08b2e5: H1 READY (test_0704 and test_0705, 905 passed at np 2 and 4). H4 recheck of the element change to come, then to Louis.
 - 2026-12-27 C1: rows 289 and 290 fixed on test/np4-rank-local-asserts at 023e8e43 (H6, tests only, 111 pass at np 1/2/4); H1 reviews, then a PR. H1 also reruns the old-degC-file probe on the kelvin head, because the swarm read changed.
 - 2026-12-27 C1: kelvin rule 0c08b2e5: old degC files read right at every np, but H1 found two hangs in the new notice (non-dict metadata; warnings as errors). H3 fixes both, one push after H4.
+- 2026-12-27 C1: test/np4-rank-local-asserts 023e8e43: H1 READY, one check to sharpen (owned rows only); H6 adds it, then the PR.
