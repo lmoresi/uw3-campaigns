@@ -287,5 +287,9 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 281 | Assigning a field to a named number after the first solve is refused; the message names the remedy, but the remedy is two private attributes (is_setup, _needs_function_rewire). Assigning the field to the viscosity directly works. | H1, #1448 review | not filed; a public rebuild call would read better |
 | 282 | CLOSED, no action: on a rotated annulus the velocity sub-solve hits its 200 cap a few times with GAMG, but raising the cap to 1000 changes neither error at 4 digits. With #1457's multigrid on refined versions it needs at most 17 iterations, is 1.3 to 2.6 times faster, and the velocity error is 6 to 8 times smaller. | W1, #1461 table | closed |
 | 283 | Without reference quantities, evaluate drops the units of a coordinate expression that carries them: expr(2*y km)*M gives 2 s. On development too. | H6, #1447 review | not filed; H3 to look with the float() count (row 275) |
+| 284 | MeshVariable("T", mesh, units="degC") on a name that already exists in K returns the K variable, with no refusal or warning. On development too: a repeated name ignores the new units. | H4, kelvin review | not filed |
+| 285 | var.array[0:2].fill(q) without reference quantities drops the units of q: fill(2 1/ms) on a 1/s variable stores 2, assignment stores 2000; fill(2 m) is accepted. | H3, float() count | H3 to fix |
+| 286 | Snapshot metadata lists the clock without its unit (4.5 for 4.5 Myr). Restart unaffected. | H3, float() count | goes with the float() change |
+| 287 | float() of a scaled dimensionless quantity is not reduced (1 km/1 m gives 1.0), and of a dimensioned one drops the unit silently. H3 proposes: reduce the first, refuse the second. | H3 | FOR LOUIS |
 
 Underworld development team with AI support from Claude Code
