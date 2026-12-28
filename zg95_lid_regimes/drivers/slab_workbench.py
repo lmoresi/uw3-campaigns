@@ -306,6 +306,13 @@ params = uw.Params(
                                 #   (the library's screened-Poisson smoothing, alpha = L^2): the plain L2 projection of the
                                 #   cell-by-cell yield switch onto P1 oscillates, and the clip to >= 0 left hexagonal holes
                                 #   one cell across around single vertices (render of 2026-12-07). 0: no smoothing
+    uw_micromorphic_km=0.0,     # > 0 (Louis, 2026-12-28: "we should also use the micromorphic shear band idea to eliminate
+                                #   mesh dependency"): the library's Micromorphic regularisation of the host's yield law with
+                                #   this length l: chi, the strain-rate invariant smoothed over l, solved with the flow, the
+                                #   yield stress shifted by H (edot - chi), H = 2 uw_eta_reg_pas in place of the rate
+                                #   strengthening; and the damage source reads chi for edot, one length for both.
+                                #   0: the rate strengthening alone, no length
+    uw_micromorphic_floor=0.1,  # with it: the shifted yield stress never falls below this fraction of the unshifted one
     uw_slip_damage_side="both",  # with uw_slip_damage_sigma_km > 0 (Louis, 2026-12-05: "Do we need to damage both the upper
                                 #   and lower plates ?"): "both" (to 2026-12-05), "upper" (only the overriding plate's side of the
                                 #   fault's line) or "lower" (only the subducting plate's side)
@@ -1957,6 +1964,27 @@ def crust_spline_points(faults):
     return poly, theta_t, dip, float((r_o - rp).max()), info
 
 
+MICRO_L = float(params.uw_micromorphic_km) / MODEL_UNIT["km"]
+if MICRO_L > 0 and not float(model.eta_reg) > 0:
+    raise ValueError("-uw_micromorphic_km takes its modulus from -uw_eta_reg_pas, which must be > 0")
+
+
+class HostMicromorphic(uw.constitutive_models.Micromorphic if MICRO_L > 0 else object):
+    """The library's Micromorphic on the rate the host yields on, edot_II / felt (see ``felt`` in FaultedMesh): chi
+    smooths that rate, and the shift is felt H (edot_II / felt - chi), as the host's yield stress there is felt times
+    larger. The library's own away from the weak plane, where felt is 1."""
+
+    def __init__(self, felt, **kwargs):
+        super().__init__(**kwargs)
+        self.felt = felt
+
+    def _strain_rate(self):
+        return super()._strain_rate() / self.felt
+
+    def shift(self):
+        return self.felt * super().shift()
+
+
 class FaultedMesh:
     """All the faults placed into a copy of the base's finest level, with the Stokes
     solver, each fault's weak plane above its cut and the P1 fields the renders read."""
@@ -2150,7 +2178,13 @@ class FaultedMesh:
                                       lower_mantle=((params.uw_lm_eta, model.lm_depth, model.lm_ramp)
                                                     if params.uw_lm_eta != 1 else None),
                                       arrhenius=ARRHENIUS)
-        if model.eta_reg > 0:
+        self.reg = None
+        if MICRO_L > 0:
+            cm = s.constitutive_model
+            cm.Parameters.yield_stress_min = float(params.uw_micromorphic_floor) * cm.Parameters.yield_stress
+            self.reg = HostMicromorphic(felt, length=MICRO_L, modulus=2 * float(model.eta_reg))
+            cm.Parameters.plastic_regularisation = self.reg
+        elif model.eta_reg > 0:
             s.constitutive_model.Parameters.plastic_rate_strengthening = model.eta_reg
         self.host_cm = s.constitutive_model
         if self.plane is not None:
@@ -2161,6 +2195,8 @@ class FaultedMesh:
             s.constitutive_model.Parameters.shear_viscosity_0 = eta_0
             s.constitutive_model.Parameters.shear_viscosity_1 = eta_0 * (1 - (1 - params.uw_eta_w) * self.plane.sym[0])
             s.constitutive_model.Parameters.director = sympy.Matrix([self.director.sym[0], self.director.sym[1]])
+            if self.reg is not None:             # the solver asks only its own model for chi's equation, not the host's
+                s.add_coupled_field(*self.reg.coupled_field_request())
         buoyancy = params.uw_buoy_T * self.T.sym[0]
         if over_on:
             buoyancy = buoyancy - model.over_dT * clamp01(self.over.sym[0])
@@ -2190,7 +2226,8 @@ class FaultedMesh:
         self.edot_projection = uw.systems.Projection(mesh, self.edot_p)
         if float(params.uw_edot_smoothing_km) > 0:
             self.edot_projection.smoothing = (float(params.uw_edot_smoothing_km) / MODEL_UNIT["km"]) ** 2
-        self.edot_projection.uw_function = self.host_cm._strainrate_inv_II / felt * sympy.Max(
+        rate = self.host_cm._strainrate_inv_II / felt if self.reg is None else sympy.Max(self.reg.chi.sym[0], 0)
+        self.edot_projection.uw_function = rate * sympy.Max(
             0, 1 - eta_eff / (self.eta_T * weak))
         self.diagnostics = AnnulusDiagnostics(T_b, self.v, eta_eff, self.eta_T, heating)
         self.t_build = time.perf_counter() - wall
@@ -2247,7 +2284,7 @@ class FaultedMesh:
                         nudge[sec.getOffset(q) // width] = sign * 0.1 * S * np.asarray(n_hat)
         return nudge
 
-    def warm_start(self, V, P=None, old_faults=None):
+    def warm_start(self, V, P=None, old_faults=None, chi=None):
         """Initial guess from velocity (and pressure) on another mesh, the split copies
         evaluated a hair inside their own side; with uw_warm_shift and the source mesh's faults
         (``old_faults``), read where the fault's own move puts each point (shift_by_fault)."""
@@ -2265,6 +2302,8 @@ class FaultedMesh:
         self.v.array[:, 0, :] = at(self.v, V, model_xy(self.v)).reshape(-1, 2)
         if P is not None:
             self.p.array[:, 0, 0] = at(self.p, P, model_xy(self.p)).ravel()
+        if chi is not None and self.reg is not None:
+            self.reg.chi.array[:, 0, 0] = at(self.reg.chi, chi, model_xy(self.reg.chi)).ravel()
         self.has_guess = True
 
     def _live_pres_ksp(self):
@@ -2785,6 +2824,8 @@ def write_solver_fields(faulted, step):
     faulted.mesh.write(os.path.join(out, files["mesh"]))
     for name, var in (("V", faulted.v), ("P", faulted.p)):
         files[name] = write_solver_var(faulted, var, name, step)
+    if faulted.reg is not None:
+        files["chi"] = write_solver_var(faulted, faulted.reg.chi, "chi", step)
     return files
 
 
@@ -2809,6 +2850,8 @@ EDOT_QUAD = str(params.uw_edot_source) == "quad"
 EDOT_QUAD_CHECKED = []                      # the first fill's check is logged once (the list is truthy after it)
 if str(params.uw_edot_source) not in ("l2", "quad"):
     raise ValueError(f"-uw_edot_source must be l2 or quad, not {params.uw_edot_source}")
+if MICRO_L > 0 and float(params.uw_edot_smoothing_km) > 0:
+    raise ValueError("-uw_micromorphic_km already smooths the damage source: -uw_edot_smoothing_km must be 0 with it")
 if EDOT_QUAD and float(params.uw_edot_smoothing_km) > 0:
     raise ValueError("-uw_edot_source quad has no smoothing: -uw_edot_smoothing_km must be 0 with it")
 
@@ -2863,7 +2906,10 @@ def read_solver_fields(faulted, files):
     import h5py
     from scipy.spatial import cKDTree
     worst = 0.0
-    for name, var in (("V", faulted.v), ("P", faulted.p)):
+    fields = [("V", faulted.v), ("P", faulted.p)]
+    if faulted.reg is not None and "chi" in files:
+        fields.append(("chi", faulted.reg.chi))
+    for name, var in fields:
         with h5py.File(os.path.join(out, files[name]), "r") as h:
             xy, values = h["coords"][...], h["values"][...]
         dist, idx = cKDTree(xy).query(np.asarray(model_xy(var)) + faulted.split_nudges(var))
@@ -3700,6 +3746,7 @@ CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
+                "uw_micromorphic_km", "uw_micromorphic_floor",
                 "uw_slip_damage_sigma_km", "uw_asth_T_c", "uw_zone_tau0_mpa",
                 "uw_zone_tau1_mpa_km", "uw_reset_strain", "uw_reset_melange",
                 "uw_fault_precedence", "uw_fault_seams", "uw_split_inset", "uw_split_inset_along", "uw_eta_w",
@@ -3872,7 +3919,8 @@ for k in range(k0, k0 + params.uw_steps):
             # failed to converge (measured on forming a second fault). solve() retries cold
             # if the warm start does not converge.
             t_warm = time.perf_counter()
-            faulted.warm_start(previous.v, previous.p, previous.faults)
+            faulted.warm_start(previous.v, previous.p, previous.faults,
+                               chi=previous.reg.chi if previous.reg is not None else None)
             t_warm = time.perf_counter() - t_warm
             faulted.stokes.newton_switch_rtol = params.uw_rebuild_newton_switch
             mesh_rec = faulted.mesh_record
