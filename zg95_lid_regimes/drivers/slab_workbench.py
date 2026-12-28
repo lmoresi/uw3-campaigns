@@ -2009,6 +2009,8 @@ class HostMicromorphic(uw.constitutive_models.Micromorphic if MICRO_L > 0 and no
     smooths that rate, and the shift is felt H (edot_II / felt - chi), as the host's yield stress there is felt times
     larger. The library's own away from the weak plane, where felt is 1."""
 
+    known = True                                 # solved with the flow: any chi is a fair first guess
+
     def __init__(self, felt, **kwargs):
         super().__init__(**kwargs)
         self.felt = felt
@@ -3975,7 +3977,7 @@ for k in range(k0, k0 + params.uw_steps):
             # if the warm start does not converge.
             t_warm = time.perf_counter()
             faulted.warm_start(previous.v, previous.p, previous.faults,
-                               chi=previous.reg.chi if previous.reg is not None else None)
+                               chi=previous.reg.chi if previous.reg is not None and previous.reg.known else None)
             t_warm = time.perf_counter() - t_warm
             faulted.stokes.newton_switch_rtol = params.uw_rebuild_newton_switch
             mesh_rec = faulted.mesh_record
