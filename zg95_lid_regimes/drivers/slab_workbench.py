@@ -312,6 +312,11 @@ params = uw.Params(
                                 #   yield stress shifted by H (edot - chi), H = 2 uw_eta_reg_pas in place of the rate
                                 #   strengthening; and the damage source reads chi for edot, one length for both.
                                 #   0: the rate strengthening alone, no length
+    uw_micromorphic_lag=1,      # with it: 1 (Louis, 2026-12-28: "Lagged is sensible") the flow solve reads chi from the last
+                                #   solve, carried onto the new mesh, and chi is solved after it by the library's smoothed
+                                #   projection (the coupled equation, one way); 0 chi in the flow's own Newton system
+                                #   (underworld3 with #1418; ~4 x the velocity multigrid's iterations at l = 20 km)
+    uw_micromorphic_passes=1,   # lagged: flow and chi solves per step (a first solve with no chi to read takes at least 3)
     uw_micromorphic_floor=0.1,  # with it: the shifted yield stress never falls below this fraction of the unshifted one
     uw_slip_damage_side="both",  # with uw_slip_damage_sigma_km > 0 (Louis, 2026-12-05: "Do we need to damage both the upper
                                 #   and lower plates ?"): "both" (to 2026-12-05), "upper" (only the overriding plate's side of the
@@ -1969,7 +1974,37 @@ if MICRO_L > 0 and not float(model.eta_reg) > 0:
     raise ValueError("-uw_micromorphic_km takes its modulus from -uw_eta_reg_pas, which must be > 0")
 
 
-class HostMicromorphic(uw.constitutive_models.Micromorphic if MICRO_L > 0 else object):
+MICRO_LAG = MICRO_L > 0 and bool(int(params.uw_micromorphic_lag))
+
+
+class LaggedMicromorphic:
+    """chi carried from the last solve (uw_micromorphic_lag 1): the host's yield stress plus felt H (edot_II / felt - chi)
+    with chi a known field, floored as HostMicromorphic; solve() then takes chi - l^2 lap chi = edot_II / felt for the flow
+    just solved, no flux through the walls and the fault's faces."""
+
+    def __init__(self, mesh, cm, felt, tag):
+        self.chi = uw.discretisation.MeshVariable(f"chi_{tag}", mesh, 1, degree=1)
+        self.known = False                       # whether chi holds a solve's values
+        rate = cm._strainrate_inv_II
+        tau_y = cm.Parameters.yield_stress.sym
+        H = 2 * float(model.eta_reg)
+        cm.Parameters.yield_stress_min = float(params.uw_micromorphic_floor) * tau_y
+        cm.Parameters.yield_stress = tau_y + H * (rate - felt * self.chi.sym[0])
+        self.projection = uw.systems.Projection(mesh, self.chi)
+        self.projection.smoothing = MICRO_L ** 2
+        self.projection.uw_function = rate / felt
+
+    def solve(self):
+        """chi for the flow just solved; returns its change, |new - old| / |new| over the nodes."""
+        old = np.array(self.chi.array[:, 0, 0])
+        self.projection.solve()
+        new = np.asarray(self.chi.array[:, 0, 0])
+        self.known = True
+        parts = np.asarray(uw.utilities.gather_data(np.array([((new - old) ** 2).sum(), (new ** 2).sum()]), bcast=True))
+        return float(np.sqrt(parts[0::2].sum() / max(parts[1::2].sum(), 1e-300)))
+
+
+class HostMicromorphic(uw.constitutive_models.Micromorphic if MICRO_L > 0 and not MICRO_LAG else object):
     """The library's Micromorphic on the rate the host yields on, edot_II / felt (see ``felt`` in FaultedMesh): chi
     smooths that rate, and the shift is felt H (edot_II / felt - chi), as the host's yield stress there is felt times
     larger. The library's own away from the weak plane, where felt is 1."""
@@ -2179,7 +2214,9 @@ class FaultedMesh:
                                                     if params.uw_lm_eta != 1 else None),
                                       arrhenius=ARRHENIUS)
         self.reg = None
-        if MICRO_L > 0:
+        if MICRO_LAG:
+            self.reg = LaggedMicromorphic(mesh, s.constitutive_model, felt, tag)
+        elif MICRO_L > 0:
             cm = s.constitutive_model
             cm.Parameters.yield_stress_min = float(params.uw_micromorphic_floor) * cm.Parameters.yield_stress
             self.reg = HostMicromorphic(felt, length=MICRO_L, modulus=2 * float(model.eta_reg))
@@ -2195,7 +2232,7 @@ class FaultedMesh:
             s.constitutive_model.Parameters.shear_viscosity_0 = eta_0
             s.constitutive_model.Parameters.shear_viscosity_1 = eta_0 * (1 - (1 - params.uw_eta_w) * self.plane.sym[0])
             s.constitutive_model.Parameters.director = sympy.Matrix([self.director.sym[0], self.director.sym[1]])
-            if self.reg is not None:             # the solver asks only its own model for chi's equation, not the host's
+            if self.reg is not None and not MICRO_LAG:   # the solver asks only its own model for chi's equation, not the host's
                 s.add_coupled_field(*self.reg.coupled_field_request())
         buoyancy = params.uw_buoy_T * self.T.sym[0]
         if over_on:
@@ -2304,6 +2341,7 @@ class FaultedMesh:
             self.p.array[:, 0, 0] = at(self.p, P, model_xy(self.p)).ravel()
         if chi is not None and self.reg is not None:
             self.reg.chi.array[:, 0, 0] = at(self.reg.chi, chi, model_xy(self.reg.chi)).ravel()
+            self.reg.known = True
         self.has_guess = True
 
     def _live_pres_ksp(self):
@@ -2355,6 +2393,22 @@ class FaultedMesh:
         return info
 
     def solve(self):
+        """One flow solve; with a lagged chi, chi after it, and again for uw_micromorphic_passes (the record is the last's,
+        with every pass's Newton count and chi's change)."""
+        if not MICRO_LAG:
+            return self._solve_flow()
+        passes = max(1, int(params.uw_micromorphic_passes))
+        if not self.reg.known:
+            passes = max(3, passes)
+        log = []
+        for _ in range(passes):
+            rec = self._solve_flow()
+            log.append({"newton": rec["newton"], "converged": rec["converged"], "chi_change": self.reg.solve()})
+        rec["solver"]["chi_passes"] = log
+        uw.pprint("  chi (lagged): " + "; ".join(f"newton {q['newton']}, chi changed {q['chi_change']:.3e}" for q in log))
+        return rec
+
+    def _solve_flow(self):
         wall = time.perf_counter()
         self.T.array[:, 0, 0] = np.asarray(
             uw.function.global_evaluate(T_b.sym[0], onto(model_xy(self.T)))).ravel()
@@ -2909,6 +2963,7 @@ def read_solver_fields(faulted, files):
     fields = [("V", faulted.v), ("P", faulted.p)]
     if faulted.reg is not None and "chi" in files:
         fields.append(("chi", faulted.reg.chi))
+        faulted.reg.known = True
     for name, var in fields:
         with h5py.File(os.path.join(out, files[name]), "r") as h:
             xy, values = h["coords"][...], h["values"][...]
@@ -3746,7 +3801,7 @@ CHOICE_KNOBS = ["uw_tol", "uw_pres_rtol", "uw_pres_rtol_cold", "uw_newton_switch
                 "uw_spline_length_km",
                 "uw_spline_end", "uw_spline_end_frac", "uw_fault_depth_min_km", "uw_yield_zone_side",
                 "uw_yield_zone_km", "uw_yield_zone_depth_km", "uw_yield_damage", "uw_slip_damage_km",
-                "uw_micromorphic_km", "uw_micromorphic_floor",
+                "uw_micromorphic_km", "uw_micromorphic_lag", "uw_micromorphic_passes", "uw_micromorphic_floor",
                 "uw_slip_damage_sigma_km", "uw_asth_T_c", "uw_zone_tau0_mpa",
                 "uw_zone_tau1_mpa_km", "uw_reset_strain", "uw_reset_melange",
                 "uw_fault_precedence", "uw_fault_seams", "uw_split_inset", "uw_split_inset_along", "uw_eta_w",
