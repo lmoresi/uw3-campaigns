@@ -297,5 +297,7 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 291 | main (v3.2.0) only: the boundary restore uses each rank's own facets, so on deformed meshes in parallel particles move or are lost (shell: 30 of 13950 at np 2, 68 at np 4), and a collective call made only by ranks with outside points can hang any parallel advection or semi-Lagrangian step. Development fixed this (#1176). | H1, main patch review | for the release, not a separate port |
 | 292 | With GAMG, the first solve after a modulus change takes 2 Newton steps, not 1, because PETSc reuses the old interpolation by default. Answer right. | H7, #1463 | not filed; low |
 | 293 | After #1469, two WIP examples still rely on a closure to let particles out (NS_DFG_2d with a left-only closure; the Grains notebook with the old hand removal). The maintained Grains example now removes at the wall, not at x > 0.95 width, so its breakthrough curve arrives later. | H6, #1469 | not filed; low |
+| 294 | uw.reset_default_model() leaves the scaling coefficients set by set_reference_quantities, so a later model without references still non-dimensionalises with the old scales. | H3, #1466 | not filed; wrong values possible in one process with two models; file after a probe |
+| 295 | mesh.length_scale is a third length scale (domain_depth first), written to metadata only; it can disagree with the coordinate system scale and with get_scale_for_dimensionality. | H3, #1466 | not filed; tied to #1468 |
 
 Underworld development team with AI support from Claude Code
