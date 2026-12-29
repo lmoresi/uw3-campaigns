@@ -304,6 +304,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 298 | A self-referential update (eta.sym = 2*eta) or a cycle of names ends in RecursionError; a plain error saying the names refer back to themselves would help. | H3, #1463 | not filed; low, pre-existing |
 | 299 | A product of two named quantities (L*M) has no .value or .units. | H3, #1463 | not filed; pre-existing |
 | 300 | Slice fill, += and copyto leave ghost rows out of step until the next write; no wrong result seen. | H1, H3, #1466 | FILED as #1480 |
-| 301 | Mixed-form elasticity: assign a parameter, read a wall reaction, then solve, and the solve starts cold (7 to 9 Newton steps, not 2 to 4). Answer right. In petsc_generic_snes_solvers.pyx; cause not traced; Stokes not tried. | H8, #1478 | FOR LOUIS (.pyx); trace first |
+| 301 | Mixed-form elasticity: assign a parameter, read a wall reaction, then solve, and the solve starts cold (7 to 9 Newton steps, not 2 to 4). Answer right. In petsc_generic_snes_solvers.pyx; Stokes too; one redundant line in _setup_pointwise_functions clears has_solution. | H8, #1478 | FILED as #1481; FOR LOUIS: remove the line (.pyx) |
 
 Underworld development team with AI support from Claude Code
