@@ -1,0 +1,193 @@
+fix/warm-start-from-zero-after-load-drop-1450
+431faddf
+ M CHANGES.md
+ M src/underworld3/cython/petsc_generic_snes_solvers.pyx
+ M tests/test_1450_a_warm_start_worse_than_zero_starts_from_zero.py
+installed rotated_bc == source
+probe lines: 2
+=== convect 12 0.2
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['convect', '12', '0.2']
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.4629221783975318e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 4.859397957362603e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 1, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.4629221783975318e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.4629221783975318e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 2, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.799608698000321e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 2, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 1.5657382360471955e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 2, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.799608698000321e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 2, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.799608698000321e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 3, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.718802883790339e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 3, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 6.2981476808982285e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 3, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.718802883790339e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 3, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.718802883790339e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 4, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.6888180475664755e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 4, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 5.768530191286874e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 4, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.6888180475664755e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 4, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.6888180475664755e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 5, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.5022146070268173e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 5, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 7.471915657046602e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 5, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.5022146070268173e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 5, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.5022146070268173e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 6, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.769283145979662e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 6, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 8.48201044181374e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 6, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.769283145979662e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 6, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.769283145979662e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 7, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.349688213145786e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 7, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 1.0396566256731075e-05}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 7, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.349688213145786e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 7, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.349688213145786e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 8, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.616895576973567e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 8, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 3.1063623990477063e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 8, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.616895576973567e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 8, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.616895576973567e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 9, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.4476240746456105e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 9, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 5.202915653070891e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 9, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.4476240746456105e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 9, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.4476240746456105e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 10, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.950889966866581e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 10, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 7.1278570590088635e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 10, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.950889966866581e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 10, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.950889966866581e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 11, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.199545908207922e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 11, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 2.783891524630745e-06}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 11, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.199545908207922e-07}
+ROW {"case": "convect", "gamma": 12.0, "dt": 0.2, "k": 11, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.199545908207922e-07}
+=== hyield 0.02 1e-3 50
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['hyield', '0.02', '1e-3', '50']
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.45, "k": 1, "rule": "A", "newton": 39, "krylov": 39, "fail": false, "from_zero": false, "err": 6.341014390773896e-11, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.45, "k": 1, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": true, "err": 0.9404558692580539, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.45, "k": 1, "rule": "C", "newton": 39, "krylov": 39, "fail": false, "from_zero": false, "err": 6.341014390773896e-11, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.45, "k": 1, "rule": "Cp", "newton": 39, "krylov": 39, "fail": false, "from_zero": false, "err": 6.341014390773896e-11, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 2, "rule": "A", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.6804479280111235e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 2, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 0.5674832668780785, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 2, "rule": "C", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.6804479280111235e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 2, "rule": "Cp", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.6804479280111235e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.2, "k": 3, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1187.6397405079538, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.2, "k": 3, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.9315213816411553e-12, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.2, "k": 3, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1187.6397405079538, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.2, "k": 3, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1187.6397405079538, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 4, "rule": "A", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 4, "rule": "B", "newton": 33, "krylov": 33, "fail": false, "from_zero": false, "err": 9.332297397111365e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 4, "rule": "C", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 4, "rule": "Cp", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.6, "k": 5, "rule": "A", "newton": 17, "krylov": 17, "fail": false, "from_zero": false, "err": 4.424324875017435e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.6, "k": 5, "rule": "B", "newton": 17, "krylov": 17, "fail": false, "from_zero": false, "err": 4.299033395859815e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.6, "k": 5, "rule": "C", "newton": 17, "krylov": 17, "fail": false, "from_zero": false, "err": 4.424324875017435e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.6, "k": 5, "rule": "Cp", "newton": 17, "krylov": 17, "fail": false, "from_zero": false, "err": 4.424324875017435e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.3, "k": 6, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 0.1362368260288806, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.3, "k": 6, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": true, "err": 7.135152703789228e-06, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.3, "k": 6, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 0.1362368260288806, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.3, "k": 6, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 0.1362368260288806, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 7, "rule": "A", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 7, "rule": "B", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 7, "rule": "C", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 7, "rule": "Cp", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 8, "rule": "A", "newton": 19, "krylov": 19, "fail": false, "from_zero": false, "err": 3.333332190768269e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 8, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": true, "err": 0.0003908515711204477, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 8, "rule": "C", "newton": 19, "krylov": 19, "fail": false, "from_zero": false, "err": 3.333332190768269e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 8, "rule": "Cp", "newton": 19, "krylov": 19, "fail": false, "from_zero": false, "err": 3.333332190768269e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 9, "rule": "A", "newton": 0, "krylov": 0, "fail": false, "from_zero": false, "err": 3.333332190768269e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 9, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 0.0003908515711204477, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 9, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.4064462604922645e-14, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": -0.5, "k": 9, "rule": "Cp", "newton": 0, "krylov": 0, "fail": false, "from_zero": false, "err": 3.333332190768269e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 10, "rule": "A", "newton": 13, "krylov": 13, "fail": false, "from_zero": false, "err": 4.68034422992635e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 10, "rule": "B", "newton": 24, "krylov": 24, "fail": false, "from_zero": false, "err": 2.2457224606886123e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 10, "rule": "C", "newton": 13, "krylov": 13, "fail": false, "from_zero": false, "err": 4.723640357208995e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 1, "k": 10, "rule": "Cp", "newton": 13, "krylov": 13, "fail": false, "from_zero": false, "err": 4.68034422992635e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 11, "rule": "A", "newton": 30, "krylov": 30, "fail": false, "from_zero": false, "err": 7.144299341440781e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 11, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": true, "err": 0.5674832668780785, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 11, "rule": "C", "newton": 30, "krylov": 30, "fail": false, "from_zero": false, "err": 7.144646114874843e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.02, "emin": 0.001, "cap": 50, "amp": 0.4, "k": 11, "rule": "Cp", "newton": 30, "krylov": 30, "fail": false, "from_zero": false, "err": 7.144299341440781e-08, "tight_fail": false}
+=== hyield 0.03 1e-2 50
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['hyield', '0.03', '1e-2', '50']
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "A", "newton": 46, "krylov": 46, "fail": false, "from_zero": false, "err": 5.764334431752577e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "B", "newton": 35, "krylov": 35, "fail": false, "from_zero": true, "err": 1.4178706853488715e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "C", "newton": 46, "krylov": 46, "fail": false, "from_zero": false, "err": 5.764334431752577e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "Cp", "newton": 46, "krylov": 46, "fail": false, "from_zero": false, "err": 5.764334431752577e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1.362361814314161, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1.362369986277914, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1.362361814314161, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1.362361814314161, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0155561044993443e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0155561044993443e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0155561044993443e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0155561044993443e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "A", "newton": 27, "krylov": 27, "fail": false, "from_zero": false, "err": 1.4919504074953672e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "B", "newton": 27, "krylov": 27, "fail": false, "from_zero": false, "err": 1.4919504074953672e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "C", "newton": 27, "krylov": 27, "fail": false, "from_zero": false, "err": 1.4919504074953672e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "Cp", "newton": 27, "krylov": 27, "fail": false, "from_zero": false, "err": 1.4919504074953672e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "A", "newton": 33, "krylov": 33, "fail": false, "from_zero": false, "err": 1.1587694038428412e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "B", "newton": 33, "krylov": 33, "fail": false, "from_zero": false, "err": 1.1587694038428412e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "C", "newton": 33, "krylov": 33, "fail": false, "from_zero": false, "err": 1.1587694038428412e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "Cp", "newton": 33, "krylov": 33, "fail": false, "from_zero": false, "err": 1.1587694038428412e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 61.812158854118955, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": true, "err": 2.931333753755798e-12, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 61.812158854118955, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 61.812158854118955, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "A", "newton": 23, "krylov": 23, "fail": false, "from_zero": false, "err": 6.894497041511582e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "B", "newton": 30, "krylov": 30, "fail": false, "from_zero": false, "err": 4.3735939962503824e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "C", "newton": 23, "krylov": 23, "fail": false, "from_zero": false, "err": 6.894497041511582e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "Cp", "newton": 23, "krylov": 23, "fail": false, "from_zero": false, "err": 6.894497041511582e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "A", "newton": 16, "krylov": 16, "fail": false, "from_zero": false, "err": 8.682557426284881e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "B", "newton": 50, "krylov": 50, "fail": false, "from_zero": true, "err": 2.5285006716910822e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "C", "newton": 16, "krylov": 16, "fail": false, "from_zero": false, "err": 8.682557426284881e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "Cp", "newton": 16, "krylov": 16, "fail": false, "from_zero": false, "err": 8.682557426284881e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "A", "newton": 0, "krylov": 0, "fail": false, "from_zero": false, "err": 8.682557426284881e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "B", "newton": 0, "krylov": 0, "fail": false, "from_zero": false, "err": 2.5285006716910822e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.833796466624139e-13, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "Cp", "newton": 0, "krylov": 0, "fail": false, "from_zero": false, "err": 8.682557426284881e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1.0282473625593536, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "B", "newton": 23, "krylov": 23, "fail": false, "from_zero": true, "err": 6.894497041511582e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1.0282473634446072, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 1.0282473625593536, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "A", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 1.1088472174446303e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "B", "newton": 6, "krylov": 6, "fail": false, "from_zero": true, "err": 1.1088472174446303e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "C", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 1.1088472174446303e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.03, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "Cp", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 1.1088472174446303e-08, "tight_fail": false}
+=== hyield 0.05 1e-2 50
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['hyield', '0.05', '1e-2', '50']
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 60.83561280564428, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 1.7769691176236584e-10, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 60.83561280564428, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.45, "k": 1, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 60.83561280564428, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 9.624888558450488e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.029203940998237e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 9.624888558450488e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 2, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 9.624888558450488e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.151740759484909e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.151810116118432e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.151740759484909e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.2, "k": 3, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 3.151740759484909e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "A", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 5.3548870923094895e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "B", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 5.354887108082213e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "C", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 5.3548870923094895e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 4, "rule": "Cp", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 5.3548870923094895e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 38.623528713660306, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "B", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 38.62352871387752, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 38.623528713660306, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.6, "k": 5, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 38.623528713660306, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.9149222124098466e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.9149222124098466e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.9149222124098466e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.3, "k": 6, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.9149222124098466e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "A", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 4.353243042639283e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "B", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 4.353243042639283e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "C", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 4.353243042639283e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 7, "rule": "Cp", "newton": 41, "krylov": 41, "fail": false, "from_zero": false, "err": 4.353243042639283e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 9.88830974037811, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": true, "err": 2.931285943765631e-12, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 9.88830974037811, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 8, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 9.88830974037811, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.931285943765631e-12, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "B", "newton": 0, "krylov": 0, "fail": false, "from_zero": false, "err": 2.931285943765631e-12, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.931285943765631e-12, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": -0.5, "k": 9, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.931285943765631e-12, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "A", "newton": 34, "krylov": 34, "fail": false, "from_zero": false, "err": 6.414213324320818e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "B", "newton": 40, "krylov": 40, "fail": false, "from_zero": true, "err": 4.578876452933754e-08, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "C", "newton": 34, "krylov": 34, "fail": false, "from_zero": false, "err": 6.414213324320818e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 1, "k": 10, "rule": "Cp", "newton": 34, "krylov": 34, "fail": false, "from_zero": false, "err": 6.414213324320818e-09, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "A", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 21.898956275478596, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 9.624888558450488e-07, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "C", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 21.898956275478596, "tight_fail": false}
+ROW {"case": "hyield", "ys": 0.05, "emin": 0.01, "cap": 50, "amp": 0.4, "k": 11, "rule": "Cp", "newton": 50, "krylov": 50, "fail": true, "from_zero": false, "err": 21.898956275478596, "tight_fail": false}
+installed rotated_bc restored == source
+done

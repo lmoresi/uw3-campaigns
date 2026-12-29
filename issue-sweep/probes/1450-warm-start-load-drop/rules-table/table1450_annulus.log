@@ -1,0 +1,441 @@
+fix/warm-start-from-zero-after-load-drop-1450
+431faddf
+ M CHANGES.md
+ M src/underworld3/cython/petsc_generic_snes_solvers.pyx
+ M tests/test_1450_a_warm_start_worse_than_zero_starts_from_zero.py
+installed rotated_bc == source
+probe lines: 2
+=== drop standard n1 10
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n1', '10']
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.0006076720145608944, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 6.75471831114152e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.0006076720145608944, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.0006076720145608944, "tight_fail": false}
+=== drop standard n1 100
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n1', '100']
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.006684580076699953, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 6.754718311107251e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.006684580076699953, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.006684580076699953, "tight_fail": false}
+=== drop standard n3 1.5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n3', '1.5']
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.395632519500919e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.395632519500919e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.395632519500919e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.395632519500919e-05, "tight_fail": false}
+=== drop standard n3 2
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n3', '2']
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.46133477659815e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.46133477659815e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.46133477659815e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.46133477659815e-05, "tight_fail": false}
+=== drop standard n3 3
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n3', '3']
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00017418297947364235, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 2.4901807127524567e-07, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.4791798397173511e-09, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.4791798397173511e-09, "tight_fail": false}
+=== drop standard n3 5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n3', '5']
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00027833114302512217, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 1.3247516270690788e-08, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.8574029956610908e-09, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.8574029956610908e-09, "tight_fail": false}
+=== drop standard n3 10
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n3', '10']
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00022358911475734932, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 1.6279302492095545e-09, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.4377386556975272e-09, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.4377386556975272e-09, "tight_fail": false}
+=== drop standard n3 reverse
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'n3', 'reverse']
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.3097080354370675e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 4.578538996608066e-09, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.3097080354370675e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.3097080354370675e-06, "tight_fail": false}
+=== drop standard yield 1.5 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'yield', '1.5', '0.04']
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "A", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 9.529549256235957e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "B", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 9.529549256235957e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "C", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 9.529549256235957e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 9.529549256235957e-06, "tight_fail": false}
+=== drop standard yield 2 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'yield', '2', '0.04']
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "A", "newton": 5, "krylov": 5, "fail": false, "from_zero": false, "err": 5.1570155952971144e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": true, "err": 5.9051232159799646e-08, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "C", "newton": 5, "krylov": 5, "fail": false, "from_zero": false, "err": 5.1570155952971144e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 5, "krylov": 5, "fail": false, "from_zero": false, "err": 5.1570155952971144e-06, "tight_fail": false}
+=== drop standard yield 3 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'yield', '3', '0.04']
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "A", "newton": 7, "krylov": 7, "fail": false, "from_zero": false, "err": 1.0646693474515838e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 2.720400512008722e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "C", "newton": 7, "krylov": 7, "fail": false, "from_zero": false, "err": 1.0646693474515838e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 7, "krylov": 7, "fail": false, "from_zero": false, "err": 1.0646693474515838e-05, "tight_fail": false}
+=== drop standard yield 5 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'yield', '5', '0.04']
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "A", "newton": 7, "krylov": 7, "fail": false, "from_zero": false, "err": 0.00010983949255436122, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 9.223603732094351e-07, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "C", "newton": 8, "krylov": 8, "fail": false, "from_zero": false, "err": 4.546535996590733e-09, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 8, "krylov": 8, "fail": false, "from_zero": false, "err": 4.546535996590733e-09, "tight_fail": false}
+=== drop standard yield reverse 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'standard', 'yield', 'reverse', '0.04']
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "A", "newton": 9, "krylov": 9, "fail": false, "from_zero": false, "err": 9.328603406532213e-07, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "B", "newton": 4, "krylov": 4, "fail": false, "from_zero": true, "err": 6.695884641744781e-08, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "C", "newton": 9, "krylov": 9, "fail": false, "from_zero": false, "err": 9.328603406532213e-07, "tight_fail": false}
+ROW {"case": "drop", "route": "standard", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 9, "krylov": 9, "fail": false, "from_zero": false, "err": 9.328603406532213e-07, "tight_fail": false}
+=== steps standard n1
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['steps', 'standard', 'n1']
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.90022312885327e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.90022312885327e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.90022312885327e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.90022312885327e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 4.3373742741005813e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 4.3373742741005813e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 4.3373742741005813e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 4.3373742741005813e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.537853889915288e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.537853889915288e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.537853889915288e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.537853889915288e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.1502126207013526e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.1502126207013526e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.1502126207013526e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.1502126207013526e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 7.206795238007066e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 7.206795238007066e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 7.206795238007066e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 7.206795238007066e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.2936380628858387e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.2936380628858387e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.2936380628858387e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.2936380628858387e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0617847887138713e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0617847887138713e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0617847887138713e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0617847887138713e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0735194180933865e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0735194180933865e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0735194180933865e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.0735194180933865e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8896473114322296e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8896473114322296e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8896473114322296e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8896473114322296e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.3190536133406236e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.3190536133406236e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.3190536133406236e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.3190536133406236e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.6244252932901287e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.6244252932901287e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.6244252932901287e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.6244252932901287e-06, "tight_fail": false}
+=== steps standard n3
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['steps', 'standard', 'n3']
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.0435779642646692e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.0435779642646692e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.0435779642646692e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.0435779642646692e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 9.264187529923934e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 9.264187529923934e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.5862451796434556e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 9.264187529923934e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.7281773791420185e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.7281773791420185e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.846813527132714e-10, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.7281773791420185e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.2975652722711437e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.2975652722711437e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.3028498665234548e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.2975652722711437e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.00012331861767184754, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.00012331861767184754, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.4266510488537212e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.00012331861767184754, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8097636448909335e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8097636448909335e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.082147267902045e-11, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8097636448909335e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.212406902553202e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.212406902553202e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.196387789405858e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.212406902553202e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.701461930512668e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.701461930512668e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.701461608833548e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.701461930512668e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.654505419436272e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.654505419436272e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.654505419488574e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.654505419436272e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.076251112133856e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.076251112133856e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.076251118343081e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.076251112133856e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.489881215581753e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.489881215581753e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.489881234708152e-09, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.489881215581753e-09, "tight_fail": false}
+=== steps standard yield 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['steps', 'standard', 'yield', '0.04']
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8513807929883935e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8513807929883935e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8513807929883935e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8513807929883935e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.522975903216672e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.522975903216672e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.522975903216672e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.522975903216672e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.097117263899072e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.097117263899072e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.097117263899072e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.097117263899072e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.556822141734681e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.556822141734681e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 3.596072559651747e-10, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.556822141734681e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.267805631888458e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.267805631888458e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.287699521803704e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.267805631888458e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.3785759540017123e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.3785759540017123e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.3785761501843117e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.3785759540017123e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.0323005902620242e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.0323005902620242e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.0323005902792227e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.0323005902620242e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.4657384006836834e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.4657384006836834e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.465738400730776e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.4657384006836834e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.636812886440821e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.636812886440821e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.636812886071274e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.636812886440821e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.5042280221061828e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.5042280221061828e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 3.509383052056073e-10, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.5042280221061828e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.122497803322543e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.122497803322543e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.129713194395336e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "standard", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.122497803322543e-06, "tight_fail": false}
+=== drop rotated n1 10
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n1', '10']
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.00026313133640678096, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 2.9900586159733234e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.00026313133640678096, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "10", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.00026313133640678096, "tight_fail": false}
+=== drop rotated n1 100
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n1', '100']
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 0.002900393659516444, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": true, "err": 2.9900586161082605e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00010731324998317128, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n1", "kind": "100", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00010731324998317128, "tight_fail": false}
+=== drop rotated n3 1.5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n3', '1.5']
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.27232117200913e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.27232117200913e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.3988477553488308e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.27232117200913e-06, "tight_fail": false}
+=== drop rotated n3 2
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n3', '2']
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.318932838052469e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.318932838052469e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.318932838052469e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "2", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.318932838052469e-06, "tight_fail": false}
+=== drop rotated n3 3
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n3', '3']
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 5.9616265620236265e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 3.6380009061078614e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 3.6812382988263253e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "3", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 3.6812382988263253e-06, "tight_fail": false}
+=== drop rotated n3 5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n3', '5']
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.1576284224862434e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 2.3515259466563346e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.0105685997578484e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.0105685997578484e-06, "tight_fail": false}
+=== drop rotated n3 10
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n3', '10']
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.1306909139341943e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": true, "err": 1.713553968372959e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.735657975228349e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "10", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.735657975228349e-06, "tight_fail": false}
+=== drop rotated n3 reverse
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'n3', 'reverse']
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 6.023790920286921e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": true, "err": 2.709733631796217e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 5.9514239448238675e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "n3", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 5.9514239448238675e-05, "tight_fail": false}
+=== drop rotated yield 1.5 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'yield', '1.5', '0.04']
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "A", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 4.174121127650842e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "B", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 4.174121127650842e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "C", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 3.393764569400694e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "1.5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 4, "krylov": 4, "fail": false, "from_zero": false, "err": 4.174121127650842e-06, "tight_fail": false}
+=== drop rotated yield 2 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'yield', '2', '0.04']
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "A", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 3.6232309780605203e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "B", "newton": 4, "krylov": 4, "fail": false, "from_zero": true, "err": 4.346106280273459e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "C", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 3.6232309780605203e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "2", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 3.6232309780605203e-06, "tight_fail": false}
+=== drop rotated yield 3 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'yield', '3', '0.04']
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "A", "newton": 13, "krylov": 15, "fail": false, "from_zero": false, "err": 6.625610865662328e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "B", "newton": 4, "krylov": 4, "fail": false, "from_zero": true, "err": 3.044072454146252e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "C", "newton": 13, "krylov": 15, "fail": false, "from_zero": false, "err": 4.038574029894769e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "3", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 13, "krylov": 15, "fail": false, "from_zero": false, "err": 4.038574029894769e-06, "tight_fail": false}
+=== drop rotated yield 5 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'yield', '5', '0.04']
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "A", "newton": 12, "krylov": 12, "fail": false, "from_zero": false, "err": 1.1487362168872044e-05, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": true, "err": 9.111503225796709e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "C", "newton": 12, "krylov": 12, "fail": false, "from_zero": false, "err": 2.2426679488432623e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "5", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 12, "krylov": 12, "fail": false, "from_zero": false, "err": 2.2426679488432623e-06, "tight_fail": false}
+=== drop rotated yield reverse 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['drop', 'rotated', 'yield', 'reverse', '0.04']
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "A", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 6.943170471777212e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "B", "newton": 6, "krylov": 6, "fail": false, "from_zero": true, "err": 8.546859294935651e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "C", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 6.06099761900191e-06, "tight_fail": false}
+ROW {"case": "drop", "route": "rotated", "rheo": "yield", "kind": "reverse", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 6, "krylov": 6, "fail": false, "from_zero": false, "err": 6.06099761900191e-06, "tight_fail": false}
+=== steps rotated n1
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['steps', 'rotated', 'n1']
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.1641922122399084e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.1641922122399084e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.939351295416387e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.1641922122399084e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.2207387885001804e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.2207387885001804e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 4.5750222003082995e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 2, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.2207387885001804e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.5078714887344584e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.5078714887344584e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 6.519749161275881e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 3, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.5078714887344584e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0446061206643786e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0446061206643786e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.450875987467102e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 4, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0446061206643786e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8526978071276782e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8526978071276782e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 7.620126544534761e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 5, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.8526978071276782e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.4413411996684243e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.4413411996684243e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.770780316311506e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 6, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.4413411996684243e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.7250150610292303e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.7250150610292303e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.440770574830515e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 7, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.7250150610292303e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.6149107998706406e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.6149107998706406e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 6.289324293824824e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 8, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 2.6149107998706406e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.6246320111663893e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.6246320111663893e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 4.4479363628360893e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 9, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.6246320111663893e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0528668666604353e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0528668666604353e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 1.4544061115754753e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 10, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.0528668666604353e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.401113574360955e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.401113574360955e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "C", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 7.877271890412959e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n1", "kind": "steps", "tau": 0.04, "k": 11, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.401113574360955e-06, "tight_fail": false}
+=== steps rotated n3
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['steps', 'rotated', 'n3']
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.64709873273905e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.64709873273905e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.385980910526112e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.64709873273905e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.958063359011573e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.958063359011573e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 4.841843242514259e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 2, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.958063359011573e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 6.902347514498537e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 6.902347514498537e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 9.411745029305707e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 3, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 6.902347514498537e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.6812359500131337e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.6812359500131337e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.5839351284436933e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 4, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.6812359500131337e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.9096698406895216e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.9096698406895216e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.837137079715905e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 5, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.9096698406895216e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.259805807441986e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.259805807441986e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.0597167888205699e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 6, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.259805807441986e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.374152435433737e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.374152435433737e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.1820482695142568e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 7, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.374152435433737e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8286193480584834e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8286193480584834e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.061999457681259e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 8, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8286193480584834e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "A", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.484837358258751e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "B", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.484837358258751e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 5.5566104987363896e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 9, "rule": "Cp", "newton": 1, "krylov": 1, "fail": false, "from_zero": false, "err": 3.484837358258751e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.338317561204346e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.338317561204346e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.3525506755147198e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 10, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.338317561204346e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8571886869285997e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8571886869285997e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.0339439057040872e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "n3", "kind": "steps", "tau": 0.04, "k": 11, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.8571886869285997e-06, "tight_fail": false}
+=== steps rotated yield 0.04
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py ['steps', 'rotated', 'yield', '0.04']
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0007373967285651966, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0007373967285651966, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 5.493200430320724e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 1, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0007373967285651966, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 7.001345096159994e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 7.001345096159994e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "C", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 2.0411548634726523e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 2, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 7.001345096159994e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0005714361954288244, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0005714361954288244, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 3.284628560288101e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 3, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0005714361954288244, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 6.432346173086901e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 6.432346173086901e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.1688594479863012e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 4, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 6.432346173086901e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.2591365825981297e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.2591365825981297e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 8.168588350040142e-08, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 5, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 1.2591365825981297e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.285692629882102e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.285692629882102e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.7007399706721744e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 6, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 8.285692629882102e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0008264235082934603, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0008264235082934603, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 6.552671792855648e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 7, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.0008264235082934603, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.689905418790484e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.689905418790484e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.0115150760105114e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 8, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 6.689905418790484e-05, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00014138951613612384, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00014138951613612384, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.3991160573879803e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 9, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00014138951613612384, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "A", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 5.50293085129631e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "B", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 5.50293085129631e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 2.0351965444270822e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 10, "rule": "Cp", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 5.50293085129631e-06, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "A", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00010331024791412849, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "B", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00010331024791412849, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "C", "newton": 3, "krylov": 3, "fail": false, "from_zero": false, "err": 1.1135810882102123e-07, "tight_fail": false}
+ROW {"case": "steps", "route": "rotated", "rheo": "yield", "kind": "steps", "tau": 0.04, "k": 11, "rule": "Cp", "newton": 2, "krylov": 2, "fail": false, "from_zero": false, "err": 0.00010331024791412849, "tight_fail": false}
+installed rotated_bc restored == source
+done

@@ -8,14 +8,17 @@ usage: b1450.py <case> [route] [n] [drop]
          viscosity change by a few % each step; per step: steps, its, time, a checksum
   ve                                viscoelastic run, 8 steps, load drops 10x at step 4
   cost  <standard|rotated>          time of one residual evaluation, for scale
+  calibrate                         stress quartiles at load 1 (to set TAU_Y)
+  loss  <route> <n3|yield> <drop|reverse|steps> [d]   default, explicit warm and
+         explicit zero after a moderate drop or a reversal, or 12 nonlinear steps
 MPI-safe: every norm is global, every print is rank 0."""
 import sys, time, json, numpy as np, sympy
 import underworld3 as uw
 
 CASE = sys.argv[1]
 ROUTE = sys.argv[2] if len(sys.argv) > 2 else "standard"
-N = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
-D = float(sys.argv[4]) if len(sys.argv) > 4 else 10.0
+N = float(sys.argv[3]) if len(sys.argv) > 3 and CASE != "loss" else 1.0
+D = float(sys.argv[4]) if len(sys.argv) > 4 and CASE != "loss" else 10.0
 uw.pprint(f"uw3: {uw.__file__}  np={uw.mpi.size}  case={CASE} route={ROUTE} n={N} d={D}")
 
 
@@ -54,7 +57,11 @@ def its(st):
     return int(st.snes.getIterationNumber()), int(st.snes.getLinearSolveIterations())
 
 
-def annulus(tag, n=1.0):
+import os
+TAU_Y = float(os.environ.get("TAU_Y", "0.15"))   # yield stress for rheo="yield"; set it from the calibrate case (about the median stress at load 1)
+
+
+def annulus(tag, n=1.0, rheo=None):
     mesh = uw.meshing.Annulus(radiusOuter=1.0, radiusInner=0.5, cellSize=0.1)
     x, y = mesh.X
     r = sympy.sqrt(x**2 + y**2); th = sympy.atan2(y, x)
@@ -63,7 +70,11 @@ def annulus(tag, n=1.0):
     st = uw.systems.Stokes(mesh, velocityField=v, pressureField=p)
     st.constitutive_model = uw.constitutive_models.ViscousFlowModel
     eta0 = uw.function.expression(rf"\eta_{{0,{tag}}}", sympy.Float(1.0), "viscosity")
-    if n == 1.0:
+    if rheo == "yield":
+        E = st.strainrate
+        e2 = sympy.sqrt(sum(E[i, j] ** 2 for i in range(2) for j in range(2)) / 2 + 1e-12)
+        st.constitutive_model.Parameters.shear_viscosity_0 = 1 / (1 / eta0 + 2 * e2 / TAU_Y)
+    elif n == 1.0:
         st.constitutive_model.Parameters.shear_viscosity_0 = eta0
     else:
         E = st.strainrate
@@ -148,6 +159,63 @@ elif CASE == "ve":
         uw.pprint("ROW " + json.dumps(dict(case="ve", step=k, started_from_zero=started(st),
                   steps=s, ksp=l, time=round(dt, 3),
                   vnorm=f"{gnorm(v):.12e}", pnorm=f"{gnorm(p):.12e}")))
+
+elif CASE == "calibrate":
+    # median and quartiles of the viscous stress invariant at load 1, linear
+    st, v, p, A, _ = annulus("cal", 1.0)
+    st.tolerance = 1e-8; st.solve()
+    E = st.strainrate
+    tau = 2 * sympy.sqrt(sum(E[i, j] ** 2 for i in range(2) for j in range(2)) / 2)
+    vals = np.asarray(uw.function.evaluate(tau, np.asarray(p.coords))).ravel()
+    allv = np.concatenate(uw.mpi.comm.allgather(vals))
+    uw.pprint("ROW " + json.dumps(dict(case="calibrate", q25=float(np.percentile(allv, 25)),
+              q50=float(np.percentile(allv, 50)), q75=float(np.percentile(allv, 75)),
+              max=float(allv.max()))))
+
+elif CASE == "loss":
+    # usage: loss <route> <rheo: n3|yield> <kind: drop|reverse|steps> [d]
+    # Looking for a case where starting from zero costs more than the warm start.
+    RHEO = sys.argv[3]; KIND = sys.argv[4]; DD = float(sys.argv[5]) if len(sys.argv) > 5 else 2.0
+    nexp = 3.0 if RHEO == "n3" else 1.0
+    rh = "yield" if RHEO == "yield" else None
+    if KIND == "steps":
+        for mode in ("default", "explicit_warm"):
+            st, v, p, A, eta0 = annulus(f"ls{mode}", nexp, rh)
+            st.tolerance = 1e-5
+            kw = {} if mode == "default" else dict(zero_init_guess=False)
+            for k in range(12):
+                A.sym = sympy.Float(1.0 + 0.05 * np.sin(k))
+                eta0.sym = sympy.Float(1.0 + 0.03 * np.cos(k))
+                dt = timed_solve(st, **kw)
+                s_, l = its(st)
+                uw.pprint("ROW " + json.dumps(dict(case="loss", route=ROUTE, rheo=RHEO, kind=KIND,
+                          mode=mode, step=k, started_from_zero=started(st), steps=s_, ksp=l,
+                          time=round(dt, 3), vnorm=f"{gnorm(v):.12e}", pnorm=f"{gnorm(p):.12e}")))
+    else:
+        new = -1.0 if KIND == "reverse" else 1.0 / DD
+        ref, vr, pr, Ar, _ = annulus("lref", nexp, rh)
+        Ar.sym = sympy.Float(new)
+        ref.tolerance = 1e-9
+        ref.solve(zero_init_guess=True)
+        rk, rl = its(ref)
+        uw.pprint("ROW " + json.dumps(dict(case="loss_ref", route=ROUTE, rheo=RHEO, kind=KIND,
+                  d=DD, steps=rk, ksp=rl)))
+        for mode in ("default", "explicit_warm", "explicit_zero"):
+            st, v, p, A, _ = annulus(f"l{mode}", nexp, rh)
+            st.tolerance = 1e-4
+            st.solve()
+            A.sym = sympy.Float(new)
+            kw = {"default": {}, "explicit_warm": dict(zero_init_guess=False),
+                  "explicit_zero": dict(zero_init_guess=True)}[mode]
+            dt = timed_solve(st, **kw)
+            err = gnorm(v, 1.0, vr) / gnorm(vr)
+            perr = gnorm(p, 1.0, pr) / gnorm(pr)
+            k, l = its(st)
+            uw.pprint("ROW " + json.dumps(dict(case="loss", route=ROUTE, rheo=RHEO, kind=KIND,
+                      d=DD, mode=mode, started_from_zero=started(st), steps=k, ksp=l,
+                      time=round(dt, 3), err_v=float(f"{err:.3e}"), err_p=float(f"{perr:.3e}"),
+                      reason=int(st.snes.getConvergedReason()) if not getattr(st, "_rotated_freeslip_bcs", None)
+                      else bool(st._rotated_freeslip_info["converged"]))))
 
 elif CASE == "cost":
     st, v, p, A, _ = annulus("cost", N)

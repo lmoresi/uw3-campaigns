@@ -1,0 +1,19 @@
+fix/warm-start-from-zero-after-load-drop-1450
+8e5e160b
+ M tests/test_1450_a_warm_start_worse_than_zero_starts_from_zero.py
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== fixed test_1450
+14 passed in 14.48s
+=== mutant: the drop test with the old warm start (expect the error bound to fail)
+  st.solve(zero_init_guess=False)                 # MUTANT: the old warm start
+MUTANT err standard 10.0 2.1322458856653774e-05
+.MUTANT err standard 100.0 0.0002345470593067058
+FMUTANT err standard 1000.0 0.0023667930634371577
+MUTANT err rotated 10.0 2.2202604885469433e-05
+MUTANT err rotated 100.0 0.000244228644743802
+MUTANT err rotated 1000.0 0.0024644890455848695
+mut::test_a_solve_after_a_load_drop_starts_from_zero_and_is_right[standard-100.0]
+mut::test_a_solve_after_a_load_drop_starts_from_zero_and_is_right[standard-1000.0]
+mut::test_a_solve_after_a_load_drop_starts_from_zero_and_is_right[rotated-100.0]
+mut::test_a_solve_after_a_load_drop_starts_from_zero_and_is_right[rotated-1000.0]
+4 failed, 3 passed, 7 deselected in 9.30s

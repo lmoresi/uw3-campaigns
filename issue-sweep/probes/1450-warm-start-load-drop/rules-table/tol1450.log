@@ -1,0 +1,17 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+ROW route=standard drop=10 tol=0.0001 mode=default from_zero=True err=4.979e-05
+ROW route=standard drop=10 tol=0.0001 mode=warm from_zero=False err=4.481e-04
+ROW route=standard drop=10 tol=1e-05 mode=default from_zero=True err=2.369e-06
+ROW route=standard drop=10 tol=1e-05 mode=warm from_zero=False err=2.132e-05
+ROW route=standard drop=100 tol=0.0001 mode=default from_zero=True err=4.979e-05
+ROW route=standard drop=100 tol=0.0001 mode=warm from_zero=False err=4.929e-03
+ROW route=standard drop=100 tol=1e-05 mode=default from_zero=True err=2.369e-06
+ROW route=standard drop=100 tol=1e-05 mode=warm from_zero=False err=2.345e-04
+ROW route=rotated drop=10 tol=0.0001 mode=default from_zero=True err=4.187e-05
+ROW route=rotated drop=10 tol=0.0001 mode=warm from_zero=False err=3.768e-04
+ROW route=rotated drop=10 tol=1e-05 mode=default from_zero=True err=2.467e-06
+ROW route=rotated drop=10 tol=1e-05 mode=warm from_zero=False err=2.220e-05
+ROW route=rotated drop=100 tol=0.0001 mode=default from_zero=True err=4.187e-05
+ROW route=rotated drop=100 tol=0.0001 mode=warm from_zero=False err=4.145e-03
+ROW route=rotated drop=100 tol=1e-05 mode=default from_zero=True err=2.467e-06
+ROW route=rotated drop=100 tol=1e-05 mode=warm from_zero=False err=2.442e-04

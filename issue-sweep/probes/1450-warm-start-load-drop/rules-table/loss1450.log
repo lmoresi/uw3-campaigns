@@ -1,0 +1,164 @@
+fix/warm-start-from-zero-after-load-drop-1450
+431faddf
+=== calibrate
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=calibrate route=standard n=1.0 d=10.0
+ROW "case": "calibrate", "q25": 0.008965095514237652, "q50": 0.011931237990140557, "q75": 0.020987778941894242, "max": 0.06014263069191844
+TAU_Y=0.011931237990140557
+=== standard n3 drop 1.5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=standard n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "standard", "rheo": "n3", "kind": "drop", "d": 1.5, "steps": 2, "ksp": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 1.5, "mode": "default", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.312, "err_v": 1.396e-05, "err_p": 2.032e-06, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 1.5, "mode": "explicit_warm", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.307, "err_v": 1.396e-05, "err_p": 2.032e-06, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 1.5, "mode": "explicit_zero", "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.329, "err_v": 1.404e-05, "err_p": 1.925e-06, "reason": 2
+=== standard n3 drop 2
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=standard n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "standard", "rheo": "n3", "kind": "drop", "d": 2.0, "steps": 2, "ksp": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 2.0, "mode": "default", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.309, "err_v": 6.461e-05, "err_p": 8.391e-06, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 2.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.315, "err_v": 6.461e-05, "err_p": 8.391e-06, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 2.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.331, "err_v": 2.683e-06, "err_p": 3.878e-07, "reason": 2
+=== standard n3 drop 3
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=standard n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "standard", "rheo": "n3", "kind": "drop", "d": 3.0, "steps": 2, "ksp": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 3.0, "mode": "default", "started_from_zero": true, "steps": 1, "ksp": 1, "time": 0.345, "err_v": 2.49e-07, "err_p": 3.693e-08, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 3.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.307, "err_v": 0.0001742, "err_p": 2.312e-05, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 3.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.328, "err_v": 2.49e-07, "err_p": 3.693e-08, "reason": 2
+=== standard n3 drop 5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=standard n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "standard", "rheo": "n3", "kind": "drop", "d": 5.0, "steps": 2, "ksp": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 5.0, "mode": "default", "started_from_zero": true, "steps": 1, "ksp": 1, "time": 0.348, "err_v": 1.325e-08, "err_p": 3.006e-09, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 5.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.307, "err_v": 0.0002783, "err_p": 3.764e-05, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "drop", "d": 5.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.331, "err_v": 1.325e-08, "err_p": 3.006e-09, "reason": 2
+=== standard n3 reverse
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=standard n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "standard", "rheo": "n3", "kind": "reverse", "d": 2.0, "steps": 3, "ksp": 3
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "reverse", "d": 2.0, "mode": "default", "started_from_zero": true, "steps": 2, "ksp": 2, "time": 0.478, "err_v": 4.579e-09, "err_p": 3.299e-09, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "reverse", "d": 2.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.459, "err_v": 1.31e-06, "err_p": 4.925e-06, "reason": 2
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "reverse", "d": 2.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.477, "err_v": 4.579e-09, "err_p": 3.299e-09, "reason": 2
+=== standard n3 steps
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=standard n=1.0 d=10.0
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 0, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 2.648, "vnorm": "1.014368500835e-04", "pnorm": "2.209342085447e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 1, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.368, "vnorm": "1.074557178146e-04", "pnorm": "2.302345496768e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 2, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.368, "vnorm": "1.111459737868e-04", "pnorm": "2.309867899727e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 3, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.373, "vnorm": "1.088336467169e-04", "pnorm": "2.224988810330e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 4, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.374, "vnorm": "1.025942095583e-04", "pnorm": "2.125748936240e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 5, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.361, "vnorm": "9.849391499383e-05", "pnorm": "2.103390771956e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 6, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.366, "vnorm": "1.000707291619e-04", "pnorm": "2.178465417676e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 7, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.364, "vnorm": "1.057471135794e-04", "pnorm": "2.281951979667e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 8, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.365, "vnorm": "1.106324999793e-04", "pnorm": "2.318708158657e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 9, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.188, "vnorm": "1.101004256381e-04", "pnorm": "2.254935921362e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 10, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.362, "vnorm": "1.044129483206e-04", "pnorm": "2.149268083602e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "default", "step": 11, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.362, "vnorm": "9.913446640390e-05", "pnorm": "2.098859099234e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 0, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.999, "vnorm": "1.014368500835e-04", "pnorm": "2.209342085447e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 1, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.364, "vnorm": "1.074557178146e-04", "pnorm": "2.302345496768e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 2, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.361, "vnorm": "1.111459737868e-04", "pnorm": "2.309867899727e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 3, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.362, "vnorm": "1.088336467169e-04", "pnorm": "2.224988810330e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 4, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.36, "vnorm": "1.025942095583e-04", "pnorm": "2.125748936240e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 5, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.362, "vnorm": "9.849391499383e-05", "pnorm": "2.103390771956e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 6, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.367, "vnorm": "1.000707291619e-04", "pnorm": "2.178465417676e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 7, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.364, "vnorm": "1.057471135794e-04", "pnorm": "2.281951979667e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 8, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.365, "vnorm": "1.106324999793e-04", "pnorm": "2.318708158657e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 9, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.19, "vnorm": "1.101004256381e-04", "pnorm": "2.254935921362e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 10, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.369, "vnorm": "1.044129483206e-04", "pnorm": "2.149268083602e+00"
+ROW "case": "loss", "route": "standard", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 11, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.368, "vnorm": "9.913446640390e-05", "pnorm": "2.098859099234e+00"
+=== standard yield drop 1.5
+=== standard yield drop 2
+=== standard yield drop 3
+=== standard yield drop 5
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+=== standard yield reverse
+=== standard yield steps
+=== rotated n3 drop 1.5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 1.5, "steps": 4, "ksp": 4
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 1.5, "mode": "default", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.441, "err_v": 2.272e-06, "err_p": 6.204e-06, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 1.5, "mode": "explicit_warm", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.432, "err_v": 2.272e-06, "err_p": 6.204e-06, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 1.5, "mode": "explicit_zero", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.425, "err_v": 2.604e-06, "err_p": 3.166e-07, "reason": true
+=== rotated n3 drop 2
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 2.0, "steps": 3, "ksp": 3
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 2.0, "mode": "default", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.457, "err_v": 2.319e-06, "err_p": 1.221e-05, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 2.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.45, "err_v": 2.319e-06, "err_p": 1.221e-05, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 2.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.318, "err_v": 2.566e-05, "err_p": 8.194e-06, "reason": true
+=== rotated n3 drop 3
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 3.0, "steps": 3, "ksp": 3
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 3.0, "mode": "default", "started_from_zero": true, "steps": 2, "ksp": 2, "time": 0.32, "err_v": 3.638e-06, "err_p": 9.417e-07, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 3.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.46, "err_v": 5.962e-06, "err_p": 2.417e-05, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 3.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.303, "err_v": 3.638e-06, "err_p": 9.417e-07, "reason": true
+=== rotated n3 drop 5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 5.0, "steps": 3, "ksp": 3
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 5.0, "mode": "default", "started_from_zero": true, "steps": 2, "ksp": 2, "time": 0.31, "err_v": 2.352e-06, "err_p": 2.074e-07, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 5.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.454, "err_v": 1.158e-05, "err_p": 4.807e-05, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "drop", "d": 5.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.297, "err_v": 2.352e-06, "err_p": 2.074e-07, "reason": true
+=== rotated n3 reverse
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "rotated", "rheo": "n3", "kind": "reverse", "d": 2.0, "steps": 4, "ksp": 4
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "reverse", "d": 2.0, "mode": "default", "started_from_zero": true, "steps": 3, "ksp": 3, "time": 0.459, "err_v": 2.71e-06, "err_p": 3.357e-07, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "reverse", "d": 2.0, "mode": "explicit_warm", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.47, "err_v": 6.024e-05, "err_p": 3.185e-05, "reason": true
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "reverse", "d": 2.0, "mode": "explicit_zero", "started_from_zero": false, "steps": 3, "ksp": 3, "time": 0.436, "err_v": 2.71e-06, "err_p": 3.357e-07, "reason": true
+=== rotated n3 steps
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 0, "started_from_zero": false, "steps": 3, "ksp": 3, "time": 2.628, "vnorm": "2.531633253888e-04", "pnorm": "2.021392019345e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 1, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.342, "vnorm": "2.689092828768e-04", "pnorm": "2.105903090322e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 2, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.309, "vnorm": "2.786168672736e-04", "pnorm": "2.112423531982e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 3, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.318, "vnorm": "2.725292661315e-04", "pnorm": "2.035017373115e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 4, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.348, "vnorm": "2.561828068387e-04", "pnorm": "1.944807683230e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 5, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.308, "vnorm": "2.455031592678e-04", "pnorm": "1.924710550627e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 6, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.305, "vnorm": "2.496043408557e-04", "pnorm": "1.993265628799e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 7, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.336, "vnorm": "2.644284877596e-04", "pnorm": "2.087413642857e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 8, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.316, "vnorm": "2.772636584072e-04", "pnorm": "2.120558548172e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 9, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.206, "vnorm": "2.758618553397e-04", "pnorm": "2.062287109550e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 10, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.33, "vnorm": "2.609357000252e-04", "pnorm": "1.966161472721e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "default", "step": 11, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.334, "vnorm": "2.471683142607e-04", "pnorm": "1.920508316308e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 0, "started_from_zero": false, "steps": 3, "ksp": 3, "time": 1.075, "vnorm": "2.531633253888e-04", "pnorm": "2.021392019345e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 1, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.336, "vnorm": "2.689092828768e-04", "pnorm": "2.105903090322e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 2, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.309, "vnorm": "2.786168672736e-04", "pnorm": "2.112423531982e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 3, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.315, "vnorm": "2.725292661315e-04", "pnorm": "2.035017373115e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 4, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.333, "vnorm": "2.561828068387e-04", "pnorm": "1.944807683230e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 5, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.306, "vnorm": "2.455031592678e-04", "pnorm": "1.924710550627e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 6, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.306, "vnorm": "2.496043408557e-04", "pnorm": "1.993265628799e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 7, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.336, "vnorm": "2.644284877596e-04", "pnorm": "2.087413642857e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 8, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.314, "vnorm": "2.772636584072e-04", "pnorm": "2.120558548172e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 9, "started_from_zero": false, "steps": 1, "ksp": 1, "time": 0.197, "vnorm": "2.758618553397e-04", "pnorm": "2.062287109550e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 10, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.336, "vnorm": "2.609357000252e-04", "pnorm": "1.966161472721e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "n3", "kind": "steps", "mode": "explicit_warm", "step": 11, "started_from_zero": false, "steps": 2, "ksp": 2, "time": 0.322, "vnorm": "2.471683142607e-04", "pnorm": "1.920508316308e+00"
+=== rotated yield drop 1.5
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss_ref", "route": "rotated", "rheo": "yield", "kind": "drop", "d": 1.5, "steps": 6, "ksp": 22
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "drop", "d": 1.5, "mode": "default", "started_from_zero": false, "steps": 6, "ksp": 14, "time": 18.217, "err_v": 1.893e-05, "err_p": 5.655e-06, "reason": false
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "drop", "d": 1.5, "mode": "explicit_warm", "started_from_zero": false, "steps": 2, "ksp": 305, "time": 610.273, "err_v": 46.14, "err_p": 0.3899, "reason": false
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "drop", "d": 1.5, "mode": "explicit_zero", "started_from_zero": false, "steps": 6, "ksp": 14, "time": 20.384, "err_v": 1.893e-05, "err_p": 5.655e-06, "reason": false
+=== rotated yield drop 2
+=== rotated yield drop 3
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+=== rotated yield drop 5
+=== rotated yield reverse
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+=== rotated yield steps
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py np=1 case=loss route=rotated n=1.0 d=10.0
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 0, "started_from_zero": false, "steps": 5, "ksp": 12, "time": 21.879, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 1, "started_from_zero": false, "steps": 5, "ksp": 10, "time": 15.177, "vnorm": "1.546549600107e+01", "pnorm": "2.063712083202e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 2, "started_from_zero": false, "steps": 5, "ksp": 11, "time": 17.329, "vnorm": "1.642895941724e+01", "pnorm": "2.070421859309e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 3, "started_from_zero": false, "steps": 6, "ksp": 54, "time": 106.798, "vnorm": "4.286131111924e+01", "pnorm": "1.994375388087e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 4, "started_from_zero": false, "steps": 5, "ksp": 12, "time": 19.597, "vnorm": "1.757202645652e+01", "pnorm": "1.907061810863e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 5, "started_from_zero": false, "steps": 5, "ksp": 9, "time": 13.247, "vnorm": "1.535981775941e+01", "pnorm": "1.887027311021e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 6, "started_from_zero": false, "steps": 5, "ksp": 10, "time": 15.596, "vnorm": "1.364666707084e+01", "pnorm": "1.954123523142e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 7, "started_from_zero": false, "steps": 5, "ksp": 10, "time": 15.285, "vnorm": "1.409801921318e+01", "pnorm": "2.045463075858e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 8, "started_from_zero": false, "steps": 5, "ksp": 11, "time": 17.824, "vnorm": "1.691940857641e+01", "pnorm": "2.078342234229e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 9, "started_from_zero": false, "steps": 6, "ksp": 39, "time": 79.481, "vnorm": "5.374380600705e+01", "pnorm": "2.021117907551e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 10, "started_from_zero": false, "steps": 5, "ksp": 10, "time": 15.501, "vnorm": "1.269744405421e+01", "pnorm": "1.927898611583e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "default", "step": 11, "started_from_zero": false, "steps": 5, "ksp": 11, "time": 16.992, "vnorm": "1.515832573311e+01", "pnorm": "1.882957230024e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 0, "started_from_zero": false, "steps": 5, "ksp": 12, "time": 20.483, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 1, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.526, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 2, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.315, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 3, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 13.152, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 4, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.546, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 5, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.294, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 6, "started_from_zero": false, "steps": 1, "ksp": 5, "time": 10.348, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 7, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.231, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 8, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.332, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 9, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.478, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 10, "started_from_zero": false, "steps": 1, "ksp": 6, "time": 12.474, "vnorm": "1.558709893136e+01", "pnorm": "1.981822409328e+00"
+ROW "case": "loss", "route": "rotated", "rheo": "yield", "kind": "steps", "mode": "explicit_warm", "step": 11, "started_from_zero": false, "steps": 2, "ksp": 305, "time": 654.946, "vnorm": "6.645351823227e+01", "pnorm": "1.980888820767e+00"
+done
