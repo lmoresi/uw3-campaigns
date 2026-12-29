@@ -1,0 +1,3 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+RESULT stokes: RuntimeError constants[] slot 0 ('\\eta') no longer reduces to a number, so the compiled kernel — which treats it as a scalar constant — is out of date.
+This usually means its content was replaced by an expression that reads a field or a coordinate. Force a rebuild before solving again:

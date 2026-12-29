@@ -1,0 +1,25 @@
+=== stale (ba19be5f)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case stale
+CASE {"change": "a", "step": 0, "length": 0.4, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "a", "step": 1, "length": 0.6, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "a", "error": "RuntimeError: constants[] slot 6 ('\\\\mu') no longer reduces to a number, so the compiled kernel \u2014 which treats it as a scalar constant \u2014 is out of date.\n  current content: 3.0*N.x + 1.0\nThis usually means its content was replaced by an expression that reads a field or a coordinate. Force a rebuild before solving "}
+CASE {"change": "b", "step": 0, "length": 0.4, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "b", "step": 1, "length": 0.6, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "b", "error": "RuntimeError: constants[] slot 5 ('\\\\eta') no longer reduces to a number, so the compiled kernel \u2014 which treats it as a scalar constant \u2014 is out of date.\n  current content: 8.0*N.x + 2.0\nThis usually means its content was replaced by an expression that reads a field or a coordinate. Force a rebuild before solving"}
+CASE {"change": "c", "step": 0, "length": 0.4, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "c", "step": 1, "length": 0.6, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "c", "step": 2, "length": 0.3, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "c", "step": 3, "length": 0.5, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "c", "step": 4, "length": 0.2, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "d", "step": 0, "length": 0.4, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "d", "step": 1, "length": 0.6, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [1, 1]}
+CASE {"change": "d", "step": 2, "length": 0.3, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [3, 3]}
+CASE {"change": "d", "step": 3, "length": 0.5, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [4, 4]}
+CASE {"change": "d", "step": 4, "length": 0.2, "rel_diff_u_and_state": [0.0, 0.0, 0.0], "its": [3, 3]}
+=== units (ba19be5f)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case units
+CASE {"what": "units: steps in s vs in yr", "rel_u": 1.734723475976807e-16, "rel_state": 9.795616494785901e-16}
+CASE {"what": "units: plain-number step", "refused": "ValueError: solve(timestep=1.0): in a model with reference quantities give the step as a quantity of time, e.g. uw.quantity(10, 'year')."}
+=== restore (ba19be5f)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case restore
+CASE {"what": "restore in memory, then the same step", "rel_u": 1.5686670712389272e-12, "rel_state": 1.1993613957997265e-12}
