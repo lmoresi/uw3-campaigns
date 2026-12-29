@@ -1,0 +1,155 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== set A3, da291894 (26 files)
+........................................................................ [ 22%]
+..s....s...........................s.....s.............................. [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+....................................                                     [100%]
+=============================== warnings summary ===============================
+test_1070_stokes_coupled_fields.py::test_ordinary_stokes_registers_only_its_own_terms
+test_1070_stokes_coupled_fields.py::test_a_tangent_flux_keeps_the_coupled_momentum_flux
+test_1070_stokes_coupled_fields.py::test_rotated_freeslip_carries_a_coupled_field[False]
+test_1070_stokes_coupled_fields.py::test_rotated_freeslip_carries_two_coupled_fields
+test_1070_stokes_coupled_fields.py::test_two_way_coupling_converges_with_the_default_fieldsplit_solver[2]
+test_1070_stokes_coupled_fields.py::test_two_way_coupling_converges_with_the_default_fieldsplit_solver[3]
+test_1070_stokes_coupled_fields.py::test_default_fieldsplit_with_a_coupled_field_has_no_velocity_block_size
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard1-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard1-3]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard3-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard3-3]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard1-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard1-3]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard3-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard3-3]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[picard3-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[frozen-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[frozen-3]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[continuation-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[continuation-3]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[frozen-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[frozen-3]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[continuation-2]
+test_1070_stokes_coupled_fields.py::test_cold_frozen_tangent_of_a_bare_invariant_source_is_finite[continuation-3]
+test_1070_stokes_coupled_fields.py::test_cold_coupled_solve_with_a_picard_warmup_converges[1-2]
+test_1070_stokes_coupled_fields.py::test_cold_coupled_solve_with_a_picard_warmup_converges[1-3]
+test_1070_stokes_coupled_fields.py::test_cold_coupled_solve_with_a_picard_warmup_converges[3-2]
+test_1070_stokes_coupled_fields.py::test_cold_coupled_solve_with_a_picard_warmup_converges[3-3]
+test_1070_stokes_coupled_fields.py::test_cold_coupled_solve_with_a_picard_warmup_converges[3-2]
+test_1072_free_surface_spherical.py::test_freesurface_spherical_shell_end_to_end
+test_1072_free_surface_spherical.py::test_freesurface_spherical_relaxation_rate
+test_1083_thin_thick_alignment.py::test_dragged_shell_thin_and_thick_agree_on_the_sphere
+test_1162_natural_bc_tangent_unwraps_its_expressions.py::test_the_adjoint_gradient_through_a_nitsche_wall_matches_a_difference
+test_1162_natural_bc_tangent_unwraps_its_expressions.py::test_the_adjoint_gradient_through_a_nitsche_wall_matches_a_difference
+test_1182_cylindrical_wall.py::test_wall_iteration_preserves_exact_quiescent_solution[zero]
+test_1182_cylindrical_wall.py::test_general_pressure_split_and_zero_slip_preserve_hydrostatic_balance
+test_1184_general_pressure_split.py::test_manufactured_stokes_with_two_pressure_jumps[False]
+test_1184_general_pressure_split.py::test_manufactured_stokes_with_two_pressure_jumps[True]
+test_1184_general_pressure_split.py::test_manufactured_refinement_orders
+test_1184_general_pressure_split.py::test_manufactured_refinement_orders
+test_1184_general_pressure_split.py::test_manufactured_refinement_orders
+test_1187_circular_walls_read_the_declaration.py::test_a_slide_that_keeps_the_walls_declared_rebuilds_the_wall_geometry
+test_1187_circular_walls_read_the_declaration.py::test_a_slide_under_a_driven_flow_restarts_the_lagged_datum
+test_1187_circular_walls_read_the_declaration.py::test_a_slide_under_a_driven_flow_restarts_the_lagged_datum
+test_1187_circular_walls_read_the_declaration.py::test_a_slide_under_a_driven_flow_restarts_the_lagged_datum
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_converts_a_value_with_units[no-references-own-units]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_converts_a_value_with_units[no-references-mixed-units]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_converts_a_value_with_units[no-references-per-minute]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_refuses_a_different_dimension[no-references]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_with_a_plain_number_is_as_before[no-references]
+test_1393_compressible_saddle_point_tangent.py::test_a_linear_compressible_saddle_point_solve_takes_one_newton_step
+test_1393_compressible_saddle_point_tangent.py::test_the_constraint_row_may_be_written_with_either_sign
+test_1393_compressible_saddle_point_tangent.py::test_a_saddle_preconditioner_given_as_a_matrix_takes_the_compressible_term
+test_1393_compressible_saddle_point_tangent.py::test_the_preconditioner_carries_the_compressible_term_under_variable_viscosity
+test_1393_compressible_saddle_point_tangent.py::test_a_constraint_on_the_pressure_gradient_gets_that_tangent_too
+test_1393_compressible_saddle_point_tangent.py::test_the_adjoint_kernels_transpose_the_pressure_gradient_term
+test_1393_compressible_saddle_point_tangent.py::test_the_adjoint_kernels_transpose_the_pressure_gradient_term
+test_1403_elasticity_mixed.py::test_affine_displacement_with_tractions_is_exact[2]
+test_1403_elasticity_mixed.py::test_affine_displacement_with_tractions_is_exact[3]
+test_1403_elasticity_mixed.py::test_lame_cylinder_does_not_lock[0.25]
+test_1403_elasticity_mixed.py::test_lame_cylinder_does_not_lock[0.4999]
+test_1403_elasticity_mixed.py::test_at_the_penalty_k_over_mu_the_mixed_form_is_the_displacement_form
+test_1403_elasticity_mixed.py::test_at_the_penalty_k_over_mu_the_mixed_form_is_the_displacement_form
+test_1403_elasticity_mixed.py::test_initial_stress_relaxes_to_the_closed_form_strain
+test_1403_elasticity_mixed.py::test_the_default_pressure_preconditioner_holds_a_bulk_modulus_jump
+test_1403_elasticity_mixed.py::test_a_declared_rigid_body_basis_answers_the_refusal
+test_1403_elasticity_mixed.py::test_a_nearly_incompressible_column_converges_at_the_default_tolerance[False-1.6666666666666667]
+test_1403_elasticity_mixed.py::test_a_nearly_incompressible_column_converges_at_the_default_tolerance[False-5000.0]
+test_1403_elasticity_mixed.py::test_a_nearly_incompressible_column_converges_at_the_default_tolerance[True-1.6666666666666667]
+test_1403_elasticity_mixed.py::test_a_nearly_incompressible_column_converges_at_the_default_tolerance[True-5000.0]
+test_1403_elasticity_mixed.py::test_a_small_load_has_the_unit_loads_answer_scaled[Elasticity_Mixed-plain]
+test_1403_elasticity_mixed.py::test_the_solves_targets_are_relative_unless_the_user_sets_one[Elasticity_Mixed]
+test_1403_elasticity_mixed.py::test_the_solves_targets_are_relative_unless_the_user_sets_one[Elasticity_Mixed]
+test_1403_elasticity_mixed.py::test_a_spring_loaded_solve_repeated_at_its_answer_converges[Elasticity_Mixed-plain]
+test_1403_elasticity_mixed.py::test_a_spring_loaded_solve_repeated_at_its_answer_converges[Elasticity_Mixed-plain]
+test_1410_elastoplastic.py: 21 warnings
+test_1410_elastoplastic.py::test_along_a_strain_path_each_step_is_the_radial_return[mixed-2-0.0-0.0-0.0]
+test_1410_elastoplastic.py::test_along_a_strain_path_each_step_is_the_radial_return[mixed-2-0.5-0.0-0.0]
+test_1410_elastoplastic.py::test_along_a_strain_path_each_step_is_the_radial_return[mixed-2-0.0-0.3-0.0]
+test_1410_elastoplastic.py::test_along_a_strain_path_each_step_is_the_radial_return[mixed-3-0.5-0.3-0.0]
+test_1410_elastoplastic.py::test_along_a_strain_path_each_step_is_the_radial_return[mixed-2-0.5-0.3-1.0]
+test_1410_elastoplastic.py::test_a_yield_stress_far_below_the_modulus_is_kept[mixed-a number]
+test_1410_elastoplastic.py::test_a_yield_stress_far_below_the_modulus_is_kept[mixed-an expression]
+test_1410_elastoplastic.py::test_a_frictional_yield_stress_falls_to_the_return_towards_the_apex[mixed]
+test_1410_elastoplastic.py::test_in_a_units_model_a_cohesion_far_below_the_modulus_is_kept[mixed]
+test_1410_elastoplastic.py::test_in_a_units_model_a_cohesion_far_below_the_modulus_is_kept[displacement]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[displacement-0-None-None]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[displacement-30-3-None]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[mixed-0-3-0.0]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[mixed-30-None-0.0]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[mixed-0-3-0.0]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[mixed-30-None-0.0]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[mixed-30-3-1.0]
+test_1410_elastoplastic.py::test_in_a_units_model_the_stress_is_the_return_in_pascal[mixed-30-3-1.0]
+test_1410_elastoplastic.py::test_past_the_apex_the_yield_stress_is_the_hardening[mixed]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[displacement-everywhere-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[displacement-everywhere-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[displacement-everywhere-10000.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[displacement-everywhere-10000.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[displacement-a corner-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[displacement-a corner-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-10000.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-10000.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-10000.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-a corner-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-a corner-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-a corner-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-10000.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-everywhere-10000.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-a corner-1.0]
+test_1410_elastoplastic.py::test_a_step_repeated_past_the_apex_changes_nothing[mixed-a corner-1.0]
+test_1410_elastoplastic.py::test_a_step_that_fails_past_the_apex_fails_the_same_way_again
+test_1410_elastoplastic.py::test_a_step_that_fails_past_the_apex_fails_the_same_way_again
+test_1410_elastoplastic.py::test_a_step_that_fails_past_the_apex_fails_the_same_way_again
+test_1410_elastoplastic.py::test_a_step_that_fails_past_the_apex_fails_the_same_way_again
+test_1410_elastoplastic.py::test_pure_shear_under_constant_tractions_hardens_at_the_closed_form[mixed-0.0]
+test_1410_elastoplastic.py::test_pure_shear_under_constant_tractions_hardens_at_the_closed_form[mixed-0.4]
+test_1410_elastoplastic.py::test_a_frictional_bar_on_corner_rollers_hardens_at_the_closed_form
+test_1410_elastoplastic.py::test_below_yield_it_is_linear_elastic[displacement]
+test_1410_elastoplastic.py::test_below_yield_it_is_linear_elastic[mixed]
+test_1410_elastoplastic.py::test_between_steps_a_solve_is_elastic_about_the_state
+test_1410_elastoplastic.py::test_between_steps_a_solve_is_elastic_about_the_state
+test_1410_elastoplastic.py::test_after_the_first_step_no_solve_sets_the_solver_up_again[mixed]
+test_1410_elastoplastic.py::test_after_the_first_step_no_solve_sets_the_solver_up_again[mixed]
+test_1410_elastoplastic.py::test_newton_converges_on_the_consistent_tangent[mixed-0.4-0.0]
+test_1410_elastoplastic.py::test_newton_converges_on_the_consistent_tangent[mixed-0.4-1.0]
+test_1410_elastoplastic.py::test_newton_converges_on_a_partly_yielding_box_with_no_hardening[mixed-10]
+test_1410_elastoplastic.py::test_what_the_plastic_law_refuses
+test_1410_elastoplastic.py::test_in_a_units_model_a_cohesion_or_hardening_that_is_not_a_stress_is_refused
+test_1410_elastoplastic.py::test_the_strip_footing_levels_near_prandtls_limit_load
+test_1410_elastoplastic.py::test_the_strip_footing_levels_near_prandtls_limit_load
+test_1410_elastoplastic.py::test_a_step_past_the_limit_load_raises_and_is_not_taken[0.1]
+test_1410_elastoplastic.py::test_a_step_past_the_limit_load_raises_and_is_not_taken[0.07]
+test_1410_elastoplastic.py::test_a_weak_layer_shears_at_the_closed_form[cohesion-0.01-1.0-coordinate-mixed]
+test_1410_elastoplastic.py::test_a_weak_layer_shears_at_the_closed_form[cohesion-0.01-0.012-field-mixed]
+test_1410_elastoplastic.py::test_a_weak_layer_shears_at_the_closed_form[friction_angle-0.6-0.1-N-mixed]
+test_1410_elastoplastic.py::test_a_weak_layer_shears_at_the_closed_form[hardening_modulus-0.1-0.4-coordinate-mixed]
+test_1410_elastoplastic.py::test_where_every_parameter_jumps_each_point_takes_its_own_return[mixed]
+test_1410_elastoplastic.py::test_in_a_units_model_a_weak_layer_is_given_in_quantities[displacement]
+test_1410_elastoplastic.py::test_in_a_units_model_a_weak_layer_is_given_in_quantities[mixed]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+320 passed, 4 skipped, 165 warnings in 3312.62s (0:55:12)

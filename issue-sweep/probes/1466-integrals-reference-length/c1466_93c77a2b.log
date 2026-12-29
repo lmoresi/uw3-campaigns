@@ -1,0 +1,8 @@
+=== lift (93c77a2b)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case lift
+RESULT lift failed: DimensionalityError Cannot convert from 'kilometer ** 2' to 'dimensionless'
+=== levelset (93c77a2b)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case levelset
+RESULT interface_volume: 0.06990517042465064 [kilometer ** 2] domain: 0.9999999999999551
+TypeError: bad operand type for abs(): 'UWQuantity'
+RESULT levelset failed: TypeError bad operand type for abs(): 'UWQuantity'

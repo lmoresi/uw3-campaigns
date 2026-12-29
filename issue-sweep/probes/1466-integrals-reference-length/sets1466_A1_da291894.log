@@ -1,0 +1,67 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== set A1, da291894 (25 files)
+........................................................................ [ 26%]
+........................................................................ [ 53%]
+...........................x............................................ [ 79%]
+.................................................s.....                  [100%]
+=============================== warnings summary ===============================
+test_0019_adjoint_solve.py::test_stokes_gradient_in_the_viscosity_matches_finite_differences
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_solved_with_picard_still_gives_the_right_gradient
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_solved_with_picard_still_gives_the_right_gradient
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_with_the_consistent_tangent_matches_finite_differences
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_with_the_consistent_tangent_matches_finite_differences
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_under_continuation_matches_finite_differences
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_under_continuation_matches_finite_differences
+test_0020_transcript_adjoint.py::test_parameter_gradient_matches_finite_differences
+test_0020_transcript_adjoint.py::test_initial_field_gradient_matches_a_directional_finite_difference
+test_0020_transcript_adjoint.py::test_a_misfit_that_names_the_parameter_gets_its_explicit_term
+test_0020_transcript_adjoint.py::test_gradient_reuses_its_scratch_fields
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+test_0020_transcript_adjoint.py::test_parameter_gradient_matches_finite_differences
+test_0020_transcript_adjoint.py::test_initial_field_gradient_matches_a_directional_finite_difference
+test_0020_transcript_adjoint.py::test_a_misfit_that_names_the_parameter_gets_its_explicit_term
+test_0020_transcript_adjoint.py::test_gradient_reuses_its_scratch_fields
+test_0020_transcript_adjoint.py::test_gradient_reuses_its_scratch_fields
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+test_0021_adjoint_misfit_through_gradient.py::test_segment_strength_gradient_matches_finite_differences
+test_0021_adjoint_misfit_through_gradient.py::test_segment_strength_gradient_matches_finite_differences
+test_0022_rotated_adjoint_shell.py::test_the_forward_solve_corrects_its_declared_gauge[iterative]
+test_0022_rotated_direct_lu_exact_modes.py::test_the_direct_route_converges_to_the_iterative_answer
+test_0024_adjoint_boundary_misfit_and_boundary_sensitivity.py::test_misfit_on_the_free_surface_matches_finite_differences
+test_0024_adjoint_boundary_misfit_and_boundary_sensitivity.py::test_parameter_in_a_traction_condition_matches_finite_differences
+test_0026_adjoint_dirichlet_datum_sensitivity.py::test_lid_velocity_on_stokes_matches_finite_differences
+test_0026_adjoint_dirichlet_datum_sensitivity.py::test_datum_parameter_refuses_beside_a_boundary_tangent
+test_0027_adjoint_solve_guards.py::test_an_iterating_adjoint_is_not_held_to_the_forward_newtons_inexact_tolerance
+test_0027_adjoint_solve_guards.py::test_a_target_on_the_wrong_space_is_refused_before_the_solve_naming_both_spaces
+test_0027_adjoint_solve_guards.py::test_the_adjoint_of_an_unconverged_solve_is_refused
+test_0027_adjoint_solve_guards.py::test_the_adjoint_of_an_unconverged_solve_is_refused
+test_0027_adjoint_solve_guards.py::test_the_adjoint_of_an_unconverged_solve_is_refused
+test_0027_adjoint_solve_guards.py::test_the_adjoint_of_an_unconverged_solve_is_refused
+test_0027_adjoint_solve_guards.py::test_on_the_matrix_route_the_adjoint_is_held_tight_and_the_ksp_is_put_back
+test_0027_adjoint_solve_guards.py::test_a_raise_inside_the_adjoint_solve_still_puts_the_ksp_back
+test_0027_adjoint_solve_guards.py::test_a_raise_inside_the_adjoint_solve_still_puts_the_ksp_back
+test_0027_adjoint_solve_guards.py::test_a_forward_solve_that_raises_leaves_no_adjoint_to_take
+test_0027_adjoint_solve_guards.py::test_a_restored_state_without_a_solution_admits_no_adjoint
+test_0032_adjoint_nitsche_boundary_terms.py::test_a_lid_datum_imposed_by_nitsche
+test_0032_adjoint_nitsche_boundary_terms.py::test_the_viscosity_beside_a_nitsche_wall
+test_0032_adjoint_nitsche_boundary_terms.py::test_a_normal_datum_imposed_by_nitsche
+test_0032_adjoint_nitsche_boundary_terms.py::test_a_normal_datum_needs_the_pressure_adjoint
+test_0032_adjoint_nitsche_boundary_terms.py::test_a_normal_datum_needs_the_pressure_adjoint
+test_0033_adjoint_continuity_and_constraint_terms.py::test_a_parameter_in_the_continuity_term
+test_0033_adjoint_continuity_and_constraint_terms.py::test_a_parameter_in_a_constraint_datum_is_refused_by_name
+test_0066_integration_point_slcn.py::test_slots_are_exact_departure_point_values
+test_0066_integration_point_slcn.py::test_midtime_velocity_makes_the_trace_second_order[nodal-var]
+test_0066_integration_point_slcn.py::test_midtime_velocity_makes_the_trace_second_order[nodal-neg]
+test_0066_integration_point_slcn.py::test_midtime_velocity_makes_the_trace_second_order[nodal-half]
+test_0066_integration_point_slcn.py::test_midtime_velocity_makes_the_trace_second_order[nodal-ramp]
+test_0067_integration_point_proxy.py::test_layered_couette_interface_on_edges_is_exact_at_integration_points
+test_0071_index_swarm_proxy_location.py::test_layered_couette_is_exact_at_the_integration_points
+test_0071_index_swarm_proxy_location.py::test_the_symbol_participates_in_expressions[nodes]
+test_0071_index_swarm_proxy_location.py::test_the_symbol_participates_in_expressions[integration_points]
+test_0071_index_swarm_proxy_location.py::test_the_symbol_participates_in_expressions[cells]
+test_0071_index_swarm_proxy_location.py::test_a_property_on_particles_is_not_a_material
+test_0072_material_swarm.py::test_a_model_names_materials_and_never_writes_a_mask
+test_0073_material_regions.py::test_regions_need_no_particles
+test_0512_integrals_scale_by_the_reference_length.py: 12 warnings
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+269 passed, 1 skipped, 1 xfailed, 69 warnings in 643.44s (0:10:43)

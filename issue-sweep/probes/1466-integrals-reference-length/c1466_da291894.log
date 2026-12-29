@@ -1,0 +1,17 @@
+=== lift (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case lift
+x units: kilometer
+RESULT lift failed: DimensionalityError Cannot convert from 'kilometer ** 2' to 'dimensionless'
+=== levelset (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case levelset
+x units: kilometer
+coords max (as read): 999999.9999999774 meter
+    raise SympifyError(self)
+sympy.core.sympify.SympifyError: SympifyError: 1 [1 / megayear]
+RESULT levelset failed: SympifyError SympifyError: 1 [1 / megayear]
+RESULT interface_volume: 69905.17042465377 [kilometer ** 2] domain: 1000000.0
+  File "$HYPERION_WORK/h7-stress/r1466/c1466.py", line 59, in <module>
+  File "$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/level_set.py", line 459, in solve
+  File "$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/level_set.py", line 614, in _correct_mass
+TypeError: bad operand type for abs(): 'UWQuantity'
+RESULT levelset failed: TypeError bad operand type for abs(): 'UWQuantity'

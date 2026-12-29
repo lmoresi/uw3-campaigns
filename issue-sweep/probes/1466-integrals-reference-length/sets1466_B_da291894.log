@@ -1,0 +1,222 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== set B, da291894 (76 files)
+........................................................................ [  7%]
+.................xx..................................................... [ 15%]
+........................................................................ [ 23%]
+......................................s................................. [ 31%]
+........................................................................ [ 38%]
+.....x...x..x..............s....s....................................... [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 62%]
+........................................................................ [ 70%]
+........................................................................ [ 77%]
+..................................................................s.s... [ 85%]
+..........s....................s....s...........x.xx.................... [ 93%]
+............................................................             [100%]
+=============================== warnings summary ===============================
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional viscosity]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[explicit]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional viscosity]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[explicit]
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0700_units_system.py: 6 warnings
+test_0710_units_utilities.py: 11 warnings
+test_0805_unit_metadata_serialization.py: 1 warning
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_check_units_consistency_compatible
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_enforce_units_consistency
+test_0814_strict_units_enforcement.py::test_strict_units_multiple_variables
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[16]
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+test_0700_units_system.py::TestFactoryFunctions::test_create_enhanced_mesh_variable
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+test_0710_units_utilities.py::TestBasicUnitsUtilities::test_get_dimensionality_function
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_check_units_consistency_incompatible
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_enforce_units_consistency
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+test_0710_units_utilities.py::TestBasicUnitsUtilities::test_units_of_function
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_check_units_consistency_compatible
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_enforce_units_consistency
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_basic
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_basic
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_different_backends
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_different_backends
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_invalid_backend
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_without_units
+test_0817_poisson_nd.py::test_poisson_dimensional_vs_nondimensional[0.25]
+test_0817_poisson_nd.py::test_poisson_dimensional_vs_nondimensional[0.1]
+test_0817_poisson_nd.py::test_poisson_with_source_term
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_with_meter_units
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_with_kilometer_units
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_magnitude_scaling
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_magnitude_scaling
+test_0730_variable_units_integration.py::TestVariableUnitsIntegration::test_mesh_variable_units_storage_and_retrieval
+test_0730_variable_units_integration.py::TestVariableUnitsIntegration::test_swarm_variable_units_storage_and_retrieval
+test_0731_storage_with_units.py::test_a_head_dependent_gardner_capacity_is_taken[Ss-zero-si-with-units]
+test_0731_storage_with_units.py::test_a_head_dependent_gardner_capacity_is_taken[Ss-per-m-si-with-units]
+test_0733_raw_pint_quantities.py::test_a_field_takes_a_raw_quantity_array
+test_0736_an_evaluated_zero_is_zero.py::test_a_small_value_without_references_is_exact
+test_0739_a_body_force_is_a_force_per_volume.py: 20 warnings
+test_0739_a_body_force_is_a_force_per_volume.py: 20 warnings
+test_0739_a_body_force_is_a_force_per_volume.py::test_a_buoyancy_holding_a_field_is_taken[no-references]
+test_0740_a_source_check_without_references.py::test_a_heating_rate_is_accepted[no-references]
+test_0740_a_source_check_without_references.py::test_a_heating_rate_in_other_units_is_its_si_value_without_references[no-references]
+test_0740_a_source_check_without_references.py::test_a_source_of_the_wrong_dimension_is_refused[no-references-K]
+test_0740_a_source_check_without_references.py::test_a_source_of_the_wrong_dimension_is_refused[no-references-K*m/s]
+test_0740_a_source_check_without_references.py::test_a_source_of_the_wrong_dimension_is_refused[no-references-Pa]
+test_0740_a_source_check_without_references.py::test_a_named_source_is_checked[no-references]
+test_0740_a_source_check_without_references.py::test_a_named_source_of_a_named_source_is_checked[no-references]
+test_0740_a_source_check_without_references.py::test_a_named_source_holding_a_field_is_not_compared[no-references]
+test_0740_a_source_check_without_references.py::test_a_diffusivity_without_units_is_not_compared_without_references
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_converted_slice_is_refused[SI-degC]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_converted_slice_is_refused[SI-km]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-div]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-add]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-add-mK]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-sub]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-set-mK]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-set-plain]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-fill]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-out]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[m/s-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[m/s-set-cm/s]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[m/s-add-cm/s]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_wrong_dimension_into_a_held_si_slice_is_refused
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-div]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-add]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-sub]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-add-mK]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-degC-add-own-units]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-m/s-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-m/s-add-cm/s]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_adding_a_temperature_difference_to_a_degc_slice[without-references]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_power_through_the_variable_is_not_lost[without-references]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_wrong_dimension_through_the_variable_is_refused[without-references]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_the_augmented_statement_itself_works[without-references]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_slice_assigned_through_the_variable_converts[without-references]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_slice_assigned_through_the_variable_converts[without-references]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_copy_and_a_result_are_writable[without-references]
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_kelvin_variable_converts
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_km_variable_reads_its_si_numbers_in_km
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_assigned_quantity_is_stored_as_its_si_value_and_evaluates_alike
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_vector_variable_with_units
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_degC_variable_reads_its_kelvin_numbers_in_degC
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-km]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-m]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-km]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-m]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-degC]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-K]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-degC]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degF-degC]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degF-degC]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-K]
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_vector_array_copied_between_variables_keeps_its_value
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_vector_array_copied_between_variables_keeps_its_value
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_is_in_the_declared_unit[km-3.0-3000.0]
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_is_in_the_declared_unit[degC-20.0-293.15]
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_is_in_the_declared_unit[K-300.0-300.0]
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_on_a_vector_is_in_the_declared_unit
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-K]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-m/s]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-K]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[degC-into-m]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[degC-into-m]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-m/s]
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_quantity_of_another_dimension_is_refused
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_with_units_is_refused_by_a_variable_without_units
+test_0756_meshvar_quantity_arithmetic.py::test_meshvar_minus_quantity
+test_0756_meshvar_quantity_arithmetic.py::test_meshvar_quantity_unit_prefix
+test_0756_meshvar_quantity_arithmetic.py::test_meshvar_plus_and_times_quantity
+test_0756_meshvar_quantity_arithmetic.py::test_non_quantity_arithmetic_unchanged
+test_1056_units_slcn_traceback.py::test_units_slcn_traceback_runs
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn]
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn_ip]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_the_wall_moves_at_the_quantity[solver's fields]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_the_wall_moves_at_the_quantity[fields passed without units]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_dimension_without_a_reference_is_in_si
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_temperature_on_a_celsius_field_is_accepted[K]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_temperature_on_a_celsius_field_is_accepted[degC]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_temperature_on_a_celsius_field_is_accepted[0 degC]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_length_on_a_celsius_field_is_refused
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_expression_is_one_entry
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_constant_expression_is_a_plain_number[pi]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_constant_expression_is_a_plain_number[sqrt2]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_constant_expression_is_a_plain_number[2E]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_zero_on_an_offset_unit_is_refused
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_expression_of_the_wrong_dimension_is_refused
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_zero_flux_on_an_offset_unit_is_accepted[degC]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_celsius_expression_on_a_celsius_field_is_accepted
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_zero_flux_on_an_offset_unit_is_accepted[degF]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_celsius_expression_on_a_celsius_field_is_accepted
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_value_and_its_one_tuple_are_checked_alike
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_complex_value_is_refused_and_a_0d_array_is_a_plain_number
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_named_plain_number_meets_the_plain_number_rule[named-lone-value]
+test_0797_a_plain_view_of_a_unit_aware_array.py::test_an_offset_field_reads_its_array[without references-degC-20.0]
+test_0797_a_plain_view_of_a_unit_aware_array.py::test_an_offset_field_reads_its_array[without references-degF-68.0]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-viscosity-quantity]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-viscosity-expression]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-velocity-bc-quantity]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-bodyforce-quantity]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-bodyforce-expression]
+test_0798_si_base_units_without_references.py::test_a_plain_number_and_an_si_quantity_are_bit_identical[stokes]
+test_0805_unit_metadata_serialization.py::test_swarm_unit_serialization
+test_0805_unit_metadata_serialization.py::test_swarm_unit_serialization
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_pint_quantities
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_uwquantity
+test_0812_poisson_with_units.py::test_poisson_check_bc_values
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_pint_quantities
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_uwquantity
+test_0812_poisson_with_units.py::test_poisson_check_bc_values
+test_0812_poisson_with_units.py::test_quantity_coordinate_lists_are_rejected
+test_0814_strict_units_enforcement.py::test_strict_units_requires_reference_quantities
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[16]
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+test_0814_strict_units_enforcement.py::test_strict_units_clear_error_message
+test_0814_strict_units_enforcement.py::test_strict_units_multiple_variables
+test_0815_variable_coords_units.py::test_variable_coords_with_units
+test_0815_variable_coords_units.py::test_variable_coords_consistency_with_mesh
+test_0815_variable_coords_units.py::test_variable_coords_different_degrees
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[16]
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn_ip]
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn_ip]
+test_1064_stress_history_units.py: 15 warnings
+test_1070_free_surface_in_a_units_model.py::test_the_free_surface_moves_the_same_in_a_units_model
+test_1070_free_surface_in_a_units_model.py::test_the_free_surface_moves_the_same_in_a_units_model
+test_1070_free_surface_in_a_units_model.py::test_the_free_surface_moves_the_same_in_a_units_model
+test_1070_free_surface_in_a_units_model.py::test_the_advective_step_is_in_model_time
+test_1070_free_surface_in_a_units_model.py::test_the_consistent_solve_is_warm_started_with_the_stored_velocity
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+908 passed, 8 skipped, 8 xfailed, 271 warnings in 1361.29s (0:22:41)

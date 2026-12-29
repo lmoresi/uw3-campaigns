@@ -1,0 +1,16 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== set A2b, da291894 (5 files)
+...................s..................                                   [100%]
+=============================== warnings summary ===============================
+test_1065_nitsche_local_h.py::test_local_h_freeslip_solution_is_correct
+test_1065_nitsche_local_h.py::test_local_h_freeslip_solution_is_correct
+test_1065_rotation_gauge_freeslip.py::test_freeslip_velocity_has_no_rotation_gauge
+test_1065_rotation_gauge_freeslip.py::test_freeslip_velocity_has_no_rotation_gauge
+test_1070_free_surface_plume.py::test_freesurface_prescribed_rate_is_flux_free
+test_1070_free_surface_plume.py::test_freesurface_prescribed_rate_is_flux_free
+test_1070_free_surface_plume.py::test_freesurface_strong_constraint_passes_no_net_flux
+test_1070_free_surface_plume.py::test_freesurface_strong_constraint_passes_no_net_flux
+test_1070_free_surface_plume.py::test_freesurface_strong_constraint_passes_no_net_flux
+test_1070_free_surface_plume.py::test_freesurface_strong_constraint_passes_no_net_flux
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 1 skipped, 10 warnings in 203.65s (0:03:23)

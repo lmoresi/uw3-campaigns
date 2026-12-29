@@ -1,0 +1,57 @@
+=== over (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case over
+CASE {"what": "three: length scales", "cs_length_scale": 500000.00000000914, "cs_scaled": true, "model_length": "500000.0 meter"}
+CASE {"what": "three: Integral(1)", "got": 249999.99999999997, "unit": "km**2", "expect": 250000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "three: Integral(x)", "got": 62499999.99999887, "unit": "km**3", "expect": 62500000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "three: Integral(T)", "got": 75000000.0, "unit": "K*km**2", "expect": 75000000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "three: BdIntegral(1, Top)", "got": 500.00000000000006, "unit": "km", "expect": 500.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "three: BdIntegral(x, Top)", "got": 124999.99999999773, "unit": "km**2", "expect": 125000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "three: CellWise sum(1)", "got": 250000.0, "unit": "km**2", "expect": 250000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "plus_density: length scales", "cs_length_scale": 69925005462.41217, "cs_scaled": true, "model_length": "500000.0 meter"}
+CASE {"what": "plus_density: Integral(1)", "got": 249999.99999999997, "unit": "km**2", "expect": 250000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "plus_density: Integral(x)", "got": 446.9073658749769, "unit": "km**3", "expect": 62500000.0, "ok": false, "type": "UWQuantity"}
+CASE {"what": "plus_density: Integral(T)", "got": 74999999.99999999, "unit": "K*km**2", "expect": 75000000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "plus_density: BdIntegral(1, Top)", "got": 500.00000000000006, "unit": "km", "expect": 500.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "plus_density: BdIntegral(x, Top)", "got": 0.893814731749954, "unit": "km**2", "expect": 125000.0, "ok": false, "type": "UWQuantity"}
+CASE {"what": "plus_density: CellWise sum(1)", "got": 249999.99999999994, "unit": "km**2", "expect": 250000.0, "ok": true, "type": "UWQuantity"}
+=== mixed (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case mixed
+CASE {"what": "T + 1 (K plus a bare number)", "got": 325000000.0, "unit": "K*km**2", "expect": null, "ok": null, "type": "UWQuantity"}
+CASE {"what": "T + x (K plus km)", "error": "ValueError: Integral: a sum of terms with different dimensions: N.x is in kilometer and {T}(N.x, N.y) is in kelvin. These terms need the same dimension."}
+CASE {"what": "T * v", "got": 375000000.0000022, "unit": "K*cm/yr*km**2", "expect": 375000000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "unlabelled variable U=2", "got": 499999.99999999994, "unit": "km**2", "expect": 500000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "percent variable 50%", "got": 12499999.999999998, "unit": "km**2", "expect": 125000.0, "ok": false, "type": "UWQuantity"}
+CASE {"what": "T in degC-labelled? exp(T/T)", "got": 679570.4571147612, "unit": "km**2", "expect": 679570.4571147612, "ok": true, "type": "UWQuantity"}
+CASE {"what": "BdIntegral T + 1", "got": 650000.0000000001, "unit": "K*km", "expect": null, "ok": null, "type": "UWQuantity"}
+CASE {"what": "CellWise T + x", "error": "ValueError: CellWiseIntegral: a sum of terms with different dimensions: N.x is in kilometer and {T}(N.x, N.y) is in kelvin. These terms need the same dimension."}
+=== plainmesh (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case plainmesh
+CASE {"what": "plain mesh under references", "cs_scaled": true, "cs_length_scale": 500000.00000000914, "x_units": "kilometer"}
+CASE {"what": "plain mesh: Integral(1)", "got": 250000.0000000091, "unit": "km**2", "expect": null, "ok": null, "type": "UWQuantity"}
+CASE {"what": "plain mesh: Integral(T)", "got": 75000000.00000273, "unit": "K*km**2", "expect": null, "ok": null, "type": "UWQuantity"}
+CASE {"what": "plain mesh: raw _integrate(T)", "got": "0.3", "unit": null, "expect": null, "ok": null, "type": "float"}
+=== noref (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case noref
+CASE {"what": "noref, km coords", "x_units": "None", "xmax": 500000.0}
+CASE {"what": "noref km mesh: Integral(1)", "got": "250000000000.0", "unit": null, "expect": 250000000000.0, "ok": null, "type": "float"}
+CASE {"what": "noref km mesh: Integral(T)", "got": 74999999.99999999, "unit": "K*km**2", "expect": 75000000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "noref, plain coords 0..500", "x_units": "None"}
+CASE {"what": "noref plain mesh: Integral(1)", "got": "249999.99999999997", "unit": null, "expect": 250000.0, "ok": null, "type": "float"}
+CASE {"what": "noref plain mesh: Integral(T) (coords taken as metres)", "got": 74999999.99999999, "unit": "K*m**2", "expect": 75000000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "noref plain mesh: Integral(5 cm/yr)", "got": 1249999.9999999998, "unit": "cm/yr*m**2", "expect": 1250000.0, "ok": true, "type": "UWQuantity"}
+=== late (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case late
+CASE {"what": "references set after a plain mesh: refused", "error": "Cannot change model reference quantities after mesh has been created. The model units are locked to ensure consistency a"}
+CASE {"what": "references changed after a mesh: refused", "error": "Cannot change model reference quantities after mesh has been created. The model units are locked to ensure consistency a"}
+CASE {"what": "references changed after mesh: Integral(1)", "got": 249999.99999999997, "unit": "km**2", "expect": 250000.0, "ok": true, "type": "UWQuantity"}
+CASE {"what": "references changed after mesh: BdIntegral(1)", "got": 500.00000000000006, "unit": "km", "expect": 500.0, "ok": true, "type": "UWQuantity"}
+=== bitwise (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case bitwise
+CASE {"what": "bitwise x*y", "integral": "0.12250000000000001", "same": true, "bd": "0.34999999999999987", "bd_same": true, "cell_type": "ndarray", "cell_sum": "0.1225"}
+CASE {"what": "bitwise U", "integral": "0.1625166740974035", "same": true, "bd": "0.4643347842454318", "bd_same": true, "cell_type": "ndarray", "cell_sum": "0.16251667409740359"}
+CASE {"what": "bitwise exp(U)", "integral": "0.897490708769017", "same": true, "bd": "1.6224239444358277", "bd_same": true, "cell_type": "ndarray", "cell_sum": "0.8974907087690175"}
+CASE {"what": "bitwise 1", "integral": "0.7000000000000005", "same": true, "bd": "1.0", "bd_same": true, "cell_type": "ndarray", "cell_sum": "0.7"}
+=== callers (da291894)
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py case callers
+CASE {"what": "pressure gauge: mean p on Top after solve", "got": 1.8012592485109202e-13, "p_range_MPa": [-6957.026513068424, 6957.087343290666]}
+CASE {"what": "L2_norm", "error": "SympifyError: SympifyError: 3655661770614.2944 [kilometer ** 2 * megapascal ** 2]"}
