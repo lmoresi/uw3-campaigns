@@ -1,0 +1,13 @@
+fix/warm-start-from-zero-after-load-drop-1450
+c8556a07
+ WARN the lock file is up-to-date but uses an older format (v6), run `pixi lock` to upgrade to v7 for improved reproducibility
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/utilities/rotated_bc.py:3432: SyntaxWarning: invalid escape sequence '\p'
+  ``_pp_P_G0``: ``_pp_G0``, plus :math:`|\partial h_0/\partial p|` when the
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+=== named set, c8556a07
+135 passed in 2638.69s (0:43:58)
+=== other rotated files, c8556a07 (24 files)
+170 passed, 1 skipped, 3 xfailed in 1792.78s (0:29:52)
+=== elastic and solid-law files, c8556a07
+271 passed in 1843.78s (0:30:43)
+done
