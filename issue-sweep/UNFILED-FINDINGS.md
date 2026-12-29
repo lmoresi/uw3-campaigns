@@ -305,6 +305,7 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 299 | A product of two named quantities (L*M) has no .value or .units. | H3, #1463 | not filed; pre-existing |
 | 300 | Slice fill, += and copyto leave ghost rows out of step until the next write; no wrong result seen. | H1, H3, #1466 | FILED as #1480 |
 | 301 | Mixed-form elasticity: assign a parameter, read a wall reaction, then solve, and the solve starts cold (7 to 9 Newton steps, not 2 to 4). Answer right. In petsc_generic_snes_solvers.pyx; Stokes too; one redundant line in _setup_pointwise_functions clears has_solution. | H8, #1478 | FILED as #1481; FOR LOUIS: remove the line (.pyx) |
-| 302 | SILENT WRONG VALUE: with two meshes in one process, uw.function.derivative / sympy.diff by a mesh coordinate returns 0 once the first mesh has built the same expression (sympy's cache returns the first system's scalar). Same mechanism as #501. | H6, review of 469d04ad | H6 writes the issue text and measures reach; H5 designs the fix, ahead of #1477 |
+| 302 | SILENT WRONG VALUE: with two meshes in one process, uw.function.derivative / sympy.diff by a mesh coordinate returns 0 once the first mesh has built the same expression (sympy's cache returns the first system's scalar). Same mechanism as #501. | H6, review of 469d04ad | FILED as #1483; also in v3.2.0; H5 designs the fix, ahead of #1477 |
+| 303 | SILENT WRONG VALUE: mesh.vector.gradient/divergence treat CoordinateSystem.R (r, theta) as constants; one mesh is enough; Poisson source 39% error. | H6 | FILED as #1484; also in v3.2.0; H5 with #1483 |
 
 Underworld development team with AI support from Claude Code
