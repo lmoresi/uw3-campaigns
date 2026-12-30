@@ -312,5 +312,7 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 306 | Units model: L2_norm, LevelSetSolver mass correction, cylindrical_pressure_lifting raise; .array on a percent variable raises. All loud. | H7, #1466 | H3 to send issue text for what stays broken |
 | 307 | Evaluating mesh.Gamma away from a boundary returns the coordinates, silently. | H6, #1482 review | open; a guard is wanted |
 | 308 | Scalars of a rotated or shifted CoordSys3D are read by axis in evaluate and generated C, silently (Poisson error 0.898). No use in src, docs or tests. | H6, #1483 review | FILED as #1487; H5, small follow-up to #1483/#1484 |
+| 309 | Rotated walls, tolerance 1e-6: a converged problem solved again unchanged fails (reason -6, nothing left to reduce); has_solution is cleared and the next default solve starts cold. Older than #1450. | H8, #1450 recheck | H8 finds out whether single-solution problems meet it |
+| 310 | Pickling an expression with mesh coordinates raises AttributeError (UWCoordinate has no _original_base_scalar). Loud. | H6, #1483 review | open |
 
 Underworld development team with AI support from Claude Code
