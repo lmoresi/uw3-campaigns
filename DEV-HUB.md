@@ -3694,3 +3694,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-30 C1: OPENED https://github.com/underworldcode/underworld3/pull/1493 (tests only, 7e99dd7a; H1 READY, cluster confirmed). Merge on green CI. Row 322: follow-up test repairs.
 - 2026-12-30 C1: #1490 fix by H6 at fbc63a17 (cartesian.py: walls and regions on every level; test_0869 fails on development, passes at np 1, 2, 4). To H1 for review.
 - 2026-12-30 C1: OPENED https://github.com/underworldcode/underworld3/pull/1494 for #1490 at fbc63a17 (H1 READY; region labels on shell meshes shown harmless). Merge on green CI. #1461: K2 np 16 and 32 cases ran clean; H1 np 2 and 4 under way.
+- 2026-12-30 C1: MERGED https://github.com/underworldcode/underworld3/pull/1491 (#1489, moving-mesh memory leak) as 8531cd37. Next in line: #1493, #1494, then #1492 if Louis approves.
