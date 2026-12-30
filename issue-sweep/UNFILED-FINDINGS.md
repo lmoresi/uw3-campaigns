@@ -311,5 +311,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 305 | CubedSphere and SegmentedSphericalShell take km as metres (1000x); others refuse or hang on a non-length. | H3, #1474 | FILED as #1486; H3 after #1474 |
 | 306 | Units model: L2_norm, LevelSetSolver mass correction, cylindrical_pressure_lifting raise; .array on a percent variable raises. All loud. | H7, #1466 | H3 to send issue text for what stays broken |
 | 307 | Evaluating mesh.Gamma away from a boundary returns the coordinates, silently. | H6, #1482 review | open; a guard is wanted |
+| 308 | Scalars of a rotated or shifted CoordSys3D are read by axis in evaluate and generated C, silently (Poisson error 0.898). No use in src, docs or tests. | H6, #1483 review | FILED as #1487; H5, small follow-up to #1483/#1484 |
 
 Underworld development team with AI support from Claude Code
