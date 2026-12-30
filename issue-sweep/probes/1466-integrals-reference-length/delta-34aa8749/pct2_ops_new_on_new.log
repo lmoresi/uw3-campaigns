@@ -1,0 +1,16 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode ops tag new
+CASE {"what": "masked write 20 percent", "data_masked": "[0.2, 0.2, 0.2]", "data_rest": "[0.5, 0.5, 0.5]", "expect": "0.2 / 0.5"}
+CASE {"what": "a += 10 percent", "error": "TypeError: unsupported operand type(s) for +: 'float' and 'SimpleMeshArrayView'"}
+CASE {"what": "pc.array += 10 percent", "error": "TypeError: unsupported operand type(s) for +: 'float' and 'SimpleMeshArrayView'"}
+CASE {"what": "pc.array *= 2", "error": "TypeError: unsupported operand type(s) for *=: 'SimpleMeshArrayView' and 'int'"}
+CASE {"what": "pc.array[...] = pc.array + 10 percent", "error": "TypeError: unsupported operand type(s) for +: 'float' and 'SimpleMeshArrayView'"}
+CASE {"what": "pc.min() (field 50 percent)", "got": "0.5"}
+CASE {"what": "pc.max() (field 50 percent)", "got": "0.5"}
+CASE {"what": "pc.mean() (field 50 percent)", "got": "0.5"}
+CASE {"what": "pc.stats() (field 50 percent)", "got": "{'type': 'scalar', 'components': 1, 'size': 44, 'mean': 0.5, 'min': 0.5, 'max': 0.5, 'sum': 22.0, 'norm2': 3.3166247903554, 'rms': np.float64(0.5)}"}
+CASE {"what": "pc.sum() (field 50 percent)", "got": "22.0"}
+CASE {"what": "swarm 50 percent", "data": "[0.5, 0.5, 0.5]"}
+CASE {"what": "swarm sv.array*2", "error": "TypeError: unsupported operand type(s) for *: 'SimpleSwarmArrayView' and 'int'"}
+CASE {"what": "Poisson percent field, BCs 80/20 percent", "mid": "array([[[0.50000373]]])", "umax": "np.float64(0.8)", "expect": "mid 0.5 (50 percent), max 0.8"}
+CASE {"what": "Poisson T, top BC = 50 percent * 600 K", "top": "[299.39999764082313] [kelvin]", "expect": "~299 K near the top (300 K at it)"}
+done

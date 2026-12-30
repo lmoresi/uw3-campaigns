@@ -1,0 +1,7 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+CASE {"what": "K field: T.array += 10 K", "error": "DimensionalityError: Cannot convert from 'kelvin' to 'dimensionless'"}
+CASE {"what": "K field: T.array *= 2", "error": "TypeError: unsupported operand type(s) for *=: 'SimpleMeshArrayView' and 'int'"}
+CASE {"what": "K field: T.array[...] = T.array + 10 K", "error": "DimensionalityError: Cannot convert from 'kelvin' to 'dimensionless'"}
+CASE {"what": "K field 300 K: T.min()", "got": "300.0 [kelvin]"}
+CASE {"what": "K field 300 K: T.max()", "got": "300.0 [kelvin]"}
+CASE {"what": "K field 300 K: T.mean()", "got": "300.0000000000002 [kelvin]"}

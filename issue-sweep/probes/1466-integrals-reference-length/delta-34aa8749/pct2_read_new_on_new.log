@@ -1,0 +1,5 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode read tag new
+CASE {"what": "load_state new snapshot: mesh field", "data": "[0.5, 0.5, 0.5]", "array": "[50.0, 50.0, 50.0]", "expect": "50 percent"}
+CASE {"what": "load_state new snapshot: swarm field", "data": "[0.5, 0.5, 0.5]", "array": "show failed AttributeError: 'NDArray_With_Callback' object has no attribute 'to'", "expect": "50 percent"}
+CASE {"what": "read_checkpoint new file", "data": "[0.5, 0.5, 0.5]", "array": "[50.0, 50.0, 50.0]", "expect": "50 percent"}
+done

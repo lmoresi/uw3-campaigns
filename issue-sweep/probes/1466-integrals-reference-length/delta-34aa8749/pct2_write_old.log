@@ -1,0 +1,5 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode write tag old
+CASE {"what": "written values", "pc_data": "[50.0, 50.0, 50.0]", "sv_data": "[50.0, 50.0, 50.0]"}
+CASE {"what": "save_state", "file": "$HYPERION_WORK/h7-stress/r1466/pct2/old.snap"}
+CASE {"what": "write_checkpoint", "ok": true}
+done
