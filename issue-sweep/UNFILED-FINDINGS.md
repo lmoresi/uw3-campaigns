@@ -324,5 +324,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 318 | Setting `tolerance` on a scalar, vector or multi-component solver also sets ksp_atol = 1e-6 * tolerance, an absolute limit: small fields lose accuracy or fail (Poisson with a load of 1e-10 fails, reason -6; 1e-6 goes from 2e-8 to 1.2e-5). Setter is in the .pyx. | H8, #1461 | existing; needs Louis for the setter |
 | 319 | Stokes with a load of 1e-10 fails with zero velocity and no iterations (reason -6): the same absolute limit, applied at every solve. Loud. | H8, #1461 | H8 sends issue text |
 | 320 | Choosing a Stokes `strategy` resets the pressure rtol to 1.0 * tolerance and so undoes the derived value, also after an explicit tolerance. One line in the .pyx. | H8, #1461 | needs Louis |
+| 321 | LOW: spherical dynamic topography (rotated free slip) differs between np 1 and np 2, 4, 8 by 5.5e-8, 2.6e-7 and 6.1e-7 relative, and tighter solves do not reduce it. Cause unknown. | H6, test_1064 | H1 takes a short look |
 
 Underworld development team with AI support from Claude Code
