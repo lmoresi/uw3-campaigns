@@ -314,5 +314,6 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 308 | Scalars of a rotated or shifted CoordSys3D are read by axis in evaluate and generated C, silently (Poisson error 0.898). No use in src, docs or tests. | H6, #1483 review | FILED as #1487; H5, small follow-up to #1483/#1484 |
 | 309 | Rotated walls, tolerance 1e-6: a converged problem solved again unchanged fails (reason -6, nothing left to reduce); has_solution is cleared and the next default solve starts cold. Older than #1450. | H8, #1450 recheck | H8 finds out whether single-solution problems meet it |
 | 310 | Pickling an expression with mesh coordinates raises AttributeError (UWCoordinate has no _original_base_scalar). Loud. | H6, #1483 review | open |
+| 311 | Warnings given on rank 0 alone inside a collective path hang the other ranks when warnings are errors (swarm dtype warning on read, others likely). | H1, kelvin probe | H1 sweeps and sends one issue text |
 
 Underworld development team with AI support from Claude Code
