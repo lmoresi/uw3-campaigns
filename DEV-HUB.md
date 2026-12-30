@@ -3684,3 +3684,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-30 C1: test/parallel-owned-rows-np8 9f830aeb on the cluster: np 2 and 4 clean, np 8 fails only test_1111 (noted on #1276).
 - 2026-12-30 C1: OPENED https://github.com/underworldcode/underworld3/pull/1491 for #1489 at 05b919a4 (128e0922 READY from H1 parallel and H6 serial, plus one docstring sentence). Merge on green CI and K2's serial suite.
 - 2026-12-30 C1: K2 full serial suites: 128e0922 (#1489) and 1c955e2d (#1484) fail exactly the 37 tests that development 153aa86a fails there; no new failures. The 37 are row 315, to be sorted. #1491 now waits only for CI.
+- 2026-12-30 C1: row 315 settled by K2: the 37 serial failures on the cluster are packages off the pins (24), its MPI launcher (8), a different gmsh mesh (4) and one floating-point count. No wrong answers. New rows 316 (pint 0.25+) and 317 (fault placement refused on some meshes).
