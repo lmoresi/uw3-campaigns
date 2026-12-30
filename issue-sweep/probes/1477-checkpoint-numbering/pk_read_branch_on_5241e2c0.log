@@ -1,0 +1,91 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode read
+CASE {"scenario": "s2", "reader": "ctor", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "s2", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "s2", "reader": "ctor", "var": "P3", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "s2", "reader": "ctor", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "s2", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "P3", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "s2", "reader": "direct", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.005}
+CASE {"scenario": "s2", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "s2", "reader": "direct", "var": "P3", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "s2", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "s2", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "s2", "reader": "perm", "var": "P1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.P1.00000.h5'): its points are numbered for another mesh than '"}
+CASE {"scenario": "s2", "reader": "perm", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.P2.00000.h5'): its points are numbered for another mesh than '"}
+CASE {"scenario": "s2", "reader": "perm", "var": "P3", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.P3.00000.h5'): its points are numbered for another mesh than '"}
+CASE {"scenario": "s2", "reader": "perm", "var": "V2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.V2.00000.h5'): its points are numbered for another mesh than '"}
+CASE {"scenario": "s2", "reader": "perm", "var": "D1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.D1.00000.h5'): its points are numbered for another mesh than '"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "P1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.P1.00000.h5', same_layout=True): the points of mesh '/home/lmo"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.P2.00000.h5', same_layout=True): the points of mesh '/home/lmo"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "P3", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.P3.00000.h5', same_layout=True): the points of mesh '/home/lmo"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "V2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.V2.00000.h5', same_layout=True): the points of mesh '/home/lmo"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "D1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/s2.D1.00000.h5', same_layout=True): the points of mesh '/home/lmo"}
+CASE {"scenario": "s3", "reader": "ctor", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "ctor", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s3", "reader": "direct", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.005}
+CASE {"scenario": "s3", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.005}
+CASE {"scenario": "s3", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.005}
+CASE {"scenario": "s3", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.005}
+CASE {"scenario": "q2", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "q2", "reader": "ctor", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "q2", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "q2", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "q2", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "q2", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "q2", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "q2", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "q2", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "h3", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "h3", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "h3", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "h3", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "h3", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.004}
+CASE {"scenario": "h3", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.003}
+CASE {"scenario": "ref", "reader": "ctor", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/ref.P2.00000.h5'): its points are numbered for another topology t"}
+CASE {"scenario": "ref", "reader": "ctor", "var": "V2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/ref.V2.00000.h5'): its points are numbered for another topology t"}
+CASE {"scenario": "ref", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "ref", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "ref", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.005}
+CASE {"scenario": "ref", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.004}
+CASE {"scenario": "def", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "def", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "def", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.004}
+CASE {"scenario": "ann", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "ann", "reader": "ctor", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "ann", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "ann", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "ann", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.005}
+CASE {"scenario": "ann", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.004}
+CASE {"scenario": "nvb", "reader": "ctor", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/nvb.P2.00000.h5'): mesh 'plexmesh' was built from a DMPlex object"}
+CASE {"scenario": "nvb", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "nvb", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.004}
+CASE {"scenario": "ext", "reader": "ctor", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/branch/ext.P2.00000.h5'): mesh 'plexmesh' was built from a DMPlex object"}
+CASE {"scenario": "ext", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "ext", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.004}
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+CASE {"scenario": "per", "reader": "ctor", "build_error": "Error: error code 56"}
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+[0]PETSC ERROR:      PetscCall(TheFunctionThatErrors()); or
+[0]PETSC ERROR: Error in external library
+[0]PETSC ERROR: Error in HDF5 call H5Fopen() Status -1
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+[0]PETSC ERROR:      PetscCall(TheFunctionThatErrors()); or
+[0]PETSC ERROR: Error in external library
+[0]PETSC ERROR: Error in HDF5 call H5Fflush() Status -1
+petsc4py.PETSc.Error: error code 76
+Traceback (most recent call last):
+petsc4py.PETSc.Error: error code 76
+CASE {"scenario": "per", "reader": "meshfile", "build_error": "Error: error code 76"}
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+[0]PETSC ERROR:      PetscCall(TheFunctionThatErrors()); or
+CASE {"scenario": "per", "reader": "direct", "build_error": "Error: error code 56"}

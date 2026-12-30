@@ -1,0 +1,312 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+files 33: test_0003_save_load.py test_0005_xdmf_compat.py test_0005_xdmf_dg1.py test_0005_xdmf_long_paths.py test_0005_xdmf_manifold_and_checkpoint.py test_0005_xdmf_physical_units.py test_0007_snapshot_inmemory.py test_0008_snapshot_realsolver.py test_0009_model_tracker.py test_0010_snapshot_disk_format.py test_0012_snapshot_units_coords.py test_0014_transcript_file.py test_0015_transcript_report.py test_0019_adjoint_solve.py test_0020_restore_continuation.py test_0020_snapshot_disk_swarm_values.py test_0020_transcript_adjoint.py test_0029_adjoint_field_in_dirichlet_datum.py test_0034_transcript_adjoint_in_a_units_model.py test_0077_model_registry_does_not_pin.py test_0766_mover_refreshes_mesh_vector.py test_0767_swarm_after_a_mover.py test_1060_variable_timestep_extrapolation.py test_1063_stress_history_restart.py test_1074_diffusion_restart.py test_1078_micromorphic_regularisation.py test_1078_thin_sheet_sphere.py test_1154_a_deleted_solver_is_freed.py test_1176_custom_mg_transfer_after_a_move.py test_1404_integration_point_state.py test_1406_viscoelastic_time_accuracy.py test_1436_snapshot_shared_mesh_names.py test_1477_checkpoint_numbering.py 
+........................................................................ [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 60%]
+........................................................................ [ 80%]
+........................................................................ [100%]
+=============================== warnings summary ===============================
+test_0003_save_load.py::test_dg0_read_timestep_across_units_sessions
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/meshing/cartesian.py:1674: DeprecationWarning: The 'units' mesh-constructor parameter is deprecated and ignored. Mesh coordinates use the model's units ('kilometer', set via model.set_reference_quantities). Remove the argument.
+    new_mesh = Mesh(
+
+test_0010_snapshot_disk_format.py::test_ddt_symbolic_state_round_trips_primary_fields
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/checkpoint/disk_snapshot.py:1212: RuntimeWarning: Snapshot skipped state field /python_state/Symbolic_3065/psi_star: unserialisable list (len=2, first-type=MutableDenseMatrix). Disk restart may not reproduce continuation.
+    _serialise_field(group, f.name, getattr(state, f.name))
+
+test_0010_snapshot_disk_format.py::test_read_snapshot_rejects_missing_state_bearer
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/checkpoint/disk_snapshot.py:1212: RuntimeWarning: Snapshot skipped state field /python_state/Symbolic_3080/psi_star: unserialisable list (len=2, first-type=MutableDenseMatrix). Disk restart may not reproduce continuation.
+    _serialise_field(group, f.name, getattr(state, f.name))
+
+test_0019_adjoint_solve.py::test_stokes_gradient_in_the_viscosity_matches_finite_differences
+test_0019_adjoint_solve.py::test_stokes_gradient_in_the_viscosity_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0019_adjoint_solve.py:194: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(zero_init_guess=True)
+
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_solved_with_picard_still_gives_the_right_gradient
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_solved_with_picard_still_gives_the_right_gradient
+  $HYPERION_WORK/wt-h7-b90/tests/test_0019_adjoint_solve.py:227: RuntimeWarning: SNES_Stokes: the pressure sub-solve stopped at its iteration cap (200) without converging, so the solve's convergence does not mean that block solved. Counts in solve_report.sub['pressure'].capped. A higher fieldsplit_pressure_ksp_max_it helps only a block that converges slowly; one that stagnates needs a better preconditioner (#585, #625).
+    stokes.solve(zero_init_guess=True)
+
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_solved_with_picard_still_gives_the_right_gradient
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_solved_with_picard_still_gives_the_right_gradient
+  $HYPERION_WORK/wt-h7-b90/tests/test_0019_adjoint_solve.py:227: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(zero_init_guess=True)
+
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_with_the_consistent_tangent_matches_finite_differences
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_with_the_consistent_tangent_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0019_adjoint_solve.py:258: RuntimeWarning: SNES_Stokes: the pressure sub-solve stopped at its iteration cap (200) without converging, so the solve's convergence does not mean that block solved. Counts in solve_report.sub['pressure'].capped. A higher fieldsplit_pressure_ksp_max_it helps only a block that converges slowly; one that stagnates needs a better preconditioner (#585, #625).
+    stokes.solve(zero_init_guess=True)
+
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_with_the_consistent_tangent_matches_finite_differences
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_with_the_consistent_tangent_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0019_adjoint_solve.py:258: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(zero_init_guess=True)
+
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_under_continuation_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0019_adjoint_solve.py:288: RuntimeWarning: SNES_Stokes: the pressure sub-solve stopped at its iteration cap (200) without converging, so the solve's convergence does not mean that block solved. Counts in solve_report.sub['pressure'].capped. A higher fieldsplit_pressure_ksp_max_it helps only a block that converges slowly; one that stagnates needs a better preconditioner (#585, #625).
+    stokes.solve(zero_init_guess=True)
+
+test_0019_adjoint_solve.py::test_a_nonlinear_rheology_under_continuation_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0019_adjoint_solve.py:288: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(zero_init_guess=True)
+
+test_0020_restore_continuation.py::test_a_regretted_step_leaves_no_trace
+test_0020_restore_continuation.py::test_a_regretted_step_leaves_no_trace
+test_0020_restore_continuation.py::test_a_restore_brings_back_what_the_solver_carries_between_steps
+test_0020_restore_continuation.py::test_a_restore_of_an_undeformed_mesh_leaves_the_solver_built
+test_0020_restore_continuation.py::test_a_disk_snapshot_carries_the_solver_step_state
+test_0020_restore_continuation.py::test_a_disk_snapshot_carries_the_solver_step_state
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_restore_continuation.py:66: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    ns.solve(timestep=dt, zero_init_guess=False)
+
+test_0020_transcript_adjoint.py::test_parameter_gradient_matches_finite_differences
+test_0020_transcript_adjoint.py::test_parameter_gradient_matches_finite_differences
+test_0020_transcript_adjoint.py::test_initial_field_gradient_matches_a_directional_finite_difference
+test_0020_transcript_adjoint.py::test_a_misfit_that_names_the_parameter_gets_its_explicit_term
+test_0020_transcript_adjoint.py::test_a_misfit_that_names_the_parameter_gets_its_explicit_term
+test_0020_transcript_adjoint.py::test_gradient_reuses_its_scratch_fields
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_transcript_adjoint.py:87: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    m["stokes"].solve(zero_init_guess=True)     # v_k from beta_k
+
+test_0020_transcript_adjoint.py::test_parameter_gradient_matches_finite_differences
+test_0020_transcript_adjoint.py::test_parameter_gradient_matches_finite_differences
+test_0020_transcript_adjoint.py::test_parameter_gradient_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_transcript_adjoint.py:107: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    result = uw.adjoint.TranscriptAdjoint(m["model"], final).gradient(
+
+test_0020_transcript_adjoint.py::test_initial_field_gradient_matches_a_directional_finite_difference
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_transcript_adjoint.py:128: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    result = uw.adjoint.TranscriptAdjoint(m["model"], final).gradient(
+
+test_0020_transcript_adjoint.py::test_a_misfit_that_names_the_parameter_gets_its_explicit_term
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_transcript_adjoint.py:154: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    adjoint = uw.adjoint.TranscriptAdjoint(m["model"], final).gradient(
+
+test_0020_transcript_adjoint.py::test_gradient_reuses_its_scratch_fields
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_transcript_adjoint.py:175: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    back.gradient(_misfit_expr(m), parameters=[eta0])
+
+test_0020_transcript_adjoint.py::test_gradient_reuses_its_scratch_fields
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_transcript_adjoint.py:178: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    back.gradient(_misfit_expr(m), parameters=[eta0])
+
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+test_0020_transcript_adjoint.py::test_a_crank_nicolson_step_reads_the_old_flux_and_the_gradient_still_matches
+  $HYPERION_WORK/wt-h7-b90/tests/test_0020_transcript_adjoint.py:200: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    result = uw.adjoint.TranscriptAdjoint(m["model"], final).gradient(
+
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0034_transcript_adjoint_in_a_units_model.py:74: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    m["stokes"].solve(zero_init_guess=True)
+
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0034_transcript_adjoint_in_a_units_model.py:84: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    result = uw.adjoint.TranscriptAdjoint(m["model"], final).gradient(
+
+test_1060_variable_timestep_extrapolation.py::test_the_navier_stokes_advecting_velocity_is_the_linear_extrapolation
+  $HYPERION_WORK/wt-h7-b90/tests/test_1060_variable_timestep_extrapolation.py:81: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    ns.solve(timestep=dt, zero_init_guess=False)
+
+test_1060_variable_timestep_extrapolation.py::test_the_navier_stokes_advecting_velocity_is_the_linear_extrapolation
+  $HYPERION_WORK/wt-h7-b90/tests/test_1060_variable_timestep_extrapolation.py:86: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    ns.solve(timestep=0.01, zero_init_guess=False)
+
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[semi_lagrangian]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[integration_point]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[forward]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[lagrangian]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1063_stress_history_restart.py:49: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(timestep=dt, zero_init_guess=False)
+
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[semi_lagrangian]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[integration_point]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[forward]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[lagrangian]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1063_stress_history_restart.py:52: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(timestep=dt, zero_init_guess=False)
+
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[semi_lagrangian]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[integration_point]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[forward]
+test_1063_stress_history_restart.py::test_a_restored_history_continues_where_it_left_off[lagrangian]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1063_stress_history_restart.py:61: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(timestep=dt, zero_init_guess=False)
+
+test_1078_micromorphic_regularisation.py::test_option_reproduces_the_hand_built_formulation
+test_1078_micromorphic_regularisation.py::test_option_reproduces_the_hand_built_formulation
+test_1078_micromorphic_regularisation.py::test_a_snapshot_carries_chi
+test_1078_micromorphic_regularisation.py::test_the_regularisation_can_be_replaced_and_removed
+test_1078_micromorphic_regularisation.py::test_the_regularisation_can_be_replaced_and_removed
+  $HYPERION_WORK/wt-h7-b90/tests/test_1078_micromorphic_regularisation.py:45: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_1078_micromorphic_regularisation.py::test_a_snapshot_carries_chi
+  $HYPERION_WORK/wt-h7-b90/tests/test_1078_micromorphic_regularisation.py:297: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(zero_init_guess=False)
+
+test_1154_a_deleted_solver_is_freed.py::test_a_dropped_solver_is_collected_with_its_options
+  $HYPERION_WORK/wt-h7-b90/tests/test_1154_a_deleted_solver_is_freed.py:59: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_1154_a_deleted_solver_is_freed.py::test_a_dropped_solver_leaves_no_ksp_behind
+  $HYPERION_WORK/wt-h7-b90/tests/test_1154_a_deleted_solver_is_freed.py:82: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_1154_a_deleted_solver_is_freed.py::test_materials_do_not_keep_a_dropped_solver
+  $HYPERION_WORK/wt-h7-b90/tests/test_1154_a_deleted_solver_is_freed.py:98: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_1176_custom_mg_transfer_after_a_move.py::test_the_transfers_after_a_move_are_those_before_it[placed-deform]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1176_custom_mg_transfer_after_a_move.py:159: UserWarning: custom_mg: the mesh of solver 'Solver_9807_' was deformed after its FAC patch was built, so the patch is gone and the fault is absent from the preconditioner. Rebuild it with the moved fault: re-refine the base from it and register the new levels (set_custom_fmg). Registering the old coarse levels again does not bring it back: they did not move with the mesh, and the patch is declined at the cover gate (#1017).
+    s.solve()
+
+test_1176_custom_mg_transfer_after_a_move.py::test_the_transfers_after_a_move_are_those_before_it[placed-mover]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1176_custom_mg_transfer_after_a_move.py:159: UserWarning: custom_mg: the mesh of solver 'Solver_9845_' was deformed after its FAC patch was built, so the patch is gone and the fault is absent from the preconditioner. Rebuild it with the moved fault: re-refine the base from it and register the new levels (set_custom_fmg). Registering the old coarse levels again does not bring it back: they did not move with the mesh, and the patch is declined at the cover gate (#1017).
+    s.solve()
+
+test_1176_custom_mg_transfer_after_a_move.py::test_a_relaxed_adapt_child_is_read_where_the_relax_left_it
+  $HYPERION_WORK/wt-h7-b90/tests/test_1176_custom_mg_transfer_after_a_move.py:299: UserWarning: custom_mg: the mesh of solver 'Solver_10296_' was deformed after its FAC patch was built, so the patch is gone and the fault is absent from the preconditioner. Rebuild it with the moved fault: re-refine the base from it and register the new levels (set_custom_fmg). Registering the old coarse levels again does not bring it back: they did not move with the mesh, and the patch is declined at the cover gate (#1017).
+    s.solve()
+
+test_1176_custom_mg_transfer_after_a_move.py::test_a_relax_in_a_call_of_its_own_is_part_of_making_the_mesh
+  $HYPERION_WORK/wt-h7-b90/tests/test_1176_custom_mg_transfer_after_a_move.py:315: UserWarning: custom_mg: the mesh of solver 'Solver_10337_' was deformed after its FAC patch was built, so the patch is gone and the fault is absent from the preconditioner. Rebuild it with the moved fault: re-refine the base from it and register the new levels (set_custom_fmg). Registering the old coarse levels again does not bring it back: they did not move with the mesh, and the patch is declined at the cover gate (#1017).
+    s.solve()
+
+test_1176_custom_mg_transfer_after_a_move.py::test_a_reloaded_mesh_is_read_on_its_rebuilt_refinement
+test_1477_checkpoint_numbering.py::test_a_renumbered_mesh_is_refused_with_the_remedy[2d-perm]
+test_1477_checkpoint_numbering.py::test_a_renumbered_mesh_is_refused_with_the_remedy[3d-perm]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: FutureWarning: write_checkpoint() is deprecated and retained for compatibility. Use write_timestep(..., petsc_reload=True) for PETSc reload output; set create_xdmf=True when visualization/remap payloads are also needed.
+    result = routine(*args, **kwargs)
+
+test_1406_viscoelastic_time_accuracy.py::test_the_column_converges_at_the_schemes_order[1-0.9]
+test_1406_viscoelastic_time_accuracy.py::test_the_column_converges_at_the_schemes_order[2-1.85]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:47: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1406_viscoelastic_time_accuracy.py::test_the_column_converges_at_the_schemes_order[1-0.9]
+test_1406_viscoelastic_time_accuracy.py::test_the_column_converges_at_the_schemes_order[2-1.85]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:49: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=t_end / steps)
+
+test_1406_viscoelastic_time_accuracy.py::test_the_shear_box_agrees_with_the_flow_solvers_viscoelastic_path[1]
+test_1406_viscoelastic_time_accuracy.py::test_the_shear_box_agrees_with_the_flow_solvers_viscoelastic_path[2]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:95: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(timestep=dt, zero_init_guess=False, evalf=False)
+
+test_1406_viscoelastic_time_accuracy.py::test_the_shear_box_agrees_with_the_flow_solvers_viscoelastic_path[1]
+test_1406_viscoelastic_time_accuracy.py::test_the_shear_box_agrees_with_the_flow_solvers_viscoelastic_path[1]
+test_1406_viscoelastic_time_accuracy.py::test_the_shear_box_agrees_with_the_flow_solvers_viscoelastic_path[2]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:119: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_bdf2_takes_a_first_order_step_where_its_history_will_not_hold
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:206: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1406_viscoelastic_time_accuracy.py::test_bdf2_takes_a_first_order_step_where_its_history_will_not_hold
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:213: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_load_jump_keeps_bdf2_second_order_after_a_reset
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:257: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1406_viscoelastic_time_accuracy.py::test_a_load_jump_keeps_bdf2_second_order_after_a_reset
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:265: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_load_jump_keeps_bdf2_second_order_after_a_reset
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:262: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()                  # the instantaneous response
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:280: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:281: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.5)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:284: RuntimeWarning: SNES_Elasticity_Mixed: the solve diverged (DIVERGED_MAX_IT) and its fields hold the initial guess. solver.solve_report records the solve (#1059).
+    solver.solve(timestep=2.0)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:284: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=2.0)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:287: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=1.0)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:290: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    reference.solve()
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:291: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    reference.solve(timestep=0.5)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_failed_step_is_not_the_next_steps_previous
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:292: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    reference.solve(timestep=1.0)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_saved_state_restores_the_step_history
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:308: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1406_viscoelastic_time_accuracy.py::test_a_saved_state_restores_the_step_history
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:310: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_saved_state_restores_the_step_history
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:313: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_saved_state_restores_the_step_history
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:318: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_restart_from_file_continues_at_order_two
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:334: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1406_viscoelastic_time_accuracy.py::test_a_restart_from_file_continues_at_order_two
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:336: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_restart_from_file_continues_at_order_two
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:341: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1406_viscoelastic_time_accuracy.py::test_a_restart_from_file_continues_at_order_two
+  $HYPERION_WORK/wt-h7-b90/tests/test_1406_viscoelastic_time_accuracy.py:361: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    restarted.solve(timestep=dt)
+
+test_1436_snapshot_shared_mesh_names.py::test_a_file_of_two_meshes_it_cannot_tell_apart_is_refused[faulted-file]
+test_1436_snapshot_shared_mesh_names.py::test_a_file_of_two_meshes_it_cannot_tell_apart_is_refused[faulted-older_file]
+test_1436_snapshot_shared_mesh_names.py::test_a_restart_that_builds_the_meshes_in_the_other_order_is_refused
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/model.py:2071: RuntimeWarning: this snapshot holds meshes that share a name and agree on every variable it records (names, components, degree, continuity, sizes): 'plexmesh'. Loading it will be refused, since nothing in the file tells them apart. Give each mesh its own name (mesh.name = ...) before saving.
+    return _write_snapshot(self, file)
+
+test_1436_snapshot_shared_mesh_names.py::test_a_file_of_two_meshes_it_cannot_tell_apart_is_refused[box-file]
+test_1436_snapshot_shared_mesh_names.py::test_a_file_of_two_meshes_it_cannot_tell_apart_is_refused[box-older_file]
+test_1436_snapshot_shared_mesh_names.py::test_two_stored_meshes_are_not_read_into_one
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/model.py:2071: RuntimeWarning: this snapshot holds meshes that share a name and agree on every variable it records (names, components, degree, continuity, sizes): '.meshes/uw_simplexbox_minC(0.0, 0.0)_maxC(1.0, 1.0)_csize0.125_regFalse.msh'. Loading it will be refused, since nothing in the file tells them apart. Give each mesh its own name (mesh.name = ...) before saving.
+    return _write_snapshot(self, file)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+360 passed, 108 warnings in 2138.58s (0:35:38)
+underworld3: transcript -> $HYPERION_WORK/cache/h3/pytest/h7-1477-ck/test_a_solver_that_solved_in_a0/transcripts/2026-12-30T19-37-39-__main__
+underworld3: transcript -> $HYPERION_WORK/cache/h3/pytest/h7-1477-ck/test_the_environment_can_turn_0/somewhere/else/2026-12-30T19-30-39-__main__
+underworld3: transcript -> $HYPERION_WORK/cache/h3/pytest/h7-1477-ck/test_an_interactive_run_says_s0/transcripts/2026-12-30T19-30-39-interactive
+underworld3: transcript -> $HYPERION_WORK/cache/h3/pytest/h7-1477-ck/test_the_launch_script_is_kept0/transcripts/2026-12-30T19-30-39-my_run
+underworld3: transcript -> $HYPERION_WORK/cache/h3/pytest/h7-1477-ck/test_two_runs_do_not_overwrite0/transcripts/2026-12-30T19-30-39-__main__
+underworld3: transcript -> $HYPERION_WORK/cache/h3/pytest/h7-1477-ck/test_two_runs_do_not_overwrite0/transcripts/2026-12-30T19-30-37-__main__
+underworld3: transcript -> $HYPERION_WORK/cache/h3/pytest/h7-1477-ck/test_the_default_lands_in_a_st0/transcripts/2026-12-30T19-30-37-__main__
+rc=0

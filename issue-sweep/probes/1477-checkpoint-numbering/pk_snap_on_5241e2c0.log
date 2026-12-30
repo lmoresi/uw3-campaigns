@@ -1,0 +1,18 @@
+== snap branch ctor
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "ctor", "refused": "ValueError: snapshot at $HYPERION_WORK/h7-stress/r1477/branch/s2.snap contains mesh '$HYPERION_WORK/h7-stress/r1477/branch/s2box.msh' which is not registered on this model (registered: ['.meshes/uw_simplexbox_minC(0.0, 0.0)_maxC(1.0"}
+== snap branch perm
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "$HYPERION_WORK/h7-stress/r1477/branch/s2box_perm.msh", "refused": "ValueError: snapshot at $HYPERION_WORK/h7-stress/r1477/branch/s2.snap contains mesh '$HYPERION_WORK/h7-stress/r1477/branch/s2box.msh' which is not registered on this model (registered: ['/home/lmoresi/hyperion-disk/home/lmorese/hype"}
+== snap base ctor
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "ctor", "refused": "ValueError: snapshot at $HYPERION_WORK/h7-stress/r1477/base/s2.snap contains mesh '$HYPERION_WORK/h7-stress/r1477/base/s2box.msh' which is not registered on this model (registered: ['.meshes/uw_simplexbox_minC(0.0, 0.0)_maxC(1.0, 1."}
+== snap base perm
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "$HYPERION_WORK/h7-stress/r1477/base/s2box_perm.msh", "refused": "ValueError: snapshot at $HYPERION_WORK/h7-stress/r1477/base/s2.snap contains mesh '$HYPERION_WORK/h7-stress/r1477/base/s2box.msh' which is not registered on this model (registered: ['/home/lmoresi/hyperion-disk/home/lmorese/hyperion"}
+== snap v320 ctor
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "ctor", "refused": "ValueError: snapshot at $HYPERION_WORK/h7-stress/r1477/v320/s2.snap contains mesh '$HYPERION_WORK/h7-stress/r1477/v320/s2box.msh' which is not registered on this model (registered: ['.meshes/uw_simplexbox_minC(0.0, 0.0)_maxC(1.0, 1."}
+== snap v320 perm
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "$HYPERION_WORK/h7-stress/r1477/v320/s2box_perm.msh", "refused": "ValueError: snapshot at $HYPERION_WORK/h7-stress/r1477/v320/s2.snap contains mesh '$HYPERION_WORK/h7-stress/r1477/v320/s2box.msh' which is not registered on this model (registered: ['/home/lmoresi/hyperion-disk/home/lmorese/hyperion"}

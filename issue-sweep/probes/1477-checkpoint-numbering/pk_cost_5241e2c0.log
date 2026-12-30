@@ -1,0 +1,4 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode cost
+CASE {"cell": 0.1, "points": 22217, "write_s": 0.556, "read_s": 0.059, "digest_s": 0.036, "err": 0.0}
+CASE {"cell": 0.06, "points": 104499, "write_s": 0.701, "read_s": 0.254, "digest_s": 0.173, "err": 0.0}
+CASE {"cell": 0.045, "points": 251667, "write_s": 1.077, "read_s": 0.602, "digest_s": 0.416, "err": 0.0}

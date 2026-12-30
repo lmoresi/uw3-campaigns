@@ -1,0 +1,59 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode read
+CASE {"scenario": "s2", "reader": "ctor", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.013}
+CASE {"scenario": "s2", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.011}
+CASE {"scenario": "s2", "reader": "ctor", "var": "P3", "warned": [], "err": 0.0, "read_s": 0.012}
+CASE {"scenario": "s2", "reader": "ctor", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.011}
+CASE {"scenario": "s2", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.011}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.011}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "P3", "warned": [], "err": 0.0, "read_s": 0.011}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.017}
+CASE {"scenario": "s2", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.011}
+CASE {"scenario": "s2", "reader": "direct", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "s2", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "s2", "reader": "direct", "var": "P3", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "s2", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "s2", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "s2", "reader": "perm", "var": "P1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.P1.00000.h5'): its points are numbered for another mesh than '/h"}
+CASE {"scenario": "s2", "reader": "perm", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.P2.00000.h5'): its points are numbered for another mesh than '/h"}
+CASE {"scenario": "s2", "reader": "perm", "var": "P3", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.P3.00000.h5'): its points are numbered for another mesh than '/h"}
+CASE {"scenario": "s2", "reader": "perm", "var": "V2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.V2.00000.h5'): its points are numbered for another mesh than '/h"}
+CASE {"scenario": "s2", "reader": "perm", "var": "D1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.D1.00000.h5'): its points are numbered for another mesh than '/h"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "P1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.P1.00000.h5', same_layout=True): the points of mesh '/home/lmore"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.P2.00000.h5', same_layout=True): the points of mesh '/home/lmore"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "P3", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.P3.00000.h5', same_layout=True): the points of mesh '/home/lmore"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "V2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.V2.00000.h5', same_layout=True): the points of mesh '/home/lmore"}
+CASE {"scenario": "s2", "reader": "perm_direct", "var": "D1", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/s2.D1.00000.h5', same_layout=True): the points of mesh '/home/lmore"}
+CASE {"scenario": "s3", "reader": "ctor", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.015}
+CASE {"scenario": "s3", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.016}
+CASE {"scenario": "s3", "reader": "ctor", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.016}
+CASE {"scenario": "s3", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.015}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.016}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.016}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.016}
+CASE {"scenario": "s3", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.016}
+CASE {"scenario": "s3", "reader": "direct", "var": "P1", "warned": [], "err": 0.0, "read_s": 0.012}
+CASE {"scenario": "s3", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.011}
+CASE {"scenario": "s3", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.012}
+CASE {"scenario": "s3", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.012}
+CASE {"scenario": "q2", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "q2", "reader": "ctor", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "q2", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "q2", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "q2", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "q2", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "q2", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.008}
+CASE {"scenario": "q2", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "q2", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.007}
+CASE {"scenario": "h3", "reader": "ctor", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.012}
+CASE {"scenario": "h3", "reader": "ctor", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.012}
+CASE {"scenario": "h3", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.013}
+CASE {"scenario": "h3", "reader": "meshfile", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.012}
+CASE {"scenario": "h3", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "h3", "reader": "direct", "var": "D1", "warned": [], "err": 0.0, "read_s": 0.009}
+CASE {"scenario": "ref", "reader": "ctor", "var": "P2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/ref.P2.00000.h5'): its points are numbered for another topology tha"}
+CASE {"scenario": "ref", "reader": "ctor", "var": "V2", "warned": [], "refused": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/v320/ref.V2.00000.h5'): its points are numbered for another topology tha"}
+CASE {"scenario": "ref", "reader": "meshfile", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.014}
+CASE {"scenario": "ref", "reader": "meshfile", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.013}
+CASE {"scenario": "ref", "reader": "direct", "var": "P2", "warned": [], "err": 0.0, "read_s": 0.01}
+CASE {"scenario": "ref", "reader": "direct", "var": "V2", "warned": [], "err": 0.0, "read_s": 0.009}

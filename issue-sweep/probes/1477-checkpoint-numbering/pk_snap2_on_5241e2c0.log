@@ -1,0 +1,18 @@
+== snap branch ctor
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "ctor", "errs": {"P1": 0.0, "P2": 0.0, "P3": 0.0, "V2": 0.0, "D1": 0.0}}
+== snap branch perm-under-registered-name
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "$HYPERION_WORK/h7-stress/r1477/branch/s2box.msh", "refused": "RuntimeError: read_checkpoint('mesh_0000.D1.00000.h5', same_layout=True): the points of mesh '$HYPERION_WORK/h7-stress/r1477/branch/s2box.msh' are numbered differently from those of the mesh that wrote the file (another partition, or the same geometry built by another route"}
+== snap base ctor
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "ctor", "errs": {"P1": 0.0, "P2": 0.0, "P3": 0.0, "V2": 0.0, "D1": 0.0}}
+== snap base perm-under-registered-name
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "$HYPERION_WORK/h7-stress/r1477/base/s2box.msh", "refused": "RuntimeError: read_checkpoint('mesh_0000.D1.00000.h5', same_layout=True): the points of mesh '$HYPERION_WORK/h7-stress/r1477/base/s2box.msh' are numbered differently from those of the mesh that wrote the file (another partition, or the same geometry built by another route),"}
+== snap v320 ctor
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "ctor", "errs": {"P1": 0.0, "P2": 0.0, "P3": 0.0, "V2": 0.0, "D1": 0.0}}
+== snap v320 perm-under-registered-name
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode snap
+CASE {"snapshot_reader": "$HYPERION_WORK/h7-stress/r1477/v320/s2box.msh", "refused": "RuntimeError: read_checkpoint('mesh_0000.D1.00000.h5', same_layout=True): the points of mesh '$HYPERION_WORK/h7-stress/r1477/v320/s2box.msh' are numbered differently from those of the mesh that wrote the file (another partition, or the same geometry built by another route),"}

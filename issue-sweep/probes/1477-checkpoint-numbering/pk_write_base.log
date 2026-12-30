@@ -1,0 +1,13 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode write
+CASE {"scenario": "s2", "written": true, "write_s": 1.035, "same_run_read": {"P1": 0.0, "P2": 0.0, "P3": 0.0, "V2": 0.0, "D1": 0.0}, "points": 219}
+CASE {"scenario": "s2", "snapshot": "$HYPERION_WORK/h7-stress/r1477/base/s2.snap"}
+CASE {"scenario": "s3", "written": true, "write_s": 0.867, "same_run_read": {"P1": 0.0, "P2": 0.0, "V2": 0.0, "D1": 0.0}, "points": 1053}
+CASE {"scenario": "q2", "written": true, "write_s": 0.604, "same_run_read": {"P2": 0.0, "V2": 0.0, "D1": 0.0}, "points": 121}
+CASE {"scenario": "h3", "written": true, "write_s": 0.515, "same_run_read": {"P2": 0.0, "D1": 0.0}, "points": 343}
+CASE {"scenario": "ref", "written": true, "write_s": 0.742, "same_run_read": {"P2": 0.0, "V2": 0.0}, "points": 833}
+CASE {"scenario": "def", "written": true, "write_s": 0.323, "same_run_read": {"P2": 0.0}, "points": 219}
+CASE {"scenario": "ann", "written": true, "write_s": 0.435, "same_run_read": {"P2": 0.0, "V2": 0.0}, "points": 904}
+CASE {"scenario": "nvb", "written": true, "write_s": 0.431, "same_run_read": {"P2": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/base/nvb.P2.00000.h5'): mesh 'pl"}, "points": 1043}
+CASE {"scenario": "ext", "written": true, "write_s": 0.392, "same_run_read": {"P2": "RuntimeError: read_checkpoint('$HYPERION_WORK/h7-stress/r1477/base/ext.P2.00000.h5'): mesh 'pl"}, "points": 568}
+[0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
+CASE {"scenario": "per", "written": false, "error": "Error: error code 56"}
