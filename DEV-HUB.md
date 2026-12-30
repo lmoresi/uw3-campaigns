@@ -3692,3 +3692,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-30 C1: OPENED https://github.com/underworldcode/underworld3/pull/1492 for #1450 at f69aefb2, so that CI runs; H1 test_1450 passes at np 2 and 4. NOT TO BE MERGED until Louis approves.
 - 2026-12-30 C1: test branch 7e99dd7a on the cluster at np 2, 4, 8: all pass; 1064 topography within 8.2e-7 (np 4) of its 3e-6 bound, only 1.9e-8 at np 8, so the difference (row 321) follows where the partition cuts, not np; 1131 runs at np 4. Waits for H1 delta and the PR text.
 - 2026-12-30 C1: OPENED https://github.com/underworldcode/underworld3/pull/1493 (tests only, 7e99dd7a; H1 READY, cluster confirmed). Merge on green CI. Row 322: follow-up test repairs.
+- 2026-12-30 C1: #1490 fix by H6 at fbc63a17 (cartesian.py: walls and regions on every level; test_0869 fails on development, passes at np 1, 2, 4). To H1 for review.
