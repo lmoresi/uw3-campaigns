@@ -1,0 +1,436 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-8.4.2, pluggy-1.6.0 -- $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/bin/python
+cachedir: .pytest_cache
+rootdir: $HYPERION_WORK/wt-h7-b90/tests
+configfile: pytest.ini
+plugins: timeout-2.4.0, returns-0.26.0, anyio-4.12.0, forked-1.6.0, mpi-0.6, xdist-3.8.0, typeguard-4.4.4, langsmith-0.5.0
+collecting ... collected 125 items
+
+tests/test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[2-displacement] PASSED [  0%]
+tests/test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[2-mixed] PASSED [  1%]
+tests/test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[3-displacement] PASSED [  2%]
+tests/test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[3-mixed] PASSED [  3%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[displacement-2-1] PASSED [  4%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-2-1] PASSED [  4%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-3-1] PASSED [  5%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-2-2] PASSED [  6%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-3-2] PASSED [  7%]
+tests/test_1405_maxwell_viscoelastic.py::test_the_state_survives_what_should_not_touch_it PASSED [  8%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_records_its_length_and_the_state_update PASSED [  8%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[displacement-1.6666666666666667] PASSED [  9%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[mixed-1.6666666666666667] PASSED [ 10%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[mixed-1000.0] PASSED [ 11%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_quantity_time_step_and_viscosity_give_the_same_relaxation[displacement] PASSED [ 12%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_quantity_time_step_and_viscosity_give_the_same_relaxation[mixed] PASSED [ 12%]
+tests/test_1405_maxwell_viscoelastic.py::test_what_a_step_refuses_and_what_it_warns PASSED [ 13%]
+tests/test_1405_maxwell_viscoelastic.py::test_the_law_declares_its_state_and_describes_itself PASSED [ 14%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_mixed_model_at_rest_takes_its_first_step_and_is_then_loaded PASSED [ 15%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[MaxwellViscoelastic-displacement] PASSED [ 16%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[MaxwellViscoelastic-mixed] PASSED [ 16%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[PowerLawViscoelastic-displacement] PASSED [ 17%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[PowerLawViscoelastic-mixed] PASSED [ 18%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[ElastoPlastic-displacement] PASSED [ 19%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[ElastoPlastic-mixed] PASSED [ 20%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-displacement] PASSED [ 20%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-mixed] PASSED [ 21%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-displacement] PASSED [ 22%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-mixed] PASSED [ 23%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-displacement] PASSED [ 24%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-mixed] PASSED [ 24%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-displacement] PASSED [ 25%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-mixed] PASSED [ 26%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-displacement] PASSED [ 27%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-mixed] PASSED [ 28%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-displacement] PASSED [ 28%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-mixed] PASSED [ 29%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[LinearElastic] PASSED [ 30%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[MaxwellViscoelastic] PASSED [ 31%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[PowerLawViscoelastic] PASSED [ 32%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[ElastoPlastic] PASSED [ 32%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-displacement-plain] PASSED [ 33%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-displacement-units] PASSED [ 34%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-mixed-plain] PASSED [ 35%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-mixed-units] PASSED [ 36%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-displacement-plain] PASSED [ 36%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-displacement-units] PASSED [ 37%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-mixed-plain] PASSED [ 38%]
+tests/test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-mixed-units] PASSED [ 39%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-plain-standard] PASSED [ 40%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-plain-rotated] PASSED [ 40%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-units-standard] PASSED [ 41%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-units-rotated] PASSED [ 42%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-mixed-plain-standard] PASSED [ 43%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-mixed-plain-rotated] PASSED [ 44%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-mixed-units-standard] PASSED [ 44%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-mixed-units-rotated] PASSED [ 45%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-plain-standard] PASSED [ 46%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-plain-rotated] PASSED [ 47%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-units-standard] PASSED [ 48%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-units-rotated] PASSED [ 48%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-mixed-plain-standard] PASSED [ 49%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-mixed-plain-rotated] PASSED [ 50%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-mixed-units-standard] PASSED [ 51%]
+tests/test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-mixed-units-rotated] PASSED [ 52%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_product_three_names_deep_follows_the_end_of_the_chain PASSED [ 52%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_middle_name_reassigned_to_another_object_is_followed PASSED [ 53%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_long_chain_is_followed_once_per_name PASSED [ 54%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_cycle_of_names_ends_the_walk PASSED [ 55%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-units] PASSED [ 56%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-no_units] PASSED [ 56%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-units] PASSED [ 57%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-no_units] PASSED [ 58%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-displacement-units] PASSED [ 59%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-displacement-no_units] PASSED [ 60%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-units] PASSED [ 60%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-no_units] PASSED [ 61%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-units] PASSED [ 62%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-no_units] PASSED [ 63%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-units] PASSED [ 64%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-no_units] PASSED [ 64%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-displacement-units] PASSED [ 65%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-displacement-no_units] PASSED [ 66%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-units] PASSED [ 67%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-no_units] PASSED [ 68%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-displacement-units] PASSED [ 68%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-displacement-no_units] PASSED [ 69%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-units] PASSED [ 70%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-no_units] PASSED [ 71%]
+tests/test_1463_named_chain_follows_reassignment.py::test_no_frozen_product_of_a_named_modulus_reaches_a_yielding_law[displacement] PASSED [ 72%]
+tests/test_1463_named_chain_follows_reassignment.py::test_no_frozen_product_of_a_named_modulus_reaches_a_yielding_law[mixed] PASSED [ 72%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[no_references-named-times-a-number] PASSED [ 73%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[no_references-a-number-times-named] PASSED [ 74%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[no_references-named-over-a-number] PASSED [ 75%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[no_references-a-number-over-named] PASSED [ 76%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[no_references-named-times-a-quantity] PASSED [ 76%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[no_references-a-quantity-over-named] PASSED [ 77%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[references-named-times-a-number] PASSED [ 78%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[references-a-number-times-named] PASSED [ 79%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[references-named-over-a-number] PASSED [ 80%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[references-a-number-over-named] PASSED [ 80%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[references-named-times-a-quantity] PASSED [ 81%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_named_product_whose_operand_becomes_a_number_is_the_plain_product[references-a-quantity-over-named] PASSED [ 82%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[no_references-named-times-a-number] PASSED [ 83%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[no_references-a-number-times-named] PASSED [ 84%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[no_references-named-over-a-number] PASSED [ 84%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[no_references-a-number-over-named] PASSED [ 85%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[no_references-named-times-a-quantity] PASSED [ 86%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[no_references-a-quantity-over-named] PASSED [ 87%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[references-named-times-a-number] PASSED [ 88%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[references-a-number-times-named] PASSED [ 88%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[references-named-over-a-number] PASSED [ 89%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[references-a-number-over-named] PASSED [ 90%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[references-named-times-a-quantity] PASSED [ 91%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_number_that_becomes_a_quantity_again_is_followed[references-a-quantity-over-named] PASSED [ 92%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_product_built_on_a_number_follows_it_into_a_quantity[no_references] PASSED [ 92%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_product_built_on_a_number_follows_it_into_a_quantity[references] PASSED [ 93%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_solve_reads_a_named_product_whose_operand_became_a_number[no_references] PASSED [ 94%]
+tests/test_1463_named_chain_follows_reassignment.py::test_a_solve_reads_a_named_product_whose_operand_became_a_number[references] PASSED [ 95%]
+tests/test_0756_coordinates_of_equal_systems_lambdify.py::test_the_coordinate_objects_are_equal_but_not_transitively PASSED [ 96%]
+tests/test_0756_coordinates_of_equal_systems_lambdify.py::test_every_coordinate_becomes_the_argument_whatever_its_system PASSED [ 96%]
+tests/test_0756_coordinates_of_equal_systems_lambdify.py::test_the_answer_does_not_depend_on_the_hash_seed[0] PASSED [ 97%]
+tests/test_0756_coordinates_of_equal_systems_lambdify.py::test_the_answer_does_not_depend_on_the_hash_seed[1] PASSED [ 98%]
+tests/test_0756_coordinates_of_equal_systems_lambdify.py::test_the_answer_does_not_depend_on_the_hash_seed[2] PASSED [ 99%]
+tests/test_0756_coordinates_of_equal_systems_lambdify.py::test_the_answer_does_not_depend_on_the_hash_seed[3] PASSED [100%]
+
+=============================== warnings summary ===============================
+test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[2-displacement]
+test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[3-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[displacement-2-1]
+test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[displacement-1.6666666666666667]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:38: UserWarning: MaxwellViscoelastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = uw.constitutive_models.solid.MaxwellViscoelastic
+
+test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[2-mixed]
+test_1405_maxwell_viscoelastic.py::test_under_fixed_strain_the_stress_follows_the_backward_euler_recurrence[3-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:96: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-2-1]
+test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-3-1]
+test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-2-2]
+test_1405_maxwell_viscoelastic.py::test_a_varying_strain_relaxes_point_by_point_with_a_varying_step[mixed-3-2]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:166: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=steps[n - 1])
+
+test_1405_maxwell_viscoelastic.py::test_the_state_survives_what_should_not_touch_it
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:186: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1405_maxwell_viscoelastic.py::test_the_state_survives_what_should_not_touch_it
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:187: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.5)
+
+test_1405_maxwell_viscoelastic.py::test_the_state_survives_what_should_not_touch_it
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:200: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.5)
+
+test_1405_maxwell_viscoelastic.py::test_the_state_survives_what_should_not_touch_it
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:209: RuntimeWarning: SNES_Elasticity_Mixed: the solve diverged (DIVERGED_MAX_IT) and its fields hold the initial guess. solver.solve_report records the solve (#1059).
+    solver.solve(timestep=2.0)
+
+test_1405_maxwell_viscoelastic.py::test_the_state_survives_what_should_not_touch_it
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:209: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=2.0)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_records_its_length_and_the_state_update
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:234: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.5)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_records_its_length_and_the_state_update
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:249: RuntimeWarning: SNES_Elasticity_Mixed: the solve diverged (DIVERGED_MAX_IT) and its fields hold the initial guess. solver.solve_report records the solve (#1059).
+    solver.solve(timestep=0.4, zero_init_guess=True)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_records_its_length_and_the_state_update
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:249: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.4, zero_init_guess=True)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_records_its_length_and_the_state_update
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:251: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.5)
+
+test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[mixed-1.6666666666666667]
+test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[mixed-1000.0]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:297: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[mixed-1.6666666666666667]
+test_1405_maxwell_viscoelastic.py::test_a_column_under_a_constant_load_creeps_to_the_relaxed_limit[mixed-1000.0]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:300: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=dt)
+
+test_1405_maxwell_viscoelastic.py::test_a_quantity_time_step_and_viscosity_give_the_same_relaxation[displacement]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:322: UserWarning: MaxwellViscoelastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = uw.constitutive_models.solid.MaxwellViscoelastic
+
+test_1405_maxwell_viscoelastic.py::test_a_quantity_time_step_and_viscosity_give_the_same_relaxation[mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:351: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()                                   # elastic, before a step
+
+test_1405_maxwell_viscoelastic.py::test_a_quantity_time_step_and_viscosity_give_the_same_relaxation[mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:354: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=uw.quantity(dt_years, "year"))
+
+test_1405_maxwell_viscoelastic.py::test_a_mixed_model_at_rest_takes_its_first_step_and_is_then_loaded
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:432: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.5)
+
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[MaxwellViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-displacement]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:443: UserWarning: MaxwellViscoelastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = getattr(uw.constitutive_models.solid, law)
+
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:473: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.1)
+
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:475: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.1, zero_init_guess=True)
+
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[PowerLawViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-displacement]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:443: UserWarning: PowerLawViscoelastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = getattr(uw.constitutive_models.solid, law)
+
+test_1405_maxwell_viscoelastic.py::test_a_uniform_state_returned_to_no_strain_converges_from_rest[ElastoPlastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-displacement]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:443: UserWarning: ElastoPlastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = getattr(uw.constitutive_models.solid, law)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-displacement]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:533: RuntimeWarning: SNES_Elasticity: the solve diverged (DIVERGED_MAX_IT) and its fields hold the last iterate. solver.solve_report records the solve (#1059).
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:510: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.1)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:513: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.1)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:533: RuntimeWarning: SNES_Elasticity_Mixed: the solve diverged (DIVERGED_MAX_IT) and its fields hold the last iterate. solver.solve_report records the solve (#1059).
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:533: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:541: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_that_fails_raises_and_nothing_of_it_is_kept[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:544: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-displacement]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-displacement]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:571: RuntimeWarning: SNES_Elasticity: the solve diverged (DIVERGED_MAX_IT) and its fields hold the initial guess. solver.solve_report records the solve (#1059).
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:566: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.1)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:574: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.1)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:571: RuntimeWarning: SNES_Elasticity_Mixed: the solve diverged (DIVERGED_MAX_IT) and its fields hold the initial guess. solver.solve_report records the solve (#1059).
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[MaxwellViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[PowerLawViscoelastic-mixed]
+test_1405_maxwell_viscoelastic.py::test_a_step_after_a_failed_one_gives_the_bits_of_a_run_that_never_failed[ElastoPlastic-mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:571: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.2)
+
+test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[LinearElastic]
+test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[MaxwellViscoelastic]
+test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[PowerLawViscoelastic]
+test_1405_maxwell_viscoelastic.py::test_a_value_out_of_range_that_never_met_the_setter_is_refused_by_the_solve[ElastoPlastic]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:610: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=0.1)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-displacement-plain]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-displacement-units]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-plain-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-plain-rotated]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-units-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-displacement-units-rotated]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:632: UserWarning: MaxwellViscoelastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = getattr(uw.constitutive_models.solid, law)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-mixed-plain]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-mixed-units]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-mixed-plain]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-mixed-units]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-mixed-plain-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[MaxwellViscoelastic-mixed-units-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-mixed-plain-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-mixed-units-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-mixed-units-standard]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:651: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve(timestep=q(1.0e9 * length, "s") if units else 2.0 * length)
+
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-mixed-plain]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[MaxwellViscoelastic-mixed-units]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-mixed-plain]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-mixed-units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:692: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()                                   # between steps, the zero step
+
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-displacement-plain]
+test_1405_maxwell_viscoelastic.py::test_a_step_derives_no_forms_again[PowerLawViscoelastic-displacement-units]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-plain-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-plain-rotated]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-units-standard]
+test_1405_maxwell_viscoelastic.py::test_steps_of_changing_length_match_a_solver_that_derives_its_forms_every_step[PowerLawViscoelastic-displacement-units-rotated]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1405_maxwell_viscoelastic.py:632: UserWarning: PowerLawViscoelastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = getattr(uw.constitutive_models.solid, law)
+
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-no_units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:172: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    st.solve(zero_init_guess=True)
+
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-no_units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:174: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    st.solve()
+
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[the_name-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-units]
+test_1463_named_chain_follows_reassignment.py::test_a_viscosity_changed_between_solves_reaches_the_jacobian[three_names_deep-no_units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:182: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    fresh.solve(zero_init_guess=True)
+
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-no_units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:253: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-no_units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:260: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-LinearElastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-LinearElastic-mixed-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-mixed-no_units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:265: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    fresh.solve()
+
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[shear-ElastoPlastic-displacement-no_units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-displacement-units]
+test_1463_named_chain_follows_reassignment.py::test_a_modulus_changed_between_solves_gives_the_new_answer[bulk-ElastoPlastic-displacement-no_units]
+test_1463_named_chain_follows_reassignment.py::test_no_frozen_product_of_a_named_modulus_reaches_a_yielding_law[displacement]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:209: UserWarning: ElastoPlastic relaxes or yields: over a step its shear stiffness falls below its bulk modulus, and the displacement form locks as the effective Poisson ratio approaches one half. Use uw.systems.Elasticity_Mixed for such a law.
+    solver.constitutive_model = getattr(uw.constitutive_models.solid, law)
+
+test_1463_named_chain_follows_reassignment.py::test_no_frozen_product_of_a_named_modulus_reaches_a_yielding_law[mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:282: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    solver.solve()
+
+test_1463_named_chain_follows_reassignment.py::test_no_frozen_product_of_a_named_modulus_reaches_a_yielding_law[mixed]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1463_named_chain_follows_reassignment.py:296: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    fresh.solve()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 125 passed, 152 warnings in 568.27s (0:09:28) =================
