@@ -1,0 +1,29 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode noref
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'pc_old' has units 'percent' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "read_checkpoint old-build pc", "array": "50.0 [percent]", "data": 0.5, "expect": "50 percent"}
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'pm_old' has units 'ppm' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "read_checkpoint old-build pm", "array": "199.99999999999997 [ppm]", "data": 0.00019999999999999998, "expect": "200 ppm"}
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'pc_new' has units 'percent' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "read_checkpoint new-build pc", "array": "50.0 [percent]", "data": 0.5, "expect": "50 percent"}
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'pm_new' has units 'ppm' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "read_checkpoint new-build pm", "array": "199.99999999999997 [ppm]", "data": 0.00019999999999999998, "expect": "200 ppm"}

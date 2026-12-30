@@ -1,0 +1,5 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode ref
+CASE {"what": "read_checkpoint old-build pc", "array": "5000.0 [percent]", "data": 50.0, "expect": "50 percent"}
+CASE {"what": "read_checkpoint old-build pm", "array": "200000000.0 [ppm]", "data": 200.0, "expect": "200 ppm"}
+CASE {"what": "read_checkpoint new-build pc", "array": "50.0 [percent]", "data": 0.5, "expect": "50 percent"}
+CASE {"what": "read_checkpoint new-build pm", "array": "199.99999999999997 [ppm]", "data": 0.00019999999999999998, "expect": "200 ppm"}

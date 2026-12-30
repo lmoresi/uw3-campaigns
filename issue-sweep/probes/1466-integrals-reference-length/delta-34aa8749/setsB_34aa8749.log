@@ -1,0 +1,978 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py
+files 80
+...........................................................s............ [  6%]
+............................x........................................... [ 13%]
+........................................................................ [ 20%]
+...xx................................................................... [ 27%]
+........................................................................ [ 34%]
+........................s............................................... [ 40%]
+...............................................................x...x..x. [ 47%]
+.............s....s..................................................... [ 54%]
+........................................................................ [ 61%]
+........................................................................ [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
+....................................................s.s.............s... [ 88%]
+.................s....s...........x.xx.................................. [ 95%]
+..............................................                           [100%]
+=============================== warnings summary ===============================
+test_0512_integrals_scale_by_the_reference_length.py: 18 warnings
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pc-125000.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pp-50.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-3*pc-375000.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pc*pp-25.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pc*T-37500000.0-K*km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_a_percent_field_is_stored_as_its_fraction_and_reads_in_percent[no-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'pc' has units 'percent' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pc-125000.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pp-50.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-3*pc-375000.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pc*pp-25.0-km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_an_integral_of_a_percent_or_ppm_field[no-references-pc*T-37500000.0-K*km**2]
+test_0512_integrals_scale_by_the_reference_length.py::test_a_percent_field_is_stored_as_its_fraction_and_reads_in_percent[no-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'pp' has units 'ppm' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_converts_a_value_with_units[no-references-own-units]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_converts_a_value_with_units[no-references-mixed-units]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_converts_a_value_with_units[no-references-per-minute]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_refuses_a_different_dimension[no-references]
+test_1353_a_slice_fill_converts_like_an_assignment.py::test_a_slice_fill_with_a_plain_number_is_as_before[no-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'S_fill_no' has units '1/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional viscosity]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[explicit]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_J_is_the_non_dimensional_problem_s[traction]
+  $HYPERION_WORK/wt-h7-b90/tests/test_0033_adjoint_gradients_in_a_units_model.py:73: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional viscosity]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[datum]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[dimensional traction]
+test_0033_adjoint_gradients_in_a_units_model.py::test_the_gradient_matches_central_differences[explicit]
+  $HYPERION_WORK/wt-h7-b90/tests/test_0033_adjoint_gradients_in_a_units_model.py:87: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(zero_init_guess=True)
+
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0034_transcript_adjoint_in_a_units_model.py:74: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    m["stokes"].solve(zero_init_guess=True)
+
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+test_0034_transcript_adjoint_in_a_units_model.py::test_parameter_gradient_matches_finite_differences
+  $HYPERION_WORK/wt-h7-b90/tests/test_0034_transcript_adjoint_in_a_units_model.py:84: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    result = uw.adjoint.TranscriptAdjoint(m["model"], final).gradient(
+
+test_0700_units_system.py: 6 warnings
+test_0710_units_utilities.py: 11 warnings
+test_0805_unit_metadata_serialization.py: 1 warning
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'velocity' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_check_units_consistency_compatible
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_enforce_units_consistency
+test_0814_strict_units_enforcement.py::test_strict_units_multiple_variables
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v1' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v2' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestEnhancedMeshVariable::test_units_arithmetic_validation
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[16]
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'p' has units 'Pa' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFactoryFunctions::test_create_enhanced_mesh_variable
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'density' has units 'kg/m^3' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'velocity' has units 'm/year' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+test_0710_units_utilities.py::TestBasicUnitsUtilities::test_get_dimensionality_function
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_check_units_consistency_incompatible
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_enforce_units_consistency
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'pressure' has units 'Pa' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0700_units_system.py::TestFullSystemIntegration::test_geophysical_modeling_example
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'temperature' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0710_units_utilities.py::TestBasicUnitsUtilities::test_units_of_function
+  $HYPERION_WORK/wt-h7-b90/tests/test_0710_units_utilities.py:78: DeprecationWarning: create_quantity is deprecated; use uw.quantity(value, units) — note it returns a UWQuantity rather than a raw Pint Quantity
+    quantity = uw.create_quantity(10, "Pa")
+
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_check_units_consistency_compatible
+test_0710_units_utilities.py::TestUnitsConsistencyChecking::test_enforce_units_consistency
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v2' has units 'km/h' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_basic
+  $HYPERION_WORK/wt-h7-b90/tests/test_0710_units_utilities.py:181: DeprecationWarning: create_quantity is deprecated; use uw.quantity(value, units) — note it returns a UWQuantity rather than a raw Pint Quantity
+    velocity = uw.create_quantity([1.0, 2.0], "m/s")
+
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_basic
+  $HYPERION_WORK/wt-h7-b90/tests/test_0710_units_utilities.py:182: DeprecationWarning: create_quantity is deprecated; use uw.quantity(value, units) — note it returns a UWQuantity rather than a raw Pint Quantity
+    pressure = uw.create_quantity(101325, "Pa")
+
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_different_backends
+  $HYPERION_WORK/wt-h7-b90/tests/test_0710_units_utilities.py:198: DeprecationWarning: create_quantity is deprecated; use uw.quantity(value, units) — note it returns a UWQuantity rather than a raw Pint Quantity
+    pint_qty = uw.create_quantity(10, "m/s", backend="pint")
+
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_different_backends
+  $HYPERION_WORK/wt-h7-b90/tests/test_0710_units_utilities.py:204: DeprecationWarning: create_quantity is deprecated; use uw.quantity(value, units) — note it returns a UWQuantity rather than a raw Pint Quantity
+    uw.create_quantity(10, "meter", backend="sympy")
+
+test_0710_units_utilities.py::TestQuantityCreationAndConversion::test_create_quantity_invalid_backend
+  $HYPERION_WORK/wt-h7-b90/tests/test_0710_units_utilities.py:209: DeprecationWarning: create_quantity is deprecated; use uw.quantity(value, units) — note it returns a UWQuantity rather than a raw Pint Quantity
+    uw.create_quantity(10, "m/s", backend="invalid")
+
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_without_units
+test_0817_poisson_nd.py::test_poisson_dimensional_vs_nondimensional[0.25]
+test_0817_poisson_nd.py::test_poisson_dimensional_vs_nondimensional[0.1]
+test_0817_poisson_nd.py::test_poisson_with_source_term
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T' has units 'kelvin' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_with_meter_units
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_with_kilometer_units
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T' with units 'kelvin' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 1/4). Missing: ['time', 'mass', 'temperature']. Target needs: ['temperature']
+    Available reference quantities: ['characteristic_length']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_magnitude_scaling
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_m' with units 'kelvin' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 1/4). Missing: ['time', 'mass', 'temperature']. Target needs: ['temperature']
+    Available reference quantities: ['characteristic_length']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_m' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0720_coordinate_units_gradients.py::Test_CoordinateUnits_Gradients::test_gradient_magnitude_scaling
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_km' with units 'kelvin' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 1/4). Missing: ['time', 'mass', 'temperature']. Target needs: ['temperature']
+    Available reference quantities: ['characteristic_length']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_km' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0730_variable_units_integration.py::TestVariableUnitsIntegration::test_mesh_variable_units_storage_and_retrieval
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'p' with units 'GPa' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['mass']. Target needs: ['mass']
+    Available reference quantities: ['characteristic_length', 'plate_velocity', 'mantle_temperature']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'p' is 2.51e-36 kg / m / s ** 2; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0730_variable_units_integration.py::TestVariableUnitsIntegration::test_swarm_variable_units_storage_and_retrieval
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'proxy_density' with units 'kilogram / meter ** 3' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['mass']. Target needs: ['mass']
+    Available reference quantities: ['characteristic_length', 'plate_velocity', 'mantle_temperature']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'proxy_density' is 1e-18 kg / m ** 3; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0731_storage_with_units.py::test_a_head_dependent_gardner_capacity_is_taken[Ss-zero-si-with-units]
+test_0731_storage_with_units.py::test_a_head_dependent_gardner_capacity_is_taken[Ss-per-m-si-with-units]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'psi_gs' has units 'm' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0733_raw_pint_quantities.py::test_a_field_takes_a_raw_quantity_array
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/discretisation/discretisation_mesh_variables.py:3466: UnitStrippedWarning: The unit of the quantity is stripped when downcasting to ndarray.
+    pint_qty = np.asarray(value) * value.units  # Pint Quantity
+
+test_0736_an_evaluated_zero_is_zero.py::test_a_small_value_without_references_is_exact
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_zn' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0739_a_body_force_is_a_force_per_volume.py: 20 warnings
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v_bf' has units 'cm/yr' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0739_a_body_force_is_a_force_per_volume.py: 20 warnings
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'p_bf' has units 'Pa' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0739_a_body_force_is_a_force_per_volume.py::test_a_buoyancy_holding_a_field_is_taken[no-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_bf' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0740_a_source_check_without_references.py::test_a_heating_rate_is_accepted[no-references]
+test_0740_a_source_check_without_references.py::test_a_heating_rate_in_other_units_is_its_si_value_without_references[no-references]
+test_0740_a_source_check_without_references.py::test_a_source_of_the_wrong_dimension_is_refused[no-references-K]
+test_0740_a_source_check_without_references.py::test_a_source_of_the_wrong_dimension_is_refused[no-references-K*m/s]
+test_0740_a_source_check_without_references.py::test_a_source_of_the_wrong_dimension_is_refused[no-references-Pa]
+test_0740_a_source_check_without_references.py::test_a_named_source_is_checked[no-references]
+test_0740_a_source_check_without_references.py::test_a_named_source_of_a_named_source_is_checked[no-references]
+test_0740_a_source_check_without_references.py::test_a_named_source_holding_a_field_is_not_compared[no-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_sc' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0740_a_source_check_without_references.py::test_a_diffusivity_without_units_is_not_compared_without_references
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_nu' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_converted_slice_is_refused[SI-degC]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_ro1_degC' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_converted_slice_is_refused[SI-km]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_ro1_km' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-div]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-add]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-add-mK]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-sub]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-set-mK]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-set-plain]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-fill]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[K-out]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_si_K' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[m/s-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[m/s-set-cm/s]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_write_into_a_held_si_slice_lands[m/s-add-cm/s]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_si_m_s' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_wrong_dimension_into_a_held_si_slice_is_refused
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_si_dim' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-div]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-add]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-sub]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-K-add-mK]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_aug_K' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-degC-add-own-units]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_aug_degC' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-m/s-mul]
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_augmented_assignment_through_the_variable_works[without-references-m/s-add-cm/s]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_aug_m_s' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_adding_a_temperature_difference_to_a_degc_slice[without-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'C_delta' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_power_through_the_variable_is_not_lost[without-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_pow' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_wrong_dimension_through_the_variable_is_refused[without-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_dim' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_the_augmented_statement_itself_works[without-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_stmt' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_slice_assigned_through_the_variable_converts[without-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_conv' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_slice_assigned_through_the_variable_converts[without-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'C_conv' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0744_a_slice_of_a_units_array_is_read_only.py::test_a_copy_and_a_result_are_writable[without-references]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_cp' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_kelvin_variable_converts
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_K104' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_km_variable_reads_its_si_numbers_in_km
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'L_km104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_assigned_quantity_is_stored_as_its_si_value_and_evaluates_alike
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'L_set104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_vector_variable_with_units
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'V_km104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_degC_variable_reads_its_kelvin_numbers_in_degC
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_C104' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-km]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-m]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v_cp104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-km]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'w_cp104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[km-m]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'w_cp104' has units 'm' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-degC]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-K]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v_cp104' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-degC]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degF-degC]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'w_cp104' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degF-degC]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v_cp104' has units 'degF' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_copied_between_variables_keeps_its_value[degC-K]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'w_cp104' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_vector_array_copied_between_variables_keeps_its_value
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'V_cp104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_vector_array_copied_between_variables_keeps_its_value
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'W_cp104' has units 'm' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_is_in_the_declared_unit[km-3.0-3000.0]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_pl104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_is_in_the_declared_unit[degC-20.0-293.15]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_pl104' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_is_in_the_declared_unit[K-300.0-300.0]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_pl104' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_plain_number_on_a_vector_is_in_the_declared_unit
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'V_pl104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-K]
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-m/s]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v_dm104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-K]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'w_dm104' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[degC-into-m]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v_dm104' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[degC-into-m]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'w_dm104' has units 'm' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_of_another_dimension_is_refused[km-into-m/s]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'w_dm104' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_a_quantity_of_another_dimension_is_refused
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_dq104' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0747_a_field_without_references_reads_in_its_units.py::test_an_array_with_units_is_refused_by_a_variable_without_units
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v_nu104' has units 'km' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0756_meshvar_quantity_arithmetic.py::test_meshvar_minus_quantity
+test_0756_meshvar_quantity_arithmetic.py::test_meshvar_quantity_unit_prefix
+test_0756_meshvar_quantity_arithmetic.py::test_meshvar_plus_and_times_quantity
+test_0756_meshvar_quantity_arithmetic.py::test_non_quantity_arithmetic_unchanged
+test_1056_units_slcn_traceback.py::test_units_slcn_traceback_runs
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn]
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn_ip]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/meshing/cartesian.py:1674: DeprecationWarning: The 'units' mesh-constructor parameter is deprecated and ignored. Mesh coordinates use the model's units ('kilometer', set via model.set_reference_quantities). Remove the argument.
+    new_mesh = Mesh(
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_the_wall_moves_at_the_quantity[solver's fields]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_the_wall_moves_at_the_quantity[fields passed without units]
+  $HYPERION_WORK/wt-h7-b90/tests/test_0774_boundary_condition_quantities_in_a_units_model.py:77: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    st.solve(zero_init_guess=True)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_dimension_without_a_reference_is_in_si
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_q' with units 'K' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_q' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_temperature_on_a_celsius_field_is_accepted[K]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_temperature_on_a_celsius_field_is_accepted[degC]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_temperature_on_a_celsius_field_is_accepted[0 degC]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_c' with units 'degC' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_c' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_length_on_a_celsius_field_is_refused
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_c2' with units 'degC' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_c2' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_expression_is_one_entry
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_e' with units 'K' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_e' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_constant_expression_is_a_plain_number[pi]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_constant_expression_is_a_plain_number[sqrt2]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_constant_expression_is_a_plain_number[2E]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_k' with units 'K' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_k' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_zero_on_an_offset_unit_is_refused
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_z' with units 'degC' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_z' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_expression_of_the_wrong_dimension_is_refused
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_l' with units 'K' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_l' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_zero_flux_on_an_offset_unit_is_accepted[degC]
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_celsius_expression_on_a_celsius_field_is_accepted
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_degC' with units 'degC' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_degC' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_zero_flux_on_an_offset_unit_is_accepted[degF]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_degF' with units 'degF' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_degF' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_celsius_expression_on_a_celsius_field_is_accepted
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_other' with units 'degC' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_other' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_lone_value_and_its_one_tuple_are_checked_alike
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_t' with units 'K' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_t' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_complex_value_is_refused_and_a_0d_array_is_a_plain_number
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_c0' with units 'K' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_c0' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0774_boundary_condition_quantities_in_a_units_model.py::test_a_named_plain_number_meets_the_plain_number_rule[named-lone-value]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_pn' with units 'K' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['length', 'viscosity', 'velocity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T_pn' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0797_a_plain_view_of_a_unit_aware_array.py::test_an_offset_field_reads_its_array[without references-degC-20.0]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_degC97' has units 'degC' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0797_a_plain_view_of_a_unit_aware_array.py::test_an_offset_field_reads_its_array[without references-degF-68.0]
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T_degF97' has units 'degF' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-viscosity-quantity]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-viscosity-expression]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-velocity-bc-quantity]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-bodyforce-quantity]
+test_0798_si_base_units_without_references.py::test_a_quantity_in_any_units_gives_the_si_answer[stokes-bodyforce-expression]
+test_0798_si_base_units_without_references.py::test_a_plain_number_and_an_si_quantity_are_bit_identical[stokes]
+  $HYPERION_WORK/wt-h7-b90/tests/test_0798_si_base_units_without_references.py:65: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    s.solve()
+
+test_0805_unit_metadata_serialization.py::test_swarm_unit_serialization
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/swarm.py:632: UserWarning: 
+  Swarm variable 'material' has units 'kg/m^3' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Variable will use scaling_coefficient=1.0, which may lead to poor numerical conditioning.
+  Consider enabling strict mode: uw.use_strict_units(True)
+    warnings.warn(
+
+test_0805_unit_metadata_serialization.py::test_swarm_unit_serialization
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'proxy_material' has units 'kilogram / meter ** 3' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_pint_quantities
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_uwquantity
+test_0812_poisson_with_units.py::test_poisson_check_bc_values
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/meshing/cartesian.py:1674: DeprecationWarning: The 'units' mesh-constructor parameter is deprecated and ignored. Mesh coordinates use the model's units ('meter', set via model.set_reference_quantities). Remove the argument.
+    new_mesh = Mesh(
+
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_pint_quantities
+test_0812_poisson_with_units.py::test_poisson_linear_gradient_with_uwquantity
+test_0812_poisson_with_units.py::test_poisson_check_bc_values
+test_0812_poisson_with_units.py::test_quantity_coordinate_lists_are_rejected
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T' with units 'kelvin' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['domain_depth', 'material_density', 'time']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0814_strict_units_enforcement.py::test_strict_units_requires_reference_quantities
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[16]
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'v' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0814_strict_units_enforcement.py::test_strict_units_clear_error_message
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'test_var' has units 'm/s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0814_strict_units_enforcement.py::test_strict_units_multiple_variables
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T1' has units 'K' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_0815_variable_coords_units.py::test_variable_coords_with_units
+test_0815_variable_coords_units.py::test_variable_coords_consistency_with_mesh
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T' with units 'kelvin' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['domain_depth', 'plate_velocity', 'mantle_viscosity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0815_variable_coords_units.py::test_variable_coords_different_degrees
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'T2' with units 'kelvin' cannot be properly scaled.
+    Issue: Incomplete dimensional coverage (rank 3/4). Missing: ['temperature']. Target needs: ['temperature']
+    Available reference quantities: ['domain_depth', 'plate_velocity', 'mantle_viscosity']
+    Ensure you provide enough reference quantities to define all fundamental scales [L], [M], [T], [θ].
+  The dimension without a reference takes its SI base unit as its scale, so one model unit of 'T2' is 1 K; values far from it may be poorly conditioned.
+  
+    result = routine(*args, **kwargs)
+
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[8]
+test_0818_stokes_nd.py::test_stokes_dimensional_vs_nondimensional[16]
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_buoyancy_driven
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+  $HYPERION_WORK/wt-h7-b90/tests/test_0818_stokes_nd.py:112: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve()
+
+test_0818_stokes_nd.py::test_stokes_variable_viscosity
+  $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+  Variable 'eta' has units 'Pa*s' but no reference quantities are set.
+  Call model.set_reference_quantities() before creating variables with units.
+  Without reference quantities the variable works in SI.
+  
+    result = routine(*args, **kwargs)
+
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn_ip]
+test_1056_units_slcn_traceback.py::test_units_slcn_matches_nondimensional[slcn_ip]
+  $HYPERION_WORK/wt-h7-b90/tests/test_1056_units_slcn_traceback.py:57: UserWarning: IntegrationPointSemiLagrangian: 16 rule points per cell for 9 local dofs is under 2x oversampling: weakly unstable under pure advection (growth ~1.005/step at 1.5x, Courant 0.25) and stable with physical diffusion at cell Peclet <= 100. 2x (qdegree 3 for P2 on triangles) is neutral.
+    DuDt = uw.systems.ddt.IntegrationPointSemiLagrangian(mesh, T, V.sym, degree=2, order=1)
+
+test_1064_stress_history_units.py: 15 warnings
+  $HYPERION_WORK/wt-h7-b90/tests/test_1064_stress_history_units.py:69: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    stokes.solve(timestep=dt, zero_init_guess=False)
+
+test_1070_free_surface_in_a_units_model.py::test_the_free_surface_moves_the_same_in_a_units_model
+test_1070_free_surface_in_a_units_model.py::test_the_free_surface_moves_the_same_in_a_units_model
+test_1070_free_surface_in_a_units_model.py::test_the_free_surface_moves_the_same_in_a_units_model
+  $HYPERION_WORK/wt-h7-b90/tests/test_1070_free_surface_in_a_units_model.py:35: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    fs.solve()
+
+test_1070_free_surface_in_a_units_model.py::test_the_advective_step_is_in_model_time
+  $HYPERION_WORK/wt-h7-b90/tests/test_1070_free_surface_in_a_units_model.py:31: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    fs.solve()
+
+test_1070_free_surface_in_a_units_model.py::test_the_consistent_solve_is_warm_started_with_the_stored_velocity
+  $HYPERION_WORK/wt-h7-b90/tests/test_1070_free_surface_in_a_units_model.py:149: RuntimeWarning: Stokes: the velocity block fell back to 'gamg': no mesh hierarchy was available. FMG is 4x faster on this class of problem and does ~45x less velocity work (#625); 'gamg' degrades under refinement until it hits its iteration cap, which corrupts the Schur operator and stalls the pressure solve. Build the base mesh with refinement>=1 to get a hierarchy.
+    fs.solve()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1036 passed, 9 skipped, 9 xfailed, 306 warnings in 1515.47s (0:25:15)
+rc=0

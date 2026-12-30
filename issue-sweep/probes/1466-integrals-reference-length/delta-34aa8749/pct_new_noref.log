@@ -1,0 +1,83 @@
+uw3: $HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/__init__.py mode noref tag new
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'T' has units 'K' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'pc' has units 'percent' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'pm' has units 'ppm' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'pl' has units 'dimensionless' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "assign 50 percent -> percent field", "ok": true, "array": "[50.0, 50.0]", "data": "[0.5, 0.5]"}
+CASE {"what": "assign bare 50 -> percent field", "ok": true, "array": "[50.0, 50.0]", "data": "[0.5, 0.5]"}
+CASE {"what": "assign bare 0.5 -> percent field", "ok": true, "array": "[0.5, 0.5]", "data": "[0.005, 0.005]"}
+CASE {"what": "assign 0.5 dimensionless -> percent field", "ok": true, "array": "[50.0, 50.0]", "data": "[0.5, 0.5]"}
+CASE {"what": "assign 5000 ppm -> percent field", "ok": true, "array": "[0.49999999999999994, 0.49999999999999994]", "data": "[0.004999999999999999, 0.004999999999999999]"}
+CASE {"what": "assign 5 km -> percent field (wrong dimension)", "error": "DimensionalityError: Cannot convert from 'kilometer' ([length]) to 'percent' (dimensionless)"}
+CASE {"what": "assign 300 K -> percent field (wrong dimension)", "error": "DimensionalityError: Cannot convert from 'kelvin' ([temperature]) to 'percent' (dimensionless)"}
+CASE {"what": "assign 200 ppm -> ppm field", "ok": true, "array": "[199.99999999999997, 199.99999999999997]", "data": "[0.00019999999999999998, 0.00019999999999999998]"}
+CASE {"what": "assign 50 percent -> dimensionless field", "ok": true, "array": "[0.5, 0.5]", "data": "[0.5, 0.5]"}
+CASE {"what": "assign 50 percent -> K field (wrong dimension)", "error": "DimensionalityError: Cannot convert from 'percent' (dimensionless) to 'kelvin' ([temperature])"}
+CASE {"what": "slice pc.array[0] = 25 percent", "got": "[25.0] [percent]", "data0": 0.25}
+CASE {"what": "non_dimensionalise(50 percent)", "got": "0.5"}
+CASE {"what": "non_dimensionalise(200 ppm)", "got": "0.00019999999999999998"}
+CASE {"what": "non_dimensionalise(0.3 dimensionless)", "got": "0.3"}
+CASE {"what": "non_dimensionalise(3 * 50 percent)", "got": "1.5"}
+CASE {"what": "non_dimensionalise(50 percent * 300 K)", "got": "150.0"}
+CASE {"what": "dimensionalise(nd(50 percent), percent?)", "error": "ValueError: Cannot dimensionalise: model has no reference quantities. Use model.set_reference_quantities() first."}
+CASE {"what": "evaluate pc", "got": "[0.5]"}
+CASE {"what": "evaluate pc*T (expect 150 K)", "got": "[150.0] [kelvin]"}
+CASE {"what": "evaluate expr(50 percent)*T (expect 150 K)", "got": "[150.0] [kelvin]"}
+CASE {"what": "evaluate pm*T (expect 0.06 K)", "got": "[0.06] [kelvin]"}
+CASE {"what": "Integral pc (expect 0.5*area)", "got": "0.5000000000000002"}
+CASE {"what": "Integral expr(50 percent) (expect 0.5*area)", "got": "0.5000000000000002"}
+CASE {"what": "Integral pc*T (expect 150*area)", "got": "[149.99999999999997] [kelvin * meter ** 2]"}
+CASE {"what": "Integral pm (expect 2e-4*area)", "got": "0.0002"}
+CASE {"what": "Integral pc + pl (expect 1.0*area)", "got": "1.0000000000000004"}
+CASE {"what": "min/max pc", "got": "[0.5, 0.5]"}
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/swarm.py:632: UserWarning: 
+Swarm variable 'spc' has units 'percent' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Variable will use scaling_coefficient=1.0, which may lead to poor numerical conditioning.
+Consider enabling strict mode: uw.use_strict_units(True)
+  warnings.warn(
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'proxy_spc' has units 'percent' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "swarm percent", "array": "[50.0, 50.0]", "data": "[50.0, 50.0]"}
+CASE {"what": "swarm percent Integral proxy (expect 0.5*area)", "got": "49.99999999999997"}
+CASE {"what": "write_timestep", "ok": true}
+CASE {"what": "write_checkpoint", "ok": true}
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'r_old' has units 'percent' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "read_timestep old-build pc file", "array": "[50.0, 50.0]", "data": "[0.5, 0.5]"}
+$HYPERION_WORK/wt-h7-b90/.pixi/envs/dev/lib/python3.12/site-packages/underworld3/timing.py:383: UserWarning: 
+Variable 'r_new' has units 'percent' but no reference quantities are set.
+Call model.set_reference_quantities() before creating variables with units.
+Without reference quantities the variable works in SI.
+
+  result = routine(*args, **kwargs)
+CASE {"what": "read_timestep new-build pc file", "array": "[50.0, 50.0]", "data": "[0.5, 0.5]"}
+done
