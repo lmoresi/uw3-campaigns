@@ -3666,3 +3666,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-30 C1: H1 parallel READY for kelvin 2cc2e96c (hang fixes) and #1474 eb327841. All five probes done. H4 still has the serial reviews of both.
 - 2026-12-30 C1: W1's laptop unreachable since 27 Dec. #1461 moved from W1 to H8 (Louis's approval of 27 Dec stands: solver file for that change only, benchmarks to Louis before merge). #1448's last edits exist only on that laptop.
 - 2026-12-30 C1: K2 leak check of 1c955e2d against 153aa86a: clean (300 cycles, serial and np 4: one cold compile, same memory slope, same time). One np 4 adapt run was still going. New: deform + re-solve leaks about 0.18 MB per deform on development too (row 312).
+- 2026-12-30 C1: filed https://github.com/underworldcode/underworld3/issues/1488 (rank-0 warnings hang under warnings-as-errors). Low priority. H1 waits for H5's combined derivative head.

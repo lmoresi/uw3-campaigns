@@ -314,7 +314,7 @@ C1's attempt to file an issue on 2026-11-16 was refused by its permission check.
 | 308 | Scalars of a rotated or shifted CoordSys3D are read by axis in evaluate and generated C, silently (Poisson error 0.898). No use in src, docs or tests. | H6, #1483 review | FILED as #1487; H5, small follow-up to #1483/#1484 |
 | 309 | Rotated walls, tolerance 1e-6: a converged problem solved again unchanged fails (reason -6, nothing left to reduce); has_solution is cleared and the next default solve starts cold. Older than #1450. | H8, #1450 recheck | LOW: with one solution only when the load is exactly zero (12 of 12 rotated runs, false alarm, answer right); 0 in 36 rotated runs with a load. Probably since 4dc9cd52. Workaround: petsc_options["snes_atol"] = 1e-14. Issue text ready with H8 |
 | 310 | Pickling an expression with mesh coordinates raises AttributeError (UWCoordinate has no _original_base_scalar). Loud. | H6, #1483 review | open |
-| 311 | Warnings given on rank 0 alone inside a collective path hang the other ranks when warnings are errors (swarm dtype warning on read, others likely). | H1, kelvin probe | H1 sweeps and sends one issue text |
+| 311 | Warnings given on rank 0 alone inside a collective path hang the other ranks when warnings are errors (swarm dtype warning on read, others likely). | H1, kelvin probe | FILED as #1488: 17 sites, 9 of 9 tried hang; helper drafted; three sites in the .pyx (Louis). Low priority, unassigned |
 | 312 | mesh.deform + re-solve grows memory about 0.18 MB per deform in serial (0.055 MB per rank at np 4); Python objects flat, so C level; same on development and the #1483 branch. | K2, leak check | K2 bisects after its jobs C, A, D |
 
 Underworld development team with AI support from Claude Code
