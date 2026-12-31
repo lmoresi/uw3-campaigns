@@ -3705,3 +3705,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-31 C1: Louis (typed): "Yes, post it". Posted the #1472 review: https://github.com/underworldcode/underworld3/pull/1472#issuecomment-8246610399
 - 2026-12-31 C1: Louis (typed): "Yes to that one": H8 tries the removal of the redundant solver line (#1481), after #1461; benchmarks to Louis before any merge.
 - 2026-12-31 C1: Louis (typed): "Agree on that too": v3.3.0 to be refreshed, cut-off = #1466, #1483 with #1484, #1477 and #1474 in development. Asked jcgraciosa: https://github.com/underworldcode/underworld3/pull/1324#issuecomment-8266035950
+- 2026-12-31 C1: Louis (typed): "Yes, refuse contradictory reference quantities": #1468 to H3, after kelvin, #1474 and #1466.
