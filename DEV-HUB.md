@@ -3702,3 +3702,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-30 C1: the growth left after #1491 levels off on a 2,960-cell mesh at np 4: +4.7 MB over 250 moves, then flat to 2,000 (sympy caches filling). K2 confirms on the larger mesh. What stays is row 325, about 2 KB per move per rank.
 - 2026-12-30 C1: MERGED https://github.com/underworldcode/underworld3/pull/1494 (#1490) as 9030f971. Queue empty but for #1492 (Louis).
 - 2026-12-31 C1: Louis (typed): "Let's merge this change, then Run through my decisions one by one". MERGED https://github.com/underworldcode/underworld3/pull/1492 (#1450) as ed47a1fa. Big-mesh memory check (K2): levels off, +16 MB per rank over 300 moves.
+- 2026-12-31 C1: Louis (typed): "Yes, post it". Posted the #1472 review: https://github.com/underworldcode/underworld3/pull/1472#issuecomment-8246610399
