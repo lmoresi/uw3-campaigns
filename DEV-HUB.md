@@ -3704,3 +3704,4 @@ refuses deletions from here, so this needs a laptop or Louis.
 - 2026-12-31 C1: Louis (typed): "Let's merge this change, then Run through my decisions one by one". MERGED https://github.com/underworldcode/underworld3/pull/1492 (#1450) as ed47a1fa. Big-mesh memory check (K2): levels off, +16 MB per rank over 300 moves.
 - 2026-12-31 C1: Louis (typed): "Yes, post it". Posted the #1472 review: https://github.com/underworldcode/underworld3/pull/1472#issuecomment-8246610399
 - 2026-12-31 C1: Louis (typed): "Yes to that one": H8 tries the removal of the redundant solver line (#1481), after #1461; benchmarks to Louis before any merge.
+- 2026-12-31 C1: Louis (typed): "Agree on that too": v3.3.0 to be refreshed, cut-off = #1466, #1483 with #1484, #1477 and #1474 in development. Asked jcgraciosa: https://github.com/underworldcode/underworld3/pull/1324#issuecomment-8266035950
